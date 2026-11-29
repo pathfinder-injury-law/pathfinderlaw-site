@@ -177,6 +177,13 @@ Previews need none of these. The previews build uses Cloudflare's published alwa
 8. **Choose the outside check-in service** (free tier, texts both phones and emails). Create two checks: a **heartbeat** expected daily by about 7:45 a.m. Eastern (give its ping address to `HEARTBEAT_URL`) and a **failure** address that alerts at once (`ALERT_URL`). The Worker only does a plain GET, so any vendor that supports this works.
 9. **Gmail filters** (Bryn or Claude): label and keep in the inbox "[Screened]" and "[Form Test" subjects.
 
+### Testing the Intake sheet push against the TEST receiver (on a Mac, before switch-on)
+This site has no preview copy (`workers_dev` and `preview_urls` are off), and preview mode deliberately skips the sheet. So the end-to-end test runs the Worker on a Mac with `wrangler dev --local`: a local database, no live site, no production data. Gmail is not configured locally, so the email step fails on purpose and nothing is sent.
+1. Apply the migrations to the local database only: `npx wrangler d1 migrations apply pathfinder-forms-us --local`.
+2. Start the local server with the TEST receiver's address and secret in the process environment (`CLOUDFLARE_INCLUDE_PROCESS_ENV=true`, inside `env -i` so nothing else leaks in). The secret comes from the Mac's Keychain item "Pathfinder Intake Receiver TEST" by command substitution. It is never typed, shown, or written to a file. The TEST address stays out of this public repo.
+3. Post made-up leads to `http://127.0.0.1:8787/api/contact`, then read `sheet_status` from the local database (`--local`). Expect `sent` for a new lead. The receiver's own log confirms `created` and `duplicate`.
+4. Stop the server with Control+C. Production is switched on only by the steps below.
+
 ### Switching on the Intake sheet push (each step is an account change and needs Bryn's own yes)
 1. Apply the column migration: `npx wrangler d1 migrations apply pathfinder-forms-us --remote` (adds columns only).
 2. Bryn adds the Worker secrets `INTAKE_URL` and `INTAKE_SECRET` (Settings, Variables and Secrets, type Secret).
