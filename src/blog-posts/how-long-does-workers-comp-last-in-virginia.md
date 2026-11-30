@@ -49,7 +49,7 @@ The checks usually stop for one of these reasons, not because the weeks ran out:
 
 Once you have an award, the insurance company can’t end your checks on its own say-so. To stop or reduce them, it has to file a written application with the Commission, under oath, stating its grounds and the last date it paid ([Va. Code § 65.2-708](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-708/); [16VAC30-50-20(D)](https://law.lis.virginia.gov/admincode/title16/agency30/chapter50/section20/)). You then have up to 15 days from the date it was filed to send the Commission evidence against it ([16VAC30-50-20(E)](https://law.lis.virginia.gov/admincode/title16/agency30/chapter50/section20/)). If the Commission rejects the application, compensation is reinstated immediately. If it accepts it, the dispute goes to the Commission’s alternative dispute resolution process, a decision on the written record, or a hearing.
 
-That 15-day window is easy to miss, because it runs from the filing date, not the day the application reaches your mailbox. The insurer must send you its supporting documents, such as a doctor’s note or a job offer, and answering them often takes medical evidence you have to get in front of the Commission quickly.
+That 15-day window is easy to miss, because it runs from the filing date, not the day the application reaches your mailbox. The insurer must send you its supporting documents, such as a doctor’s note or a job offer, and answering them often takes medical evidence you have to get in front of the Commission quickly. Here’s [what to do when the insurer stops your checks](/insurer-stopped-workers-comp-checks-virginia/).
 
 ## How Long Do Partial Wage Checks Last on Light Duty?
 
