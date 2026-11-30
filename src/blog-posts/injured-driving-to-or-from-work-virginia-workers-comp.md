@@ -34,9 +34,9 @@ Separate from those exceptions, the **extended premises** rule treats some place
 | Crash while your employer pays you for the travel time | Often yes | Exception 1: paid travel time |
 | Crash while picking up parts or dropping off paperwork for your boss on the way | Often yes | Exception 3: a task for the employer |
 | Fall in a parking lot your employer owns, maintains, or requires you to use | Often yes | Extended premises |
-| Fall on a walkway leading only from employee parking to your workplace | Can be | Extended premises, as in the 2024 United Continental decision |
+| Fall on a walkway leading only from where employees park to your workplace | Can be | Extended premises, as in the 2024 United Continental decision |
 | Fall on a public sidewalk or street on the way in | Usually no | Not the employer’s premises |
-| Crash during a personal stop on the way home | Usually no | A personal errand breaks the connection to the job |
+| Crash during a personal stop on the way home | Usually no | It is still your commute, and the errand is your own |
 | Crash while driving between job sites during the workday | Usually yes | That is part of the work, not a commute |
 
 A gas card or mileage payment doesn’t automatically make a commute covered. What matters is what the payment was for. If your job itself is driving, or you travel between sites during the day, that is a different question. Here’s [how car accidents at work are handled in Virginia](/car-accident-at-work-in-virginia/).
@@ -45,7 +45,7 @@ A gas card or mileage payment doesn’t automatically make a commute covered. Wh
 
 **An injury in an employer’s parking lot can be covered even though you haven’t clocked in yet.** Virginia courts have applied the extended premises rule to lots the employer owns or maintains, and to lots it requires employees to use, even when it doesn’t own them.
 
-The 2024 United Continental decision shows how far the rule can reach, and how fact-specific it is. The airport authority directed employees to one garage as the only free parking. The employee slipped after crossing from the garage onto a walkway that led directly and only to her employer’s terminal. The Court of Appeals affirmed the Full Commission’s award, treating the walkway as the employer’s extended premises. The court also noted that a parking lot is not the same as a public sidewalk.
+The 2024 United Continental decision shows how far the rule can reach, and how fact-specific it is. The airport authority directed employees to one garage as the only free parking. The employee slipped after crossing from the garage onto a walkway that led directly and only to her employer’s terminal. The Court of Appeals affirmed the Full Commission’s award, treating the walkway as the employer’s extended premises. The court stressed that she fell on the walkway, not in the garage itself, because Virginia courts treat parking lots differently from walkways and sidewalks that lead into a workplace.
 
 Small facts decide these claims: who controls the lot, whether employees are told where to park, and whether the path leads anywhere else. More on [falls at work](/fall-at-work-workers-comp-virginia/).
 
@@ -55,7 +55,7 @@ Small facts decide these claims: who controls the lot, whether employees are tol
 
 ## What to Do If You Were Hurt On the Way To or From Work
 
-**Treat it as a possible work injury until the facts say otherwise.** Insurers deny commuting injuries as a matter of course, and the exceptions turn on details that are easy to lose.
+**Treat it as a possible work injury until the facts say otherwise.** Insurers often deny commuting injuries, and the exceptions turn on details that are easy to lose.
 
 - **Give your employer written notice within 30 days,** although exceptions exist ([Va. Code § 65.2-600](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-600/)).
 - **Write down why you were on the road:** a text from a supervisor asking you to stop somewhere, a schedule that pays travel time, the vehicle’s owner, and where you were headed.
