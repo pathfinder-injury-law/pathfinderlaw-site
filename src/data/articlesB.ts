@@ -139,7 +139,7 @@ export const articlesB = {
           <p>An award is an order of the Commission. Once you have one, the insurance company can’t just stop paying because it decides you are better. To stop or reduce your checks, it has to file an application with the Commission (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-708/" rel="noopener">Va. Code § 65.2-708</a>).</p>
           <ul>
             <li>A payment more than two weeks late gets the 20 percent addition, unless the Commission finds the delay had good cause outside the employer’s control (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-524/" rel="noopener">Va. Code § 65.2-524</a>).</li>
-            <li>If the checks stop without an application, you can ask the Commission for a hearing to enforce the award.</li>
+            <li>If the checks stop without an application, you can ask the Commission for a hearing to enforce the award. Here’s <a href="/insurer-stopped-workers-comp-checks-virginia/">what to do when the insurer stops your checks</a>.</li>
             <li>If the insurance company defends a case without reasonable grounds, the Commission can make it pay the costs of the proceeding, including a reasonable attorney’s fee (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-713/" rel="noopener">Va. Code § 65.2-713</a>).</li>
           </ul>`,
       },
@@ -510,53 +510,83 @@ export const articlesB = {
   // ---------------------------------------------------------------------------------------------
   process: {
     path: '/workers-comp-process-in-virginia/',
-    title: 'How Does The Workers Comp Process Work in Virginia?',
+    // Nov 30, 2026 refresh (Publishing Schedule W1-2, SEO Audit file 58 #4 with #5 folded in): answer
+    // first, six-step table, who decides, what happens after the insurer accepts, and where claims go
+    // wrong. Law check: SEO Audit file 60b.
+    title: 'How Does Workers’ Comp Work in Virginia? 6 Steps',
     description:
-      'Pathfinder Injury Law is here to help with work-related accidents. Learn more about the Virginia workers’ compensation claim process.',
-    h1: 'Virginia Workers’ Compensation Process',
+      'How workers’ comp works in Virginia, step by step: report the injury, see a panel doctor, file with the Commission, the insurer’s answer, checks, and the end.',
+    h1: 'How Does Workers’ Comp Work in Virginia?',
+    crumb: 'How Workers’ Comp Works in Virginia',
     lead: `
-      <p class="lead">Injured in a <a href="/virginia-work-injury-lawyer/">work-related accident</a>? Is that injury now presenting you with long-term issues that prevent you from returning to work? Don’t worry. Virginia state law has a legal avenue for you to seek financial compensation for your losses. The Workers’ Comp process is a legal procedure that allows an employee to recoup money if they’re hurt at work. However, it’s not always easy. That’s why state law also allows injured employees to consult an attorney about their <a href="/how-to-file-a-workers-comp-claim/">claims</a>. Pathfinder Injury Law can help you understand the Workers’ Compensation process and the procedures that govern filing a claim.</p>`,
+      <p class="lead">In Virginia, workers’ comp works in six steps: you report the injury to your employer in writing within 30 days, get treatment from a doctor on the employer’s panel, file a claim with the Virginia Workers’ Compensation Commission within two years, and wait for the insurance company to accept or deny it. If it accepts, you get medical care and two-thirds of your average weekly wage while you can’t work. If it denies, or any dispute comes up later, a deputy commissioner at the Commission decides it. Comp is no-fault, and nobody goes to court to start a claim.</p>
+      <p>Each step has its own deadline and its own trap. Here they are in order, with the law behind each one.</p>`,
     sections: [
       {
-        id: 'claim-process',
-        h2: 'Learn More About the VA Workers’ Compensation Claim Process',
-        // Live: "every employer with more than two employees"; reviewed wording used. "Vocational
-        // rehabilitation" is LIVE WORDING (no reviewed equivalent; city pages kept it too).
+        id: 'steps',
+        h2: 'How Does Workers’ Comp Work in Virginia, Step by Step?',
         html: `
-          <p>Virtually all employers with three or more employees regularly in service in Virginia are required to carry workers’ compensation insurance. If an employee receives an injury while completing their job-related duties, they can file a claim with the Virginia Workers’ Compensation Commission to seek benefits including reimbursement of costs. Employees can use the Workers’ Comp process to apply for several financial benefits including:</p>
-          <ul>
-            <li>Lost wages</li>
-            <li>Medical benefits</li>
-            <li>Vocational rehabilitation</li>
-            <li>Permanent loss of use</li>
-            <li>Permanent total disability</li>
-          </ul>`,
+          <p><strong>A Virginia workers’ comp claim moves through the same six steps for almost everyone.</strong> The deadlines below run from the date of the accident unless the table says otherwise.</p>
+          <table>
+            <thead>
+              <tr><th>Step</th><th>What happens</th><th>Deadline or rule</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Report the injury</td><td>Tell your employer, in writing, what happened, when, and every body part that hurts.</td><td>Within 30 days, although exceptions exist (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-600/" rel="noopener">§ 65.2-600</a>)</td></tr>
+              <tr><td>2. Get medical care</td><td>Your employer must offer a panel of at least three doctors. You pick one, and that doctor directs your care.</td><td>Ask for the panel right away (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-603/" rel="noopener">§ 65.2-603</a>)</td></tr>
+              <tr><td>3. File a claim with the Commission</td><td>Your own claim, filed with the Virginia Workers’ Compensation Commission. File it even if the insurance company is already paying.</td><td>Within two years, although exceptions apply (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-601/" rel="noopener">§ 65.2-601</a>)</td></tr>
+              <tr><td>4. The insurer accepts or denies</td><td>The Commission orders the insurance company to respond to your claim. If it accepts lost wages, it sends you an Award Agreement. If it denies, you can ask for a hearing.</td><td>The Commission will order a response within 30 days of your claim</td></tr>
+              <tr><td>5. Checks start</td><td>Two-thirds of your average weekly wage while you can’t work. For injuries on or after July 1, 2026, the maximum is $1,507.01 a week. The first seven days are paid only if you are out more than three weeks.</td><td><a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/" rel="noopener">§ 65.2-500</a>, <a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-509/" rel="noopener">§ 65.2-509</a></td></tr>
+              <tr><td>6. The claim ends</td><td>You go back to work, the insurer asks the Commission to stop your checks, the 500-week limit runs out, or the case settles with the Commission’s approval.</td><td><a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-708/" rel="noopener">§ 65.2-708</a>, <a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-701/" rel="noopener">§ 65.2-701</a></td></tr>
+            </tbody>
+          </table>
+          <p>Steps 1 and 3 are the two that end claims for good when they are missed. More on <a href="/how-to-file-a-workers-comp-claim/">how to file a workers’ comp claim</a> and <a href="/workers-comp-deadlines-virginia/">every Virginia workers’ comp deadline</a>.</p>`,
       },
       {
-        id: 'procedure',
-        h2: 'The Workers’ Compensation Procedure',
-        // LIVE WORDING: the seven-step list (panel of doctors, discovery, appealing a decision) has no
-        // reviewed equivalent. The closing paragraph is rewritten: live said a missed 30-day report
-        // means you "lose your ability to claim benefits" and called the two-year filing deadline an
-        // appeal deadline, and said "Our professional help can increase your chances of winning your
-        // claim and receiving the maximum benefits".
+        id: 'who-decides',
+        h2: 'Who Decides a Virginia Workers’ Comp Claim?',
         html: `
-          <p>When you file a Workers’ Comp claim, there’s a specific process you’ll need to follow. This includes:</p>
+          <p><strong>The insurance company decides whether it will pay voluntarily, but the Virginia Workers’ Compensation Commission decides every dispute.</strong> The Commission is a state agency, not a court, and there is no jury.</p>
           <ul>
-            <li>Informing your employer about your <a href="${WC}">workplace injury</a></li>
-            <li>Asking for a panel of doctors to see for your injured body part</li>
-            <li>Filing a claim with the Virginia Workers’ Compensation Commission for benefits</li>
-            <li>Agreeing to benefits with the Workers’ Compensation insurance carrier OR having your claim denied by work comp officials</li>
-            <li>Interacting in the discovery process, including depositions</li>
-            <li>Going to hearing or settling your case</li>
-            <li>Appealing the decision if not in your favor at hearing</li>
+            <li><strong>Deputy commissioner.</strong> Holds the hearing, hears your testimony, reads the medical records, and issues a written decision. Deputy commissioners act as the trial judges.</li>
+            <li><strong>Full Commission.</strong> Reviews a deputy commissioner’s decision if either side asks within 30 days (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-705/" rel="noopener">§ 65.2-705</a>). Miss that window and the decision becomes final.</li>
+            <li><strong>Court of Appeals of Virginia.</strong> Reviews the Full Commission’s decision (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-706/" rel="noopener">§ 65.2-706</a>). The Supreme Court of Virginia sits above all of them.</li>
           </ul>
-          <p>If you don’t follow the correct procedure when you pursue your <a href="${WC}">Workers’ Compensation claim in Virginia</a>, you may lose your case on a technicality. For example, the Virginia Workers’ Compensation Act requires notice to your employer within thirty days of the accident, although exceptions exist, and failing to do so could affect your ability to receive benefits. Your claim must also be on file with the Commission within two years of your date of accident, although exceptions apply. It’s easy to miss these kinds of deadlines. That’s where we can help. <a href="/">Pathfinder Injury Law</a> has years of experience helping our clients pursue their claims. We can leverage that experience to help you pursue yours. Call ${phone} for your no-obligation consultation.</p>`,
+          <p>You can ask the Commission for a hearing no matter what the insurance company decides, not only after a denial. Here’s <a href="/how-to-appeal-a-workers-comp-denial-in-virginia/">how to appeal a workers’ comp denial in Virginia</a>.</p>`,
+      },
+      {
+        id: 'accepted',
+        h2: 'What Happens After Workers’ Comp Approves Your Claim?',
+        html: `
+          <p><strong>When the insurance company accepts your claim, it sends you an Award Agreement, and once you sign it and the Commission enters it, you have an award: an order of the Commission.</strong> From then on, the insurance company can’t simply stop your checks. To stop or reduce them, it has to file an application with the Commission (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-708/" rel="noopener">§ 65.2-708</a>).</p>
+          <p>Accepted doesn’t mean everything is settled. After approval, disputes still come up over:</p>
+          <ul>
+            <li>Treatment the doctor orders, such as an MRI, surgery, or a specialist</li>
+            <li>A body part that isn’t listed on the Award Agreement</li>
+            <li>Your average weekly wage, which sets every check</li>
+            <li>A light-duty job offer, or a release to full duty</li>
+            <li>An insurer’s exam (IME) that disagrees with your doctor</li>
+          </ul>
+          <p>Before you sign the Award Agreement, check the date of the accident, the body parts, and the average weekly wage. A wage that leaves out overtime, or a missing body part, is far easier to fix before you sign than after. Here’s <a href="/insurer-stopped-workers-comp-checks-virginia/">what happens when the insurer stops your checks</a>.</p>`,
+      },
+      {
+        id: 'mistakes',
+        h2: 'Where Virginia Workers’ Comp Claims Go Wrong',
+        html: `
+          <p><strong>Most claims that fail in Virginia fail on a step, not on the injury.</strong> These are a few of many ways it happens:</p>
+          <ul>
+            <li>Telling a supervisor out loud but never giving written notice.</li>
+            <li>Assuming the employer or the insurance company filed the claim with the Commission. Their report is not your claim.</li>
+            <li>Treating with your own doctor instead of one from the panel, so the insurance company refuses the bills.</li>
+            <li>Describing the injury as pain that “built up over time” when it began with one lift or one fall. Virginia requires an identifiable incident (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/" rel="noopener">§ 65.2-101</a>).</li>
+            <li>Turning down a light-duty job within your restrictions, which stops your wage checks (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-510/" rel="noopener">§ 65.2-510</a>).</li>
+          </ul>
+          <p>Already filed? Here’s <a href="/what-happens-when-you-file-a-workers-comp-claim/">what happens after you file a workers’ comp claim</a>.</p>`,
       },
     ],
     closing: {
-      h2: 'Talk to Us About Your Claim',
-      html: `<p>Not sure where you are in the process? Call ${phone} or <a href="#contact">fill out the online form</a> for a free, no-obligation consultation.</p>`,
+      h2: 'Not Sure Which Step You’re On?',
+      html: `<p>Pathfinder Injury Law handles only Virginia workers’ compensation claims. Call ${phone} or <a href="#contact">use the contact form</a> on this page.</p>`,
     },
   },
 

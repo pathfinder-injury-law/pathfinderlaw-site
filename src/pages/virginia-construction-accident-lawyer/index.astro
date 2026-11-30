@@ -13,15 +13,22 @@ import { site } from '../../data/site';
 //    wording (a full and final settlement closes the claim). Needs Bryn's review.
 //  - Scheduled-injury FAQ is the live site's, unchanged; needs Bryn's review.
 //  - Photo from the old page left out (source unknown).
-const title = 'Virginia Construction Accident Attorney | Pathfinder Injury Law';
+//  - Nov 30, 2026 refresh (Publishing Schedule W1-1, SEO Audit file 58 #1): new title and meta,
+//    answer-first opening, benefits table, who-pays section, a table of site injuries and the
+//    Virginia test, the safety-rule defense, and the lawsuit-versus-comp section. Law check: file 60a.
+const title = 'Virginia Construction Accident Lawyer | Workers’ Comp';
 const description =
-  "Hurt in a construction accident? Speak to a Virginia workers' comp lawyer at Pathfinder Injury Law today. Call 804-505-0633 to get started.";
+  "Hurt on a Virginia construction site? What workers' comp pays, who owes it when a subcontractor has no insurance, and the safety-rule defense to expect.";
 const h1 = 'Virginia Construction Accident Lawyer';
 const path = '/virginia-construction-accident-lawyer/';
 
 const toc = [
-  { id: 'benefits', label: 'Your Virginia Construction Accident Benefits' },
-  { id: 'denied', label: 'What to Do If Your Construction Accident Claim Is Denied' },
+  { id: 'benefits', label: 'What Workers’ Comp Pays After a Construction Accident' },
+  { id: 'who-pays', label: 'Who Pays When You Work for a Subcontractor?' },
+  { id: 'injuries', label: 'Which Construction Injuries Are Covered?' },
+  { id: 'safety-rule', label: 'Can the Insurer Blame You for Breaking a Safety Rule?' },
+  { id: 'sue', label: 'Can You Sue Anyone Besides Your Employer?' },
+  { id: 'denied', label: 'If Your Construction Accident Claim Is Denied' },
   { id: 'faq', label: 'Virginia Construction Accident FAQ' },
   { id: 'help', label: 'Hurt on a Construction Site?' },
 ];
@@ -45,72 +52,162 @@ const toc = [
   <div class="wrap page-body">
     <article class="prose">
       <p class="lead">
-        Hurt in a Virginia construction accident? You may have grounds to get Workers’ Comp benefits.
-        Here’s what they cover, who answers for them on a job site, and what to do if you’re denied.
+        If you were hurt on a Virginia construction site, workers’ comp pays your medical care and
+        two-thirds of your average weekly wage while you can’t work, whether or not anyone was at fault
+        (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/" rel="noopener">Va. Code § 65.2-500</a>).
+        It does not pay for pain and suffering. The questions that decide most construction claims
+        come later: which company on the job owes the benefits, whether the injury came from an
+        identifiable accident, and whether the insurer says you broke a safety rule.
       </p>
       <p>
-        Construction sites can be a dangerous place to work, but you know what to expect when you’re
-        there. You may have been as careful as possible, too, until the accident happened. Now, you’re
-        hurt, and to top it off, your family is suffering for it. You may have been the breadwinner of
-        the household, and now, you may be unable to take care of yourself and those you love without
-        help.
+        Construction claims have more moving parts than most. A single site can have an owner, a
+        general contractor, several subcontractors, and a staffing agency, and the company that signs
+        your paycheck may not be the one with insurance. Here’s how each piece works in Virginia.
       </p>
 
-      <h2 id="benefits">Your Virginia Construction Accident Benefits</h2>
+      <h2 id="benefits">What Workers’ Comp Pays After a Construction Accident</h2>
       <p>
-        Your Virginia construction accident can leave you with more than a serious injury. That injury
-        impacts whether you’re able to work, your income, and your family. Here’s what a
-        <a href="/virginia-workers-comp-lawyer/">Workers’ Comp claim</a> can cover.
+        <strong>Virginia workers’ comp pays for medical care, part of your lost wages, and, for a
+        permanent injury, a set number of weeks for the body part.</strong> Here are the main benefits
+        and the law behind each one.
       </p>
+      <table>
+        <thead>
+          <tr><th>Benefit</th><th>What it pays</th><th>Law</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Medical care</td>
+            <td>Reasonable, necessary treatment for the injury, from a doctor on the employer’s panel, for as long as it is needed. The insurer is required to pay, which doesn’t mean it always will.</td>
+            <td><a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-603/" rel="noopener">§ 65.2-603</a></td>
+          </tr>
+          <tr>
+            <td>Wage checks while you can’t work</td>
+            <td>Two-thirds of your average weekly wage, up to a weekly maximum. For injuries on or after July 1, 2026, the maximum is $1,507.01 a week.</td>
+            <td><a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/" rel="noopener">§ 65.2-500</a></td>
+          </tr>
+          <tr>
+            <td>Partial wage checks on light duty</td>
+            <td>Two-thirds of the difference between what you earned before and what you can earn now.</td>
+            <td><a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-502/" rel="noopener">§ 65.2-502</a></td>
+          </tr>
+          <tr>
+            <td>Permanent partial disability</td>
+            <td>A set number of weeks for the permanent loss of use of a listed body part, such as an arm, a leg, a hand, or an eye, based on your rating.</td>
+            <td><a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-503/" rel="noopener">§ 65.2-503</a></td>
+          </tr>
+          <tr>
+            <td>Death benefits</td>
+            <td>Weekly benefits for dependents, a limited amount for funeral expenses, and medical bills before the death.</td>
+            <td><a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-512/" rel="noopener">§ 65.2-512</a></td>
+          </tr>
+        </tbody>
+      </table>
       <p>
-        On a construction site, who answers for your claim isn’t always obvious. If a subcontractor
-        employs you, the company above it on the job may also be responsible for your workers’ comp
-        benefits as your “statutory employer,” which matters most when your direct employer has no
-        insurance (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-302/" rel="noopener">Va. Code § 65.2-302</a>).
-      </p>
-
-      <h3>Medical Costs</h3>
-      <p>
-        After your Virginia construction accident, you may need immediate medical attention.
-        Construction accidents can do a lot of damage, from head trauma to broken bones to severe
-        burns. Getting treatment now helps you recover from those serious injuries, and it gives your
-        claim a clearer timeline. Luckily, once your benefits are approved, your
-        <a href="https://workcomp.virginia.gov/documents/injured-workers-benefits-guide" rel="noopener">medical expenses are covered by your Workers’ Comp</a>.
-      </p>
-      <p>
-        You may be due funds for other losses, too. For example, you may need specialists, and those
-        specialists may be a few cities over, meaning you have some traveling to do. Workers’ comp can
-        reimburse mileage for travel to and from medical appointments.
-      </p>
-
-      <h3>Disability Benefits</h3>
-      <p>
-        You may not be able to work, but that doesn’t mean your bills will stop coming. You need
-        disability benefits that replace a portion of your wages so you can support yourself and your
-        family while you’re unable to work. When you can’t work at all, workers’ comp generally pays
-        two-thirds of your average weekly wage, within a state minimum and maximum.
-      </p>
-
-      <h3>Death Benefits</h3>
-      <p>
-        You may not have been the one injured in a Virginia construction accident, but instead you lost
-        a loved one in a fatal construction accident. You’re not just grieving: you’re dealing with the
-        aftermath of losing their financial support.
-      </p>
-      <p>
-        Your loved one’s Workers’ Compensation benefits can help you recover from your financial
-        losses. Workers’ comp can provide death benefits to the family of a worker who loses their life
-        because of a workplace injury. These benefits can pay for a limited amount of funeral expenses,
-        medical bills incurred before the death, and lost wages for certain periods of time for certain
-        survivors or dependents who meet statutory criteria.
+        Workers’ comp also reimburses mileage to and from your medical appointments. The maximum rate
+        changes every July 1 (<a href="https://workcomp.virginia.gov/news/notice-of-2026-rates" rel="noopener">Commission rate notice</a>).
+        If a family member died in a construction accident, here’s
+        <a href="/workers-comp-death-benefits-virginia/">how Virginia death benefits work</a>.
       </p>
 
-      <div class="pull">
-        <p><strong>Learn how we can help you with your construction accident Workers’ Comp case.</strong></p>
-        <p><a class="btn btn-primary" href="#contact">Get Help Now</a></p>
-      </div>
+      <h2 id="who-pays">Who Pays When You Work for a Subcontractor?</h2>
+      <p>
+        <strong>If your employer is a subcontractor, the company above it on the job can also be
+        responsible for your workers’ comp benefits as your “statutory employer”</strong>
+        (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-302/" rel="noopener">Va. Code § 65.2-302</a>).
+        That matters most when the subcontractor has no insurance, which happens often with small
+        crews. An employer with fewer than three employees regularly in service doesn’t have to carry
+        comp at all (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/" rel="noopener">Va. Code § 65.2-101</a>),
+        so the general contractor’s policy may be the one that pays.
+      </p>
+      <p>Three situations come up again and again on Virginia sites:</p>
+      <ul>
+        <li>
+          <strong>The subcontractor has no insurance.</strong> Look up the general contractor’s
+          coverage, and if no one on the job has insurance, the Commission’s Uninsured Employer’s Fund
+          may pay. Here’s <a href="/employer-has-no-workers-comp-insurance-virginia/">what to do when your employer has no comp insurance</a>.
+        </li>
+        <li>
+          <strong>You were paid as an independent contractor.</strong> A 1099 doesn’t settle it. The
+          Commission looks at who controlled the work, and many “contractors” on a crew are employees
+          under the Act. Here’s <a href="/what-to-do-when-your-employer-lists-you-as-an-independent-contractor/">what to do when you’re listed as an independent contractor</a>.
+        </li>
+        <li>
+          <strong>A staffing agency sent you to the site.</strong> The agency usually carries the
+          comp coverage, but the site’s contractor may be responsible too. Report the injury to both.
+        </li>
+      </ul>
+      <p>
+        Naming the wrong employer on your claim can cost months. Getting the right one on file before
+        the two-year deadline is part of filing the claim correctly
+        (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-601/" rel="noopener">Va. Code § 65.2-601</a>).
+        Here are <a href="/workers-comp-deadlines-virginia/">the Virginia workers’ comp deadlines</a>.
+      </p>
 
-      <h2 id="denied">What to Do If Your Virginia Construction Accident Claim Is Denied</h2>
+      <h2 id="injuries">Which Construction Injuries Are Covered?</h2>
+      <p>
+        <strong>A construction injury is covered when it comes from an identifiable accident at a
+        reasonably definite time, caused by a risk of the job</strong>
+        (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/" rel="noopener">Va. Code § 65.2-101</a>).
+        Most site accidents meet that test easily. The fights come with injuries that build slowly, and
+        with accidents nobody saw.
+      </p>
+      <table>
+        <thead>
+          <tr><th>How it happened</th><th>Usually covered?</th><th>What the insurer looks at</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fall from a ladder, scaffold, roof, or steel</td><td>Usually yes</td><td>What made you fall, and whether the equipment or the height was part of the job</td></tr>
+          <tr><td>Struck by a falling load, tool, or material</td><td>Usually yes</td><td>Whether you reported it right away and named every body part</td></tr>
+          <tr><td>Caught in machinery, or a trench or wall collapse</td><td>Usually yes</td><td>Rarely disputed on coverage; disputes are usually about the extent of the injury</td></tr>
+          <tr><td>Electrical shock or burn</td><td>Usually yes</td><td>Whether a safety rule was broken (see below)</td></tr>
+          <tr><td>Hurt lifting one heavy item at a known moment</td><td>Usually yes</td><td>Whether you can name the day, the item, and what you felt</td></tr>
+          <tr><td>Back or joint pain that built up over months of lifting</td><td>Often no</td><td>Virginia generally doesn’t cover gradual wear from repeated work as an injury by accident; some conditions can be claimed as an occupational disease instead</td></tr>
+        </tbody>
+      </table>
+      <p>
+        How you describe the accident at the start shapes everything after it. “My back has been
+        bothering me” and “I felt my back pop when we set the beam Tuesday morning” are two different
+        claims in Virginia. More on <a href="/fall-at-work-workers-comp-virginia/">falls at work</a> and
+        <a href="/broken-bone-fracture-workers-comp-virginia/">broken bones and fractures</a>.
+      </p>
+
+      <h2 id="safety-rule">Can the Insurer Blame You for Breaking a Safety Rule?</h2>
+      <p>
+        <strong>Yes, and on construction claims it is one of the most common defenses.</strong>
+        Virginia comp is no-fault, so your employer’s mistakes don’t matter. Your own conduct can. The
+        insurer can deny benefits if you willfully broke a reasonable safety rule you knew about, or
+        willfully refused to use a safety device, such as a harness or a guard
+        (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-306/" rel="noopener">Va. Code § 65.2-306</a>).
+      </p>
+      <p>
+        The insurer has to prove that defense, and the word “willful” does a lot of work. A rule that
+        was never explained to you, a rule nobody on the crew followed and the foreman never enforced,
+        or a slip-up in the middle of the work is not the same as deliberately breaking a rule you
+        knew. Intoxication and drug use are separate defenses under the same section. These are a few
+        of many defenses insurers raise on construction claims.
+      </p>
+
+      <h2 id="sue">Can You Sue Anyone Besides Your Employer?</h2>
+      <p>
+        <strong>You generally can’t sue your employer, and the same bar protects many other companies
+        working on the same project.</strong> Workers’ comp is generally the exclusive remedy against
+        your employer
+        (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-307/" rel="noopener">Va. Code § 65.2-307</a>).
+        Whether another contractor on the site can be sued turns on whether it was a “stranger to the
+        work,” a test that bars many of those suits. You can’t sue a coworker.
+      </p>
+      <p>
+        A separate claim may exist against someone truly outside the job, such as the maker of a
+        defective lift or a driver who hit you on a public road. If there is one, the comp insurer has
+        a lien and is paid back from that recovery
+        (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-309/" rel="noopener">Va. Code § 65.2-309</a>),
+        and a settlement of the outside claim made without the insurer’s consent can put your comp
+        benefits at risk. Pathfinder Injury Law handles the workers’ comp claim only. For the outside
+        claim, we may be able to point you to a lawyer who handles those cases.
+      </p>
+
+      <h2 id="denied">If Your Construction Accident Claim Is Denied</h2>
       <p>
         When you’re hurt in a construction accident, it may seem pretty obvious to you that you’re due
         compensation for your injuries. In these cases, then, it may be a big shock to get a Workers’
@@ -121,7 +218,7 @@ const toc = [
         before the Virginia Workers’ Compensation Commission. At the hearing, a deputy commissioner
         hears the evidence and decides whether benefits are due.
       </p>
-      <p><a href="/how-to-appeal-a-workers-comp-denial-in-virginia/">Workers’ Comp Denials</a></p>
+      <p>Here’s <a href="/how-to-appeal-a-workers-comp-denial-in-virginia/">how to fight a workers’ comp denial in Virginia</a>.</p>
 
       <h2 id="faq">Virginia Construction Accident FAQ</h2>
       <p>
@@ -133,8 +230,7 @@ const toc = [
           <summary>Can I sue someone for my Virginia construction accident?</summary>
           <div class="answer">
             <p>
-              If you’re a Virginia construction worker, your best option may be to request Workers’ Comp
-              benefits. Workers’ compensation is generally the exclusive remedy against your employer, so a lawsuit against your employer is generally barred except in extremely rare situations. Claims against third parties may exist, such as suing the driver of another vehicle.
+              Not your employer, and often not the other contractors on the project. Workers’ compensation is generally the exclusive remedy against your employer, so a lawsuit against your employer is generally barred except in extremely rare situations. Claims against someone outside the job may exist, such as the driver of another vehicle. See <a href="#sue">who you can sue</a> above.
             </p>
           </div>
         </details>
@@ -188,7 +284,7 @@ const toc = [
               will order your employer’s insurance company to respond to your claim within 30 days. It
               may accept the claim or deny it.
             </p>
-            <p><a href="/virginia-workers-comp-lawyer/how-long-do-virginia-workers-comp-settlements-take/">Learn More</a></p>
+            <p>More on <a href="/virginia-workers-comp-lawyer/how-long-do-virginia-workers-comp-settlements-take/">how long Virginia workers’ comp cases take</a>.</p>
           </div>
         </details>
         <details>
@@ -203,7 +299,7 @@ const toc = [
               Workers’ comp can pay for your medical treatment and part of your lost wages, but only if
               your accident meets the legal test and your claim is filed on time.
             </p>
-            <p><a href="/virginia-workers-comp-lawyer/if-i-get-injured-at-work-in-virginia-do-i-get-paid/">Learn More</a></p>
+            <p>More on <a href="/virginia-workers-comp-lawyer/if-i-get-injured-at-work-in-virginia-do-i-get-paid/">whether you get paid after a work injury</a>.</p>
           </div>
         </details>
         <details>
@@ -218,7 +314,7 @@ const toc = [
             <p>
               Because of this, you need to know how to prepare for an IME in Virginia. Here are some tips to help you get ready.
             </p>
-            <p><a href="/virginia-workers-comp-lawyer/how-to-prepare-for-an-ime-in-virginia/">Learn More</a></p>
+            <p>More on <a href="/virginia-workers-comp-lawyer/how-to-prepare-for-an-ime-in-virginia/">how to prepare for an IME</a>.</p>
           </div>
         </details>
         <details>
@@ -236,7 +332,7 @@ const toc = [
               out of work more than three weeks, the first seven days are paid too
               (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-509/" rel="noopener">Va. Code § 65.2-509</a>).
             </p>
-            <p><a href="/virginia-workers-comp-lawyer/does-virginia-workers-comp-pay-for-lost-wages/">Learn More</a></p>
+            <p>More on <a href="/virginia-workers-comp-lawyer/does-virginia-workers-comp-pay-for-lost-wages/">lost wage benefits</a>.</p>
           </div>
         </details>
       </div>
