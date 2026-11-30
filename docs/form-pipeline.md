@@ -180,7 +180,7 @@ Previews need none of these. The previews build uses Cloudflare's published alwa
 ### Testing the Intake sheet push against the TEST receiver (on a Mac, before switch-on)
 This site has no preview copy (`workers_dev` and `preview_urls` are off), and preview mode deliberately skips the sheet. So the end-to-end test runs the Worker on a Mac with `wrangler dev --local`: a local database, no live site, no production data. Gmail is not configured locally, so the email step fails on purpose and nothing is sent.
 1. Apply the migrations to the local database only: `npx wrangler d1 migrations apply pathfinder-forms-us --local`.
-2. Start the local server with the TEST receiver's address and secret in the process environment (`CLOUDFLARE_INCLUDE_PROCESS_ENV=true`, inside `env -i` so nothing else leaks in). The secret comes from the Mac's Keychain item "Pathfinder Intake Receiver TEST" by command substitution. It is never typed, shown, or written to a file. The TEST address stays out of this public repo.
+2. Start the local server with the TEST receiver's address and secret in the process environment (`CLOUDFLARE_INCLUDE_PROCESS_ENV=true`, inside `env -i` so nothing else leaks in), bound to this Mac only with `--ip 127.0.0.1`. The secret comes from the Mac's Keychain item "Pathfinder Intake Receiver TEST" by command substitution. It is never typed, shown, or written to a file. The TEST address stays out of this public repo.
 3. Post made-up leads to `http://127.0.0.1:8787/api/contact`, then read `sheet_status` from the local database (`--local`). Expect `sent` for a new lead. The receiver's own log confirms `created` and `duplicate`.
 4. Stop the server with Control+C. Production is switched on only by the steps below.
 
@@ -213,9 +213,9 @@ To run the Worker locally with a local database (nothing remote, nothing real is
 npm run build
 npx wrangler d1 migrations apply pathfinder-forms-us --local
 npx wrangler kv key put --binding SETTINGS --local rules --path docs/starter-rules.json
-npx wrangler dev --local --test-scheduled
+npx wrangler dev --local --ip 127.0.0.1 --test-scheduled
 ```
-Trigger a cron by hand with `curl "localhost:8787/cdn-cgi/handler/scheduled?cron=30+12+*+*+*"`. If the installed local runtime is older than the compatibility date in `wrangler.jsonc`, add `--compatibility-date` with the date it names (local only).
+Trigger a cron by hand with `curl "127.0.0.1:8787/cdn-cgi/handler/scheduled?cron=30+12+*+*+*"`. If the installed local runtime is older than the compatibility date in `wrangler.jsonc`, add `--compatibility-date` with the date it names (local only).
 
 ## Known limits and decisions
 - **Admin@ sends all mail.** A flood could hit admin@'s daily Gmail limit; the rate-limit rule and Turnstile guard against that. Changing admin@'s password is a planned event (see the plan), not automatic.
