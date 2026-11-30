@@ -11,7 +11,7 @@ tags: ["insurance","benefits"]
 
 Whether a Virginia workers’ comp insurer can stop your checks depends on one thing: whether you have an award from the Virginia Workers’ Compensation Commission. If the insurance company is paying voluntarily and there is no award, it can stop at any time, and your protection is a claim filed with the Commission and a request for a hearing. If you have an award, it can’t stop or reduce your checks on its own. It has to file a written application with the Commission, under oath, stating its grounds and the last date it paid ([Va. Code § 65.2-708](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-708/); [16VAC30-50-20(D)](https://law.lis.virginia.gov/admincode/title16/agency30/chapter50/section20/)). You then have 15 days from the date it was filed to answer.
 
-The catch is timing. Your checks can stop as of the day the application is filed, before anyone has heard your side.
+The catch is timing. Your checks can stop as of the day the application is filed, and for some grounds even earlier, before anyone has heard your side.
 
 ## Can the Insurance Company Stop Your Checks?
 
@@ -22,7 +22,7 @@ The catch is timing. Your checks can stop as of the day the application is filed
 | Insurer paying voluntarily, no award yet | Yes, at any time | File your claim with the Commission and ask for a hearing |
 | You have an award | Only by filing an application with the Commission | Send the Commission your evidence within 15 days of the filing date |
 | You have an award, and the checks stopped with no application | No | Ask the Commission to enforce the award; late payments get a 20 percent addition |
-| You went back to work | Yes, through the date you returned | If you earn less than before, ask about partial checks |
+| You went back to work | Yes, through the date you returned (with an award, it still has to file an application) | If you earn less than before, ask about partial checks |
 
 An award usually comes from an Award Agreement you signed, or from a deputy commissioner’s decision after a hearing. If you aren’t sure whether you have one, the Commission’s file on your claim will show it. Here’s [how workers’ comp works in Virginia](/workers-comp-process-in-virginia/), step by step.
 
@@ -31,9 +31,9 @@ An award usually comes from an Award Agreement you signed, or from a deputy comm
 **Most applications rest on one of a handful of grounds.** These are a few of many:
 
 - **You went back to work,** at your old job or a new one.
-- **Your doctor released you to full duty,** or said you can work with restrictions.
+- **Your doctor released you to full duty,** meaning back to your regular job.
 - **You refused a light-duty job** within your restrictions ([Va. Code § 65.2-510](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-510/)). Here’s [what happens if you refuse light duty](/light-duty-workers-comp-virginia/).
-- **You refused medical treatment or an exam** the employer provided, without a good reason ([Va. Code § 65.2-603](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-603/)).
+- **You refused medical treatment or an exam** the employer provided or asked for, without a good reason ([Va. Code § 65.2-603](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-603/); [§ 65.2-607](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-607/)).
 - **You didn’t cooperate with vocational rehabilitation.**
 
 ## How Long Are You Paid After the Insurer Files?
@@ -42,7 +42,7 @@ An award usually comes from an Award Agreement you signed, or from a deputy comm
 
 | What the application says | Insurer pays through |
 |---|---|
-| Most grounds, such as a release to work | The date the application was filed |
+| Most other grounds, such as a release to full duty | The date the application was filed |
 | You returned to work | The date you returned |
 | You refused light duty, medical treatment, or an exam | The date of the refusal, or 14 days before the filing, whichever is later |
 | You didn’t cooperate with vocational rehabilitation | The date the application was filed |
@@ -59,11 +59,11 @@ The Commission’s staff then reviews the application on the papers:
 - **If it accepts it,** the dispute goes to the Commission’s alternative dispute resolution process, a decision on the written record, or a hearing before a deputy commissioner.
 - **Either side can ask for review** of the decision to accept or reject the application within 20 days ([16VAC30-50-20(F)](https://law.lis.virginia.gov/admincode/title16/agency30/chapter50/section20/)).
 
-What you send depends on the ground. Against a full-duty release, it is usually a note from your treating doctor that you still can’t work. Against a refused job, it is proof the job was outside your restrictions, was never really offered, or that you had a good reason to turn it down. Applications get rejected when the paperwork doesn’t back them up. In one Full Commission opinion, in a case against Succor Delivery Services (Sept. 18, 2026), the Commission upheld the rejection of an employer’s application because the employer wasn’t paying at the correct rate and had no proof the worker refused a light-duty job. The passage of time alone wasn’t a refusal.
+What you send depends on the ground. Against a full-duty release, it is usually a note from your treating doctor that you still can’t work. Against a refused job, it is proof the job was outside your restrictions, was never really offered, or that you had a good reason to turn it down. Applications get rejected when the paperwork doesn’t back them up. In one [Full Commission opinion](https://www.workcomp.virginia.gov/Opinions/Reviews/REV2026/VA02000043729-00%20rev.pdf), in a case against Succor Delivery Services (Sept. 18, 2026), the Commission upheld the rejection of an employer’s application because the employer had paid less than the correct rate and sent no proof the worker refused a light-duty job. The Commission also rejected the argument that time passing, without the worker accepting the job, was enough to show a refusal.
 
 ## If the Money Runs Out While You Wait
 
-**If the Commission accepts the insurer’s application and your benefits are suspended until a hearing, you can ask for an expedited hearing on grounds of severe economic hardship** ([16VAC30-50-30(D)](https://law.lis.virginia.gov/admincode/title16/agency30/chapter50/section30/)). The request has to be in writing, sent to the employer, and backed by evidence that without a faster hearing you will suffer severe economic hardship. The Commission decides what counts case by case, looking at things like your other income and whether you are working.
+**If the Commission accepts the insurer’s application and your benefits are suspended until a hearing, you can ask for an expedited hearing on grounds of severe economic hardship** ([16VAC30-50-30(D)](https://law.lis.virginia.gov/admincode/title16/agency30/chapter50/section30/)). The request has to be in writing, filed with the Commission with a copy to the employer, and backed by evidence that without a faster hearing you will suffer severe economic hardship. The Commission decides what counts case by case, looking at things like your other income and whether you are working.
 
 ## If the Checks Just Stopped
 

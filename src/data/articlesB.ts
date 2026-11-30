@@ -515,11 +515,11 @@ export const articlesB = {
     // wrong. Law check: SEO Audit file 60b.
     title: 'How Does Workers’ Comp Work in Virginia? 6 Steps',
     description:
-      'How workers’ comp works in Virginia, step by step: report the injury, see a panel doctor, file with the Commission, the insurer’s answer, checks, and the end.',
+      'How Virginia workers’ comp works in six steps: report the injury, see a panel doctor, file with the Commission, get an answer, get checks, and the end.',
     h1: 'How Does Workers’ Comp Work in Virginia?',
     crumb: 'How Workers’ Comp Works in Virginia',
     lead: `
-      <p class="lead">In Virginia, workers’ comp works in six steps: you report the injury to your employer in writing within 30 days, get treatment from a doctor on the employer’s panel, file a claim with the Virginia Workers’ Compensation Commission within two years, and wait for the insurance company to accept or deny it. If it accepts, you get medical care and two-thirds of your average weekly wage while you can’t work. If it denies, or any dispute comes up later, a deputy commissioner at the Commission decides it. Comp is no-fault, and nobody goes to court to start a claim.</p>
+      <p class="lead">In Virginia, workers’ comp works in six steps: you report the injury to your employer in writing within 30 days, get treatment from a doctor on the employer’s panel, file a claim with the Virginia Workers’ Compensation Commission within two years, and wait for the insurance company to accept or deny it. If it accepts, you get medical care and two-thirds of your average weekly wage, up to a weekly maximum, while you can’t work. If it denies, or any dispute comes up later, a deputy commissioner at the Commission decides it. Comp is no-fault, and nobody goes to court to start a claim.</p>
       <p>Each step has its own deadline and its own trap. Here they are in order, with the law behind each one.</p>`,
     sections: [
       {
@@ -535,9 +535,9 @@ export const articlesB = {
               <tr><td>1. Report the injury</td><td>Tell your employer, in writing, what happened, when, and every body part that hurts.</td><td>Within 30 days, although exceptions exist (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-600/" rel="noopener">§ 65.2-600</a>)</td></tr>
               <tr><td>2. Get medical care</td><td>Your employer must offer a panel of at least three doctors. You pick one, and that doctor directs your care.</td><td>Ask for the panel right away (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-603/" rel="noopener">§ 65.2-603</a>)</td></tr>
               <tr><td>3. File a claim with the Commission</td><td>Your own claim, filed with the Virginia Workers’ Compensation Commission. File it even if the insurance company is already paying.</td><td>Within two years, although exceptions apply (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-601/" rel="noopener">§ 65.2-601</a>)</td></tr>
-              <tr><td>4. The insurer accepts or denies</td><td>The Commission orders the insurance company to respond to your claim. If it accepts lost wages, it sends you an Award Agreement. If it denies, you can ask for a hearing.</td><td>The Commission will order a response within 30 days of your claim</td></tr>
+              <tr><td>4. The insurer accepts or denies</td><td>The Commission orders the insurance company to respond to your claim. If it accepts lost wages, it sends you an Award Agreement. If it denies, you can ask for a hearing.</td><td>The Commission will order the insurance company to respond within 30 days</td></tr>
               <tr><td>5. Checks start</td><td>Two-thirds of your average weekly wage while you can’t work. For injuries on or after July 1, 2026, the maximum is $1,507.01 a week. The first seven days are paid only if you are out more than three weeks.</td><td><a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/" rel="noopener">§ 65.2-500</a>, <a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-509/" rel="noopener">§ 65.2-509</a></td></tr>
-              <tr><td>6. The claim ends</td><td>You go back to work, the insurer asks the Commission to stop your checks, the 500-week limit runs out, or the case settles with the Commission’s approval.</td><td><a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-708/" rel="noopener">§ 65.2-708</a>, <a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-701/" rel="noopener">§ 65.2-701</a></td></tr>
+              <tr><td>6. The checks end</td><td>Your wage checks end when you go back to work at your old wage, the Commission approves the insurer’s request to stop them, the 500-week limit runs out, or the case settles with the Commission’s approval. Medical care under an award can continue after the checks stop.</td><td><a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-708/" rel="noopener">§ 65.2-708</a>, <a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-518/" rel="noopener">§ 65.2-518</a>, <a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-701/" rel="noopener">§ 65.2-701</a>, <a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-603/" rel="noopener">§ 65.2-603</a></td></tr>
             </tbody>
           </table>
           <p>Steps 1 and 3 are the two that end claims for good when they are missed. More on <a href="/how-to-file-a-workers-comp-claim/">how to file a workers’ comp claim</a> and <a href="/workers-comp-deadlines-virginia/">every Virginia workers’ comp deadline</a>.</p>`,
@@ -546,7 +546,7 @@ export const articlesB = {
         id: 'who-decides',
         h2: 'Who Decides a Virginia Workers’ Comp Claim?',
         html: `
-          <p><strong>The insurance company decides whether it will pay voluntarily, but the Virginia Workers’ Compensation Commission decides every dispute.</strong> The Commission is a state agency, not a court, and there is no jury.</p>
+          <p><strong>The insurance company decides whether it will pay voluntarily, but the Virginia Workers’ Compensation Commission decides every dispute.</strong> The Commission is a state agency that works like a court, and there is no jury.</p>
           <ul>
             <li><strong>Deputy commissioner.</strong> Holds the hearing, hears your testimony, reads the medical records, and issues a written decision. Deputy commissioners act as the trial judges.</li>
             <li><strong>Full Commission.</strong> Reviews a deputy commissioner’s decision if either side asks within 30 days (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-705/" rel="noopener">§ 65.2-705</a>). Miss that window and the decision becomes final.</li>
@@ -577,9 +577,9 @@ export const articlesB = {
           <ul>
             <li>Telling a supervisor out loud but never giving written notice.</li>
             <li>Assuming the employer or the insurance company filed the claim with the Commission. Their report is not your claim.</li>
-            <li>Treating with your own doctor instead of one from the panel, so the insurance company refuses the bills.</li>
-            <li>Describing the injury as pain that “built up over time” when it began with one lift or one fall. Virginia requires an identifiable incident (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/" rel="noopener">§ 65.2-101</a>).</li>
-            <li>Turning down a light-duty job within your restrictions, which stops your wage checks (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-510/" rel="noopener">§ 65.2-510</a>).</li>
+            <li>Treating with your own doctor instead of one from the panel, so the insurance company can refuse to pay the bills.</li>
+            <li>Describing the injury as pain that “built up over time” when it began with one lift or one fall. Virginia covers an “injury by accident” (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/" rel="noopener">§ 65.2-101</a>), which the Supreme Court of Virginia has said requires an identifiable incident or sudden precipitating event (a 1989 Supreme Court of Virginia decision, 238 Va. 578).</li>
+            <li>Turning down a light-duty job within your restrictions, which can stop your wage checks unless the Commission finds the refusal was justified (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-510/" rel="noopener">§ 65.2-510</a>).</li>
           </ul>
           <p>Already filed? Here’s <a href="/what-happens-when-you-file-a-workers-comp-claim/">what happens after you file a workers’ comp claim</a>.</p>`,
       },
