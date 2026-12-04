@@ -1,7 +1,7 @@
 ---
 title: "Virginia Workers’ Comp Decisions This Month: December 2026"
 metaTitle: "Virginia Workers’ Comp Decisions: December 2026"
-description: "Six Virginia workers’ comp decisions: what you tell the first doctor, careless mistakes, dismissed claims and the two-year deadline, injuries from overcompensating, and more."
+description: "Six Virginia workers’ comp decisions: what to tell the first doctor, careless mistakes, a dismissed claim and the two-year deadline, and more."
 date: 2026-12-04T16:00:00Z
 tags: ["claim-process"]
 ---
