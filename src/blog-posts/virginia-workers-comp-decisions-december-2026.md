@@ -15,7 +15,7 @@ The clearest lesson from Virginia workers’ comp decisions this past month is t
 | Henry County (Nov. 16) | If the first medical records describe a different cause than you later testify to, the Commission may not believe your account. |
 | Diverse Masonry Corp. (Nov. 10) | Earlier complaints, a long gap before treatment, and records that don’t match your testimony can sink a claim. |
 | Precision Fabrics Group (Dec. 2) | Being careless doesn’t bar your claim if a work risk caused the accident. |
-| Washington Metropolitan Area Transit Authority (Nov. 16) | A dismissed claim doesn’t stop the two-year deadline. |
+| Washington Metropolitan Area Transit Authority (Nov. 16) | A dismissed claim usually doesn’t stop the two-year deadline. |
 | Securitas Security Services USA (Nov. 10) | If you’re hurt at a site your employer doesn’t control, you may have to go to the site’s owner for proof. |
 | Gene B. Glick Co. (Dec. 2) | An injury from overcompensating for a work injury can be covered, and so can massage therapy your doctors say you need. |
 
@@ -49,9 +49,9 @@ The insurance company also argued his story had changed. Right after the acciden
 
 Here’s more on [falls at work in Virginia](/fall-at-work-workers-comp-virginia/).
 
-## A Dismissed Claim Doesn’t Stop the Two-Year Deadline
+## A Dismissed Claim Usually Doesn’t Stop the Two-Year Deadline
 
-**If your claim is dismissed, the two-year deadline to file keeps running.** In a case against the Washington Metropolitan Area Transit Authority (VWC No. VA00001789457, Nov. 16, 2026), a worker filed a claim in December 2020 for a January 2019 accident. He didn’t come to his 2021 hearing, and his claim was dismissed without prejudice. He waited until 2025 to ask to reopen it, believing his case was still moving forward.
+**If your claim is dismissed, the two-year deadline to file usually keeps running.** In a case against the Washington Metropolitan Area Transit Authority (VWC No. VA00001789457, Nov. 16, 2026), a worker filed a claim in December 2020 for a January 2019 accident. He didn’t come to his 2021 hearing, and his claim was dismissed without prejudice. He waited until 2025 to ask to reopen it, believing his case was still moving forward.
 
 The Full Commission held his claim was barred. Virginia law says the right to compensation is “forever barred” unless a claim is filed within two years after the accident ([Va. Code § 65.2-601](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-601/)). Nothing in his case showed the deadline had been waived or paused, or that the employer couldn’t rely on it.
 

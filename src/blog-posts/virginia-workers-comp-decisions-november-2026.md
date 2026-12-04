@@ -68,7 +68,7 @@ The Full Commission affirmed the denial. Here’s more on [how pre-existing cond
 
 ### Are Full Commission Decisions Binding?
 
-The Full Commission hears appeals from deputy commissioners, and deputy commissioners are expected to follow its decisions. Once the Full Commission finishes deciding a case, its decision can be appealed to the Court of Appeals of Virginia, and the Supreme Court of Virginia is over both. Each decision here turned on its own facts.
+The Full Commission has appellate authority over deputy commissioners, who hear cases first. Once the Full Commission finishes deciding a case, its decision can be appealed to the Court of Appeals of Virginia, and the Supreme Court of Virginia is over both. Each decision here turned on its own facts.
 
 ### Can Any of These Decisions Still Change?
 
