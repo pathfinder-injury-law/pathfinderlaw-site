@@ -171,45 +171,67 @@ export const articlesB = {
 
   // ---------------------------------------------------------------------------------------------
   taxable: {
+    // Rewritten Dec 7, 2026 (file 58 #14, W2-4): "is workers comp taxable" and variants, about 75
+    // impressions at positions 24 to 64 (Search Console). Federal sources: 26 U.S.C. 104(a)(1),
+    // 26 C.F.R. 1.104-1(b), IRS Pub. 525. Virginia: Va. Code 58.1-322 starts from federal AGI (Bryn's
+    // Nov 30 ruling, file 61 update 3). Law check: audit file 64d.
     path: '/are-workers-comp-benefits-taxable/',
-    title: 'Are Workers’ Comp Benefits Taxable? - Pathfinder Injury Law',
+    title: 'Is Workers’ Comp Taxable in Virginia? Usually Not',
     description:
-      "Are workers' comp benefits taxable? Usually not. What the IRS says, and the Social Security Disability exception that catches people.",
+      "Workers’ comp checks for a job injury aren’t federal taxable income, and Virginia starts from your federal income. The exceptions: light-duty pay and Social Security.",
     h1: 'Are Workers’ Comp Benefits Taxable?',
     lead: `
-      <p class="lead">An on-the-job injury can be costly, taking time and money to overcome the injuries you suffered. Workers’ comp can help cover many of those expenses while you recover. You need as much of your benefits as possible, but what about your taxes?</p>
-      <p>No one wants to be caught off-guard when tax season arrives after a serious <a href="/virginia-work-injury-lawyer/">work accident</a>. Here’s what the IRS says about <a href="${WC}">workers’ comp</a> benefits, and the one exception that catches people.</p>`,
+      <p class="lead">No, in most cases. Workers’ comp paid under a workers’ compensation act for a job injury or illness is not taxable income under federal law (<a href="https://www.law.cornell.edu/uscode/text/26/104" rel="noopener">26 U.S.C. § 104(a)(1)</a>; <a href="https://www.irs.gov/publications/p525" rel="noopener">IRS Publication 525</a>). Virginia’s income tax starts from your federal adjusted gross income, so money the IRS excludes generally isn’t taxed by Virginia either (<a href="https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322/">Va. Code § 58.1-322</a>).</p>
+      <p>There are exceptions, and they catch people: wages you earn on light duty, the part of your comp that reduces a Social Security check, and retirement pay. Here’s what is and isn’t taxed.</p>`,
     sections: [
       {
         id: 'taxed',
-        h2: 'Are My Benefits Taxable?',
-        // LIVE WORDING (tax statements, no reviewed equivalent). The live sentence that an employer "may
-        // be able to get a tax break" (with a winchesterva.gov link) is left out: outside source.
+        h2: 'Which Workers’ Comp Payments Are Taxed?',
         html: `
-          <p>Workers’ comp benefits paid under a workers’ compensation act are fully exempt from federal income tax, according to the IRS (<a href="https://www.irs.gov/publications/p525" rel="noopener">IRS Publication 525</a>). These benefits aren’t a form of income like your wages before the accident were. These benefits are repayment for a single work accident paid through an insurance policy. Because of that, you shouldn’t have to worry about including your workers comp benefits in your taxes. Wages you earn on light duty are still taxed like any paycheck. Your own tax situation can have wrinkles, so check with a tax professional.</p>`,
+          <p>The federal exclusion covers amounts received under a workers’ compensation act, or a law like one, for a personal injury or sickness from your job, including payments to survivors (<a href="https://www.law.cornell.edu/cfr/text/26/1.104-1" rel="noopener">26 C.F.R. § 1.104-1(b)</a>). Virginia’s Workers’ Compensation Act is that kind of law.</p>
+          <table>
+            <thead><tr><th>Payment</th><th>Taxed?</th></tr></thead>
+            <tbody>
+              <tr><td>Weekly checks while you can’t work (temporary total disability)</td><td>No</td></tr>
+              <tr><td>Partial checks while you work light duty for less pay (temporary partial disability)</td><td>No</td></tr>
+              <tr><td>Payment for a permanent rating (permanent partial disability)</td><td>No</td></tr>
+              <tr><td>Death benefits paid to survivors under the Act</td><td>No</td></tr>
+              <tr><td>The paycheck from your employer for light-duty work</td><td>Yes, as wages</td></tr>
+              <tr><td>Comp that reduces your Social Security benefits</td><td>The reduced part may be</td></tr>
+              <tr><td>A retirement pension based on age, years of service, or your contributions</td><td>Yes, even if you retired because of the injury</td></tr>
+            </tbody>
+          </table>
+          <p>Sources: <a href="https://www.irs.gov/publications/p525" rel="noopener">IRS Publication 525</a> (Workers’ Compensation) and <a href="https://www.law.cornell.edu/cfr/text/26/1.104-1" rel="noopener">26 C.F.R. § 1.104-1(b)</a>. Here’s <a href="${WC}does-virginia-workers-comp-pay-for-lost-wages/">how workers’ comp pays lost wages in Virginia</a>.</p>`,
+      },
+      {
+        id: 'light-duty',
+        h2: 'Is Light-Duty Pay Taxed?',
+        html: `
+          <p>Yes. The paycheck your employer pays you for light-duty work is wages, taxed like any paycheck, even though you are back because of a work injury (<a href="https://www.irs.gov/publications/p525" rel="noopener">IRS Publication 525</a>). The partial comp checks you get on top of it, for two-thirds of the difference in pay, are not taxed. If your pay stub and your comp checks come from the same employer, look at which is which. Here’s more on <a href="/light-duty-workers-comp-virginia/">light duty in Virginia</a>.</p>`,
       },
       {
         id: 'ssdi',
-        h2: 'SSDI Benefits May Be Taxed',
-        // Live: SSDI benefits "are taxable" with an SSA link; now "may be taxable", SSA links removed.
+        h2: 'Workers’ Comp and Social Security Disability',
         html: `
-          <p>But that doesn’t mean other benefits and payments can’t be taxed. For example, if you’ve suffered an injury that leads to a lifelong disability, you may be eligible for Social Security Disability Benefits (SSDI). Unlike your Workers’ Comp benefits, your <a href="${WC}can-i-receive-workers-comp-and-social-security-disability-at-the-same-time/">SSDI benefits may be taxable</a>.</p>
-          <p>That’s because SSDI benefits offer constant coverage for people with disabilities, rather than payments for a single work accident. You don’t have to be injured on the job to receive SSDI benefits. You just need a disability that impacts your ability to work.</p>
-          <p>If you get both, the part of your workers’ comp that reduces your SSDI is treated as a Social Security benefit, and it may be taxable (<a href="https://www.irs.gov/publications/p525" rel="noopener">IRS Publication 525</a>).</p>`,
+          <p>If you receive workers’ comp and Social Security disability benefits at the same time, Social Security may reduce its check because of your comp. The IRS treats the part of your comp that causes that reduction as a Social Security benefit, and Social Security benefits may be taxable depending on your total income (<a href="https://www.irs.gov/publications/p525" rel="noopener">IRS Publication 525</a>; <a href="https://www.irs.gov/publications/p915" rel="noopener">IRS Publication 915</a>).</p>
+          <p>This is the exception most people miss, because the comp checks themselves look untaxed. Here’s how <a href="${WC}can-i-receive-workers-comp-and-social-security-disability-at-the-same-time/">workers’ comp and Social Security Disability work together</a>.</p>`,
       },
       {
-        id: 'due',
-        h2: 'Getting the Benefits You’re Due',
-        // Live: "guide you through the appeals process to get the funds you're due". The live link on "cut off"
-        // went to a page that is not in the plan's inventory, so it is dropped.
+        id: 'virginia',
+        h2: 'Does Virginia Tax Workers’ Comp?',
         html: `
-          <p>Even without the threat of losing a large portion of your benefits to taxes, you may have some worries about getting the benefits you’re due. For example, your Workers’ Compensation may have been cut off before you were able to return completely to work.</p>
-          <p>When this happens, you can request a hearing before the <a href="https://workcomp.virginia.gov/" rel="noopener">Virginia Workers’ Compensation Commission</a> to seek the benefits you’re due, just as you can <a href="${WC}what-happens-if-your-workers-comp-claim-is-denied/">when you’re denied</a>.</p>`,
+          <p>Generally no. Virginia figures a resident’s taxable income starting from federal adjusted gross income (<a href="https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322/">Va. Code § 58.1-322</a>). Because workers’ comp is excluded from federal gross income, it isn’t in the starting number. Virginia’s statute doesn’t mention workers’ comp by name; the result comes from that starting point. Light-duty wages are in your federal income, so Virginia taxes them too. The Social Security exception works differently in Virginia: Virginia subtracts Social Security benefits that are taxed on your federal return, and the part of your comp that reduces a Social Security check counts as a Social Security benefit, so that part generally comes back out of your Virginia income (<a href="https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322.02/">Va. Code § 58.1-322.02</a>; <a href="https://www.law.cornell.edu/uscode/text/26/86" rel="noopener">26 U.S.C. § 86(d)(3)</a>).</p>`,
+      },
+      {
+        id: 'settlement',
+        h2: 'Is a Workers’ Comp Settlement Taxable?',
+        html: `
+          <p>A settlement of a Virginia workers’ comp claim is paid under the Act, and the Commission must approve it (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-701/">Va. Code § 65.2-701</a>). Amounts received under a workers’ compensation act for a job injury fall within the same federal exclusion as the weekly checks (<a href="https://www.law.cornell.edu/cfr/text/26/1.104-1" rel="noopener">26 C.F.R. § 1.104-1(b)</a>). The exclusion covers only comp for the job injury. Money in the same deal for something else, such as agreeing to resign or giving up other claims, may not be covered, and neither is any amount above what the Act provides. The Social Security offset can still matter if you receive disability benefits, so the way a settlement is written can affect that. Here’s more on <a href="/workers-comp-settlement-in-virginia/">workers’ comp settlements in Virginia</a>.</p>`,
       },
     ],
     closing: {
       h2: 'Questions About Your Workers’ Comp Checks?',
-      html: `<p>Pathfinder Injury Law handles only Virginia workers’ compensation claims. Call ${phone} or <a href="#contact">use the contact form</a> on this page.</p>`,
+      html: `<p>Pathfinder Injury Law handles only Virginia workers’ compensation claims, not tax returns. For your return, IRS Publication 525 is the place to start. If your checks are late, short, or stopped, call ${phone} or <a href="#contact">use the contact form</a> on this page.</p>`,
     },
   },
 
