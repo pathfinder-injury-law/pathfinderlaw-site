@@ -1,7 +1,7 @@
 ---
 title: "Permanent Total Disability in Virginia Workers’ Comp: What If You Can’t Go Back to Work?"
 metaTitle: "Permanent Total Disability Workers’ Comp in Virginia"
-description: "In Virginia, permanent total disability pays wage checks for life, but only in three kinds of cases. What it takes, and what you get if you can’t go back to work."
+description: "Virginia permanent total disability pays wage checks for life, but only in three kinds of cases. What it takes, and what you get if you can’t go back to work."
 date: 2026-12-07T17:00:00Z
 updated: 2026-12-07T17:00:00Z
 tags: ["benefits","return-to-work"]
