@@ -86,7 +86,7 @@ The back and neck are not on the schedule. A spine injury can still lead to thes
 - An injury that results in total paralysis for all practical purposes, as the Commission decides from the medical evidence
 - A brain injury so severe that the worker is permanently unemployable in gainful employment
 
-In those cases, the weekly checks continue for the worker’s lifetime with no limit on the total amount ([Va. Code § 65.2-500(D)](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/)). Proving that an injury fits one of these definitions is often the whole fight, because the difference is between a limit of 500 weeks and payments for life.
+In those cases, the weekly checks continue for the worker’s lifetime with no limit on the total amount ([Va. Code § 65.2-500(D)](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/)). Proving that an injury fits one of these definitions is often the whole fight, because the difference is between a limit of 500 weeks and payments for life. Here’s more on [permanent total disability in Virginia](/permanent-total-disability-workers-comp-virginia/).
 
 ## How Long Does Workers’ Comp Pay for Medical Treatment?
 
