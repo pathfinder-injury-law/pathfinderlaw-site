@@ -1,7 +1,7 @@
 ---
 title: "Can Workers’ Comp Deny Surgery or Treatment in Virginia?"
 metaTitle: "Can Workers’ Comp Deny Surgery in Virginia? What to Do"
-description: "A Virginia comp insurer can refuse to pay for surgery, but its refusal isn’t final. The Commission decides. What the insurer must pay and how to fight a denial."
+description: "A Virginia comp insurer can refuse to pay for surgery, but its refusal isn’t final. The Commission decides. What it must pay and how to fight a denial."
 date: 2026-12-07T17:00:00Z
 updated: 2026-12-07T17:00:00Z
 tags: ["medical","insurance"]
