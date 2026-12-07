@@ -178,7 +178,7 @@ export const articlesB = {
     path: '/are-workers-comp-benefits-taxable/',
     title: 'Is Workers’ Comp Taxable in Virginia? Usually Not',
     description:
-      "Workers’ comp checks for a job injury aren’t federal taxable income, and Virginia starts from your federal income. The exceptions: light-duty pay and Social Security.",
+      "Workers’ comp for a job injury isn’t federal taxable income, and Virginia starts from federal income. The exceptions: light-duty pay and Social Security.",
     h1: 'Are Workers’ Comp Benefits Taxable?',
     lead: `
       <p class="lead">No, in most cases. Workers’ comp paid under a workers’ compensation act for a job injury or illness is not taxable income under federal law (<a href="https://www.law.cornell.edu/uscode/text/26/104" rel="noopener">26 U.S.C. § 104(a)(1)</a>; <a href="https://www.irs.gov/publications/p525" rel="noopener">IRS Publication 525</a>). Virginia’s income tax starts from your federal adjusted gross income, so money the IRS excludes generally isn’t taxed by Virginia either (<a href="https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322/">Va. Code § 58.1-322</a>).</p>

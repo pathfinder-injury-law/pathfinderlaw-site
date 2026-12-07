@@ -1,7 +1,7 @@
 ---
 title: "Virginia Workers’ Comp Mileage Reimbursement: Rate, Form, and What Counts"
 metaTitle: "Virginia Workers’ Comp Mileage Rate and Reimbursement"
-description: "Virginia workers’ comp pays mileage to your authorized medical care: $0.76 a mile from July 1, 2026. Which trips count, the form, and what to do if it isn’t paid."
+description: "Virginia workers’ comp pays mileage to authorized medical care: $0.76 a mile from July 1, 2026. Which trips count, the form, and what if it isn’t paid."
 date: 2026-12-07T17:00:00Z
 updated: 2026-12-07T17:00:00Z
 tags: ["medical","benefits"]
