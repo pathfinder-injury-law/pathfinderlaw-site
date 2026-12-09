@@ -9,7 +9,7 @@ tags: ["settlement","benefits"]
 
 *Nothing in this article should be taken as legal advice. Every case is different.*
 
-There is no average payout for a work injury in Virginia, and anyone who quotes you one is guessing. What Virginia workers’ compensation pays is set by law, and it comes in three parts: wage checks while you can’t work, medical treatment, and a set number of weeks of pay if you are left with a permanent loss of use of certain body parts. It does not pay for pain and suffering.
+There is no average payout for a work injury in Virginia, and anyone who quotes you one is guessing. What Virginia workers’ compensation pays is set by law, and it comes in three parts: wage checks while you can’t work, medical treatment, and a set number of weeks of pay if you are left with a permanent loss of use of certain body parts. It does not pay for pain and suffering. Here’s [why](/pain-and-suffering-workers-comp-virginia/).
 
 How much you end up with depends on your wages before the accident, how long you are out of work, what treatment you need, whether there is permanent damage, and, before any of that, whether the accident qualifies at all.
 

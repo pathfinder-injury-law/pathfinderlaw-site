@@ -13,7 +13,7 @@ In Virginia, workers’ comp wage benefits for one injury are generally capped a
 
 Often, something else ends a benefit long before that: going back to work, a doctor’s release, a refused job offer, a settlement, or the insurance company asking the Commission to stop the checks. Each benefit has its own clock, and the rules for one affect the others.
 
-This article is about how long each benefit lasts. For the deadlines to file a claim and to reopen one, here’s [how long a workers’ comp claim can stay open](/how-long-can-a-workers-comp-claim-stay-open/).
+This article is about how long each benefit lasts. For the deadlines to file a claim and to reopen one, here’s [how long a workers’ comp claim can stay open](/how-long-can-a-workers-comp-claim-stay-open/). For the steps of a case from injury to hearing, review, and appeal, here’s [how long a Virginia workers’ comp case takes](/virginia-workers-comp-lawyer/how-long-do-virginia-workers-comp-settlements-take/).
 
 ## How Long Does Each Workers’ Comp Benefit Last?
 

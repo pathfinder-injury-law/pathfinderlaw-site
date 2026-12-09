@@ -346,7 +346,7 @@ export const articlesB = {
             <li><strong>The 500-week limit.</strong> Wage benefits end when they reach the limit, except in cases of permanent and total incapacity (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-518/">§ 65.2-518</a>).</li>
             <li><strong>The claim was never filed in time.</strong> Without a timely claim or an exception, there is no claim to keep open.</li>
           </ul>
-          <p>Here’s more on <a href="/workers-comp-settlement-in-virginia/">workers’ comp settlements in Virginia</a>.</p>`,
+          <p>Here’s more on <a href="/workers-comp-settlement-in-virginia/">workers’ comp settlements in Virginia</a> and <a href="/virginia-workers-comp-lawyer/how-long-do-virginia-workers-comp-settlements-take/">how long a Virginia workers’ comp case takes, start to finish</a>.</p>`,
       },
       {
         id: 'questions',
