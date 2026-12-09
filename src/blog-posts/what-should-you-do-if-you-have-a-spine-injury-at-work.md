@@ -47,7 +47,7 @@ When the Commission learns of your injury, often from your employer’s report, 
 
 ### Receive a Response
 
-After you file a claim, the Virginia Workers’ Compensation Commission will issue an order to the insurance company requiring them to respond to your claim within 30 days either approving or denying it. An initial denial of an accident victim’s workers’ compensation claim is fairly common, so there is no cause for despair just yet. The denial simply means that your employer or their insurance company will not voluntarily pay you benefits. Yet the process is far from over.
+After you file a claim, the Virginia Workers’ Compensation Commission usually orders the insurance company to answer your claim within 30 days, either accepting or denying it. An initial denial of an accident victim’s workers’ compensation claim is fairly common, so there is no cause for despair just yet. The denial simply means that your employer or their insurance company will not voluntarily pay you benefits. Yet the process is far from over.
 
 A denial isn’t the final word. You can ask the Commission for a hearing, and at that hearing, the Commission says the employer and insurer will always be represented by a lawyer.
 

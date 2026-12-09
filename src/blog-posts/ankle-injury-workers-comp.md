@@ -62,7 +62,7 @@ The insurance company will also look for any earlier ankle sprains or injuries. 
 2. **Give your employer written notice within 30 days.** [Virginia law](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-600/) requires written notice to your employer within 30 days of the accident, although exceptions exist. Do it in writing. Late notice can limit or even bar your benefits. Include the date, the place, what you were doing, and what you hurt.
 3. **Write down what was under your foot.** A step, a curb, debris, a wet spot, a pallet edge. Take photos if you can, and note who saw it.
 4. **File your claim with the Virginia Workers’ Compensation Commission.** Notice to your employer is not the same as a claim. The claim must generally be filed with the Commission within two years of the accident, although exceptions apply ([Va. Code § 65.2-601](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-601/)). File it even if the insurance company accepts your injury and starts paying. Here’s [how to file a workers’ comp claim](/how-to-file-a-workers-comp-claim/).
-5. **Watch for the insurance company’s answer.** After you file, the Commission will order the insurance company to respond to your claim within 30 days. It may accept or deny it. Whatever it decides, you can ask the Commission for a hearing.
+5. **Watch for the insurance company’s answer.** After you file, the Commission usually orders the insurance company to answer your claim within 30 days. It can accept or deny it. Whatever it decides, you can ask the Commission for a hearing.
 
 ## What If Your Ankle Needs Surgery?
 

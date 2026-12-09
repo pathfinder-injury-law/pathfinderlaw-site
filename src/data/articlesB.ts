@@ -129,7 +129,7 @@ export const articlesB = {
         id: 'no-award',
         h2: 'If You Don’t Have an Award Yet',
         html: `
-          <p>Until there is an award, the insurance company may pay voluntarily, but there is no Commission order requiring it to pay you. That is why the first step is a filed claim. Once you file, the Commission will order the insurance company to respond within 30 days. It may accept the claim or deny it. If it denies the claim or doesn’t answer, you can ask for a hearing before a deputy commissioner.</p>
+          <p>Until there is an award, the insurance company may pay voluntarily, but there is no Commission order requiring it to pay you. That is why the first step is a filed claim. Once you file, the Commission usually orders the insurance company to answer your claim within 30 days. It can accept the claim or deny it. If it denies the claim or doesn’t answer, you can ask for a hearing before a deputy commissioner.</p>
           <p>File the claim even if the insurance company says it is accepting your injury. A claim must be on file with the Virginia Workers’ Compensation Commission within two years of your date of accident, although exceptions apply. Here’s <a href="/how-to-file-a-workers-comp-claim/">how to file a workers’ comp claim</a>.</p>`,
       },
       {
@@ -256,7 +256,7 @@ export const articlesB = {
         html: `
           <p>The Virginia Workers’ Compensation Act requires notice to your employer within <a href="https://workcomp.virginia.gov/content/injured-workers" rel="noopener">thirty days of the accident</a>, and your claim must be on file with the Virginia Workers’ Compensation Commission within two years of your date of accident, although exceptions apply. Once you’ve done this, the insurance company is responsible for assessing your claim.</p>
           <p>This review is meant to determine whether you were seriously injured, whether your injuries happened on the job, and what funds you’re due for the injuries you suffered.</p>
-          <p>After you file, the Commission will order your employer’s insurance company to respond to your claim within 30 days. It may accept the claim or deny it.</p>`,
+          <p>After you file, the Commission usually orders your employer’s insurance company to answer your claim within 30 days. It can accept the claim or deny it.</p>`,
       },
       {
         id: 'approved-or-denied',
@@ -285,7 +285,7 @@ export const articlesB = {
     ],
     closing: {
       h2: 'Filed Your Claim and Waiting to Hear Back?',
-      html: `<p>The insurance company writes the 30-day answer and the Award Agreement. You decide whether to sign that agreement and whether to ask for a hearing. Pathfinder Injury Law handles only Virginia workers’ compensation claims. Call ${phone} or <a href="#contact">use the contact form</a> on this page.</p>`,
+      html: `<p>The insurance company writes its answer to the Commission’s order and, if it accepts the claim, the Award Agreement. You decide whether to sign that agreement and whether to ask for a hearing. Pathfinder Injury Law handles only Virginia workers’ compensation claims. Call ${phone} or <a href="#contact">use the contact form</a> on this page.</p>`,
     },
   },
 
@@ -557,7 +557,7 @@ export const articlesB = {
               <tr><td>1. Report the injury</td><td>Tell your employer, in writing, what happened, when, and every body part that hurts.</td><td>Within 30 days, although exceptions exist (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-600/" rel="noopener">§ 65.2-600</a>)</td></tr>
               <tr><td>2. Get medical care</td><td>Your employer must offer a panel of at least three doctors. You pick one, and that doctor directs your care.</td><td>Ask for the panel right away (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-603/" rel="noopener">§ 65.2-603</a>)</td></tr>
               <tr><td>3. File a claim with the Commission</td><td>Your own claim, filed with the Virginia Workers’ Compensation Commission. File it even if the insurance company is already paying.</td><td>Within two years, although exceptions apply (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-601/" rel="noopener">§ 65.2-601</a>)</td></tr>
-              <tr><td>4. The insurer accepts or denies</td><td>The Commission orders the insurance company to respond to your claim. If it accepts lost wages, it sends you an Award Agreement. If it denies, you can ask for a hearing.</td><td>The Commission will order the insurance company to respond within 30 days</td></tr>
+              <tr><td>4. The insurer accepts or denies</td><td>The Commission usually orders the insurance company to answer your claim. If it accepts lost wages, it sends you an Award Agreement. If it denies, you can ask for a hearing.</td><td>Usually within 30 days of the Commission’s order</td></tr>
               <tr><td>5. Checks start</td><td>Two-thirds of your average weekly wage while you can’t work. For injuries on or after July 1, 2026, the maximum is $1,507.01 a week. The first seven days are paid only if you are out more than three weeks.</td><td><a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/" rel="noopener">§ 65.2-500</a>, <a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-509/" rel="noopener">§ 65.2-509</a></td></tr>
               <tr><td>6. The checks end</td><td>Your wage checks end when you go back to work at your old wage, the Commission approves the insurer’s request to stop them, the 500-week limit runs out, or the case settles with the Commission’s approval. Medical care under an award can continue after the checks stop.</td><td><a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-708/" rel="noopener">§ 65.2-708</a>, <a href="https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-518/" rel="noopener">§ 65.2-518</a>, <a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-701/" rel="noopener">§ 65.2-701</a>, <a href="https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-603/" rel="noopener">§ 65.2-603</a></td></tr>
             </tbody>
@@ -572,7 +572,7 @@ export const articlesB = {
           <ul>
             <li><strong>Deputy commissioner.</strong> Holds the hearing, hears your testimony, reads the medical records, and issues a written decision. Deputy commissioners act as the trial judges.</li>
             <li><strong>Full Commission.</strong> Reviews a deputy commissioner’s decision if either side asks within 30 days (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-705/" rel="noopener">§ 65.2-705</a>). Miss that window and the decision becomes final.</li>
-            <li><strong>Court of Appeals of Virginia.</strong> Reviews the Full Commission’s decision (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-706/" rel="noopener">§ 65.2-706</a>). The Supreme Court of Virginia sits above all of them.</li>
+            <li><strong>Court of Appeals of Virginia.</strong> Reviews the Full Commission’s decision if either side files a notice of appeal within 30 days (<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-706/" rel="noopener">§ 65.2-706</a>). While that appeal, or a further appeal to the Supreme Court of Virginia, is pending, the employer does not have to pay the award being appealed. The Supreme Court of Virginia sits above all of them.</li>
           </ul>
           <p>You can ask the Commission for a hearing no matter what the insurance company decides, not only after a denial. Here’s <a href="/how-to-appeal-a-workers-comp-denial-in-virginia/">how to appeal a workers’ comp denial in Virginia</a>.</p>`,
       },
