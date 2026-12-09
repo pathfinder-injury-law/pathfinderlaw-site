@@ -28,8 +28,10 @@ const updated = iso ? new Date(`${iso}T12:00:00-05:00`) : null;
 </div>
 
 <style>
-  /* Sage pill with a moss check on the pale sage page; forest text (about 9:1 on sage).
-     Brand Book colors, no stark white. */
+  /* Sky-blue pill (Brand Book blue #6fb1c8) on the pale sage page: Bryn, Dec 9, "some of the Pathfinder
+     sky blue... it draws people's eye because there's not much blue anywhere on the website."
+     Pale sky fill, sky border, sky check with a forest tick; forest text stays dark enough to read
+     (about 9:1). No stark white. */
   .reviewed {
     display: flex;
     flex-wrap: wrap;
@@ -43,8 +45,8 @@ const updated = iso ? new Date(`${iso}T12:00:00-05:00`) : null;
     gap: 0.55rem;
     padding: 0.35rem 1rem 0.35rem 0.4rem;
     border-radius: 999px;
-    background: var(--sage);
-    border: 1px solid color-mix(in srgb, var(--pine) 30%, transparent);
+    background: color-mix(in srgb, var(--sky) 34%, var(--mist));
+    border: 2px solid var(--sky);
     color: var(--forest);
     font-size: 0.95rem;
     font-weight: 500;
@@ -56,7 +58,7 @@ const updated = iso ? new Date(`${iso}T12:00:00-05:00`) : null;
     font-weight: 750;
   }
   .reviewed-badge:hover {
-    background: var(--mist);
+    background: color-mix(in srgb, var(--sky) 48%, var(--mist));
   }
   .reviewed-badge:focus-visible {
     outline: 3px solid var(--amber);
@@ -68,11 +70,11 @@ const updated = iso ? new Date(`${iso}T12:00:00-05:00`) : null;
     height: 1.5rem;
   }
   .reviewed-check circle {
-    fill: var(--moss);
+    fill: var(--sky);
   }
   .reviewed-check path {
     fill: none;
-    stroke: var(--mist);
+    stroke: var(--forest);
     stroke-width: 2.6;
     stroke-linecap: round;
     stroke-linejoin: round;
