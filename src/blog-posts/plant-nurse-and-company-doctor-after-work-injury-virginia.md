@@ -72,7 +72,7 @@ Distance alone doesn’t settle it. In an unpublished 2024 decision, which isn�
 3. **Send the log to the insurance company in writing**, regularly, and keep a copy.
 4. **If it won’t pay,** you can ask the Commission to decide.
 
-The Commission uses a standard rate per mile. We haven’t listed a number here because it changes. Ask the adjuster for the current rate in writing.
+The Commission sets a standard rate per mile and changes it during the year. Here’s the [current Virginia workers’ comp mileage rate and the form to use](/workers-comp-mileage-reimbursement-virginia/).
 
 ## Hurt at the Plant? Call Pathfinder Injury Law
 
