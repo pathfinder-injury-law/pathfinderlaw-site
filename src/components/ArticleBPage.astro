@@ -5,7 +5,7 @@
 // All wording lives in src/data/articlesB.ts so each page's changes from the live site are in one place.
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
-import ReviewedByline from './ReviewedByline.astro';
+import GuideHead from './GuideHead.astro';
 import ContactSection from './ContactSection.astro';
 import { site } from '../data/site';
 import { articlesB } from '../data/articlesB';
@@ -31,14 +31,22 @@ const toc = [
   overlay
   author
 >
-  <PageHero
-    title={page.h1}
-    crumbs={[...parents.map((p) => ({ name: p.name, href: p.path })), { name: page.crumb ?? page.h1 }]}
-  />
+  {practice ? (
+    <PageHero
+      title={page.h1}
+      crumbs={[...parents.map((p) => ({ name: p.name, href: p.path })), { name: page.crumb ?? page.h1 }]}
+    />
+  ) : <PageHero title={page.h1} slim />}
 
   <div class="wrap page-body">
     <article class="prose">
-      {!practice && <ReviewedByline path={page.path} />}
+      {!practice && (
+        <GuideHead
+          title={page.h1}
+          crumbs={[...parents.map((p) => ({ name: p.name, href: p.path })), { name: page.crumb ?? page.h1 }]}
+          path={page.path}
+        />
+      )}
       <Fragment set:html={page.lead} />
       {page.sections.map((s) => (
         <>
