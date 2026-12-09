@@ -34,12 +34,11 @@ const toc = [
   <PageHero
     title={page.h1}
     crumbs={[...parents.map((p) => ({ name: p.name, href: p.path })), { name: page.crumb ?? page.h1 }]}
-  >
-    {!practice && <ReviewedByline path={page.path} />}
-  </PageHero>
+  />
 
   <div class="wrap page-body">
     <article class="prose">
+      {!practice && <ReviewedByline path={page.path} />}
       <Fragment set:html={page.lead} />
       {page.sections.map((s) => (
         <>

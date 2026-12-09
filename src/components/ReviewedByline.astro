@@ -1,5 +1,6 @@
 ---
-// The "who and when" badge on guide pages, under the page title (SkunkWorks idea #2, Dec 9).
+// The "who and when" badge on guide pages, at the top of the article text, just above the first
+// paragraph (Bryn, Dec 9: it belongs with the article, not on the photo band) (SkunkWorks idea #2, Dec 9).
 // Bryn's wording, Dec 9: "Attorney Reviewed - Bryn Swartz, Esq.", shown as a small trust badge
 // with a green check (Bryn: "a little badge thing - with a green checkmark"). The name links to his
 // bio page, which the Article structured data already names as the author. The date is the page's
@@ -25,3 +26,66 @@ const updated = iso ? new Date(`${iso}T12:00:00-05:00`) : null;
   </a>
   {updated && <p class="reviewed-date">Updated <time datetime={iso}>{longDate(updated)}</time></p>}
 </div>
+
+<style>
+  /* Sage pill with a moss check on the pale sage page; forest text (about 9:1 on sage).
+     Brand Book colors, no stark white. */
+  .reviewed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 0 0 1.5rem;
+  }
+  .reviewed-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 1rem 0.35rem 0.4rem;
+    border-radius: 999px;
+    background: var(--sage);
+    border: 1px solid color-mix(in srgb, var(--pine) 30%, transparent);
+    color: var(--forest);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease);
+  }
+  .reviewed-badge strong {
+    font-weight: 750;
+  }
+  .reviewed-badge:hover {
+    background: var(--mist);
+  }
+  .reviewed-badge:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 3px;
+  }
+  .reviewed-check {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .reviewed-check circle {
+    fill: var(--moss);
+  }
+  .reviewed-check path {
+    fill: none;
+    stroke: var(--mist);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .reviewed-date {
+    margin: 0;
+    color: var(--pine);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reviewed-badge {
+      transition: none;
+    }
+  }
+</style>

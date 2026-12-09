@@ -55,12 +55,11 @@ const isList = (b: Block): b is { ul: string[] } => typeof b !== 'string';
   <PageHero
     title={article.h1}
     crumbs={[{ name: 'Workers’ Comp', href: ARTICLE_BASE }, { name: article.crumb }]}
-  >
-    <ReviewedByline path={path} />
-  </PageHero>
+  />
 
   <div class="wrap page-body">
     <article class="prose">
+      <ReviewedByline path={path} />
       {article.intro.map((p, i) => <p class={i === 0 ? 'lead' : undefined} set:html={inline(p)} />)}
 
       {sections.map((s) => (

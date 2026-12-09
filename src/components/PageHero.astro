@@ -28,7 +28,6 @@ const { title, crumbs = [], image = '/images/photos/e4-misty-river.jpg', lockup,
     <!-- Bryn's pick "A" (Nov 4): one cream compass on the photo band, beside the title. Drawn inline, so no request. -->
     {showCompass && <svg class="hero-compass" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path d={compass.ring} /><path class="dots" d={compass.dots} /><path transform="rotate(24 60 70)" d={compass.needle} /></svg>}
     <h1>{title}</h1>
-    <slot />
     {lockup && (
       <div class="lockup">
         <p class="hero-l1">{lockup.line1}</p>
@@ -37,66 +36,3 @@ const { title, crumbs = [], image = '/images/photos/e4-misty-river.jpg', lockup,
     )}
   </div>
 </section>
-<style is:global>
-  /* Guide-page trust badge (ReviewedByline.astro): a mist pill with a moss check on the photo band.
-     Mist and forest, not white, per the Brand Book (no stark white). Forest on mist is about 10:1. */
-  .page-hero .reviewed {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem 1rem;
-    margin: 1.25rem 0 0;
-  }
-  .page-hero .reviewed-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.4rem 1rem 0.4rem 0.45rem;
-    border-radius: 999px;
-    background: var(--mist);
-    color: var(--forest);
-    font-size: 0.98rem;
-    font-weight: 500;
-    line-height: 1.25;
-    text-decoration: none;
-    box-shadow: 0 0.35rem 1rem rgba(20, 35, 26, 0.28);
-    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
-  }
-  .page-hero .reviewed-badge strong {
-    font-weight: 750;
-  }
-  .page-hero .reviewed-badge:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 0.5rem 1.25rem rgba(20, 35, 26, 0.34);
-  }
-  .page-hero .reviewed-badge:focus-visible {
-    outline: 3px solid var(--sun);
-    outline-offset: 3px;
-  }
-  .page-hero .reviewed-check {
-    flex: none;
-    width: 1.6rem;
-    height: 1.6rem;
-  }
-  .page-hero .reviewed-check circle {
-    fill: var(--moss);
-  }
-  .page-hero .reviewed-check path {
-    fill: none;
-    stroke: var(--mist);
-    stroke-width: 2.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .page-hero .reviewed-date {
-    margin: 0;
-    font-weight: 600;
-    font-size: 0.98rem;
-    opacity: 0.95;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .page-hero .reviewed-badge {
-      transition: none;
-    }
-  }
-</style>
