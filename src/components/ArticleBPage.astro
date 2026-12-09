@@ -5,6 +5,7 @@
 // All wording lives in src/data/articlesB.ts so each page's changes from the live site are in one place.
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
+import ReviewedByline from './ReviewedByline.astro';
 import ContactSection from './ContactSection.astro';
 import { site } from '../data/site';
 import { articlesB } from '../data/articlesB';
@@ -14,6 +15,9 @@ interface Props {
 }
 const page = articlesB[Astro.props.slug];
 const parents = page.parents ?? [];
+// The practice page describes the firm's service, not a question, so it gets no reviewed badge
+// (the same split as the Article structured data in Base.astro).
+const practice = page.path === '/virginia-work-injury-lawyer/';
 const toc = [
   ...page.sections.map((s) => ({ id: s.id, label: s.h2 })),
   { id: 'help', label: page.closing.h2 },
@@ -34,6 +38,7 @@ const toc = [
 
   <div class="wrap page-body">
     <article class="prose">
+      {!practice && <ReviewedByline path={page.path} />}
       <Fragment set:html={page.lead} />
       {page.sections.map((s) => (
         <>
