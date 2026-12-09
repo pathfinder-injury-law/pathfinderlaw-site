@@ -83,6 +83,16 @@ const updated = iso ? new Date(`${iso}T12:00:00-05:00`) : null;
     font-size: 0.95rem;
     font-weight: 600;
   }
+  /* Bryn, Dec 9: "move it up a little closer to the line". Less space between the photo band and the
+     badge on pages that start with it (the side column moves up with it). */
+  :global(.page-body:has(> .prose > .reviewed:first-child)) {
+    padding-top: 1.75rem;
+  }
+  @media (min-width: 60rem) {
+    :global(.page-body:has(> .prose > .reviewed:first-child)) {
+      padding-top: 2.25rem;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .reviewed-badge {
       transition: none;
