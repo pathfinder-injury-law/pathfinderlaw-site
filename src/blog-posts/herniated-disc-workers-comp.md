@@ -65,7 +65,7 @@ So the insurance company’s doctor can almost always find “degenerative chang
 2. **Give your employer written notice within 30 days.** [Virginia law](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-600/) requires written notice to your employer within 30 days of the accident, although exceptions exist. Do it in writing. Late notice can limit or even bar your benefits.
 3. **Write down the details.** The object, its weight, your position, the time, and who saw it. In a disc case, these facts often decide whether the claim is an accident or “wear and tear.”
 4. **File your claim with the Virginia Workers’ Compensation Commission.** Notice to your employer is not the same as a claim. The claim must generally be filed with the Commission within two years of the accident, although exceptions apply ([Va. Code § 65.2-601](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-601/)). File it even if the insurance company accepts your injury and starts paying.
-5. **Watch for the insurance company’s answer.** After you file, the Commission will order the insurance company to respond within 30 days. Whatever it decides, you can ask the Commission for a hearing.
+5. **Watch for the insurance company’s answer.** After you file, the Commission usually orders the insurance company to answer within 30 days. Whatever it decides, you can ask the Commission for a hearing.
 
 ## Treatment for a Herniated Disc: Therapy, Injections, Surgery
 

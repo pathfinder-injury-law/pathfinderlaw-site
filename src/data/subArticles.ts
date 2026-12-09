@@ -908,7 +908,7 @@ export const subArticles: SubArticle[] = [
               'Tell your employer about the accident in writing. ' + NOTICE,
               'Your employer or its insurance company must report the injury to the Commission within 10 days after learning of it ([Va. Code § 65.2-900](https://law.lis.virginia.gov/vacode/title65.2/chapter9/section65.2-900/)).',
               'File a claim with the Commission, even if the insurance company accepts your injury and starts paying. ' + FILING + ' A filed claim protects that deadline if anything goes wrong later. Here’s [how to file a workers’ comp claim](/how-to-file-a-workers-comp-claim/).',
-              'After you file, the Commission will order the insurance company to respond to your claim within 30 days. It may accept the claim or deny it.',
+              'After you file, the Commission usually orders the insurance company to answer your claim within 30 days. It can accept the claim or deny it.',
               'If the insurance company accepts your claim for lost wages, it sends you an Award Agreement. Once that is signed and the Commission enters an award, you are paid for the time you are unable to work because of the injury, starting on day 8, and if you are out of work more than three weeks, the first seven days are paid too ([Va. Code § 65.2-509](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-509/)).',
             ],
           },

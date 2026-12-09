@@ -84,7 +84,7 @@ An adjuster can stretch out a claim by asking for the same documents again and a
 The insurance company is on a clock too:
 
 - Your employer or its insurance company must report your injury to the Commission within 10 days after learning of it ([Va. Code § 65.2-900](https://law.lis.virginia.gov/vacode/title65.2/chapter9/section65.2-900/)).
-- After you file a claim with the Commission, the Commission will order the insurance company to respond within 30 days. It may accept the claim or deny it.
+- After you file a claim with the Commission, the Commission usually orders the insurance company to answer it within 30 days. The insurance company can accept the claim or deny it.
 - If a payment is not made within two weeks after it becomes due, the law adds 20 percent to the unpaid amount, unless the Commission finds the delay had good cause ([Va. Code § 65.2-524](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-524/)).
 
 Your own deadlines matter more. You must give your employer written notice within 30 days of the accident, and your claim must be filed with the Commission within two years, although exceptions apply. File it even if the insurance company is paying. Here’s [how to file a workers’ comp claim](/how-to-file-a-workers-comp-claim/).
