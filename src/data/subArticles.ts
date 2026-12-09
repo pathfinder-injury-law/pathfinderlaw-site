@@ -475,7 +475,7 @@ export const subArticles: SubArticle[] = [
       {
         h2: 'What Workers’ Comp Doesn’t Cover',
         blocks: [
-          'Workers’ comp does not pay for pain and suffering. It pays for specific things: medical care, part of your lost wages, and permanent loss of use of certain body parts. Here’s [how impairment ratings work](/impairment-rating-virginia-workers-comp/).',
+          'Workers’ comp does not pay for pain and suffering. It pays for specific things: medical care, part of your lost wages, and permanent loss of use of certain body parts. Here’s [why comp doesn’t pay for pain and suffering](/pain-and-suffering-workers-comp-virginia/) and [how impairment ratings work](/impairment-rating-virginia-workers-comp/).',
         ],
       },
     ],
@@ -765,37 +765,106 @@ export const subArticles: SubArticle[] = [
 
   {
     slug: 'how-long-do-virginia-workers-comp-settlements-take',
-    title: "How Long Does a Workers' Comp Settlement Take in Virginia?",
+    title: 'How Long Does a Virginia Workers’ Comp Case Take?',
     description:
-      "The trusted team at Pathfinder Injury Law will guide you through the Virginia workers' compensation claim process. Read more on our website.",
-    h1: 'How Long Do Virginia Workers’ Comp Settlements Take?',
-    crumb: 'How Long Settlements Take',
+      'A Virginia workers’ comp case from injury to hearing, review, appeal, and settlement: each step, the deadlines, and what the law does and doesn’t set.',
+    h1: 'How Long Does a Virginia Workers’ Comp Case Take, Start to Finish?',
+    crumb: 'How Long a Case Takes',
     intro: [
-      'After a serious injury at work, it can be tough to wait for your Workers’ Comp benefits to arrive. You may be worried about how long your Virginia Workers’ Comp settlement will take, especially as your medical bills and other debts pile up.',
-      'Here’s the good news: a lawyer from Pathfinder Injury Law may be able to help you understand the process. If you’re struggling to overcome your injuries following a work accident, take a look at how you can get your benefits as soon as possible and how a [Workers’ Comp lawyer in Virginia](/virginia-workers-comp-lawyer/) can help.',
-      'A settlement is optional. Nobody can force you to settle. Settlement ends the benefits it covers, and the Commission must approve all settlements.',
+      'There is no set length for a Virginia workers’ comp case, and a settlement is only one way it can end. An accepted claim can run for years of checks and medical care. A disputed claim adds a hearing, a Full Commission review, and sometimes an appeal. What the law does set are deadlines, and those start running right after the accident.',
+      'Here is the case from start to finish, in order: what happens at each step, which deadlines apply, and where the waiting usually comes from. How long a case takes depends on what happens at each step, and the law gives few time limits for the insurance company’s steps.',
+      'A settlement is optional. Nobody can force you to settle. Settlement ends the benefits it covers, and the Commission must approve all settlements ([Va. Code § 65.2-701](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-701/)).',
     ],
     sections: [
       {
-        h2: 'Filing Your Claim Quickly',
+        h2: 'Step 1: Report the Injury and Get Treatment',
         blocks: [
-          'After a work accident, you need to report your injuries to your employer and request your Workers’ Comp benefits as soon as possible. ' + NOTICE + ' ' + FILING,
-          'If you were hurt at work, see a doctor promptly, even if the injury seems minor. Delayed injuries may not be obvious right away, and it can hurt your claim if the insurance company thinks you weren’t injured in the accident. Getting looked at as soon as possible helps erase those doubts.',
+          'The first deadline is the shortest. ' + NOTICE + ' The notice has to be written, and it has to say who you are, when and where the accident happened, and the nature and cause of the injury ([Va. Code § 65.2-600](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-600/)).',
+          'The employer, or its insurance company, then has to report the injury to the Commission within 10 days after the injury and the employer’s knowledge of it ([Va. Code § 65.2-900](https://law.lis.virginia.gov/vacode/title65.2/chapter9/section65.2-900/)). Get medical care for the injury right away, and here’s [how the choice of doctor works](/virginia-workers-comp-doctor/).',
         ],
       },
       {
-        h2: 'Getting Compensated Isn’t Always Simple',
+        h2: 'Step 2: The 7-Day Waiting Period',
         blocks: [
-          'You may have thought you did everything right and on time, so your Workers’ Comp benefits should arrive soon, right? But you may have instead received a denial letter, leaving you without funds for your needs, like utilities and groceries.',
-          'That means it may take a little longer to get your Virginia Workers’ Comp settlement, but that doesn’t mean you’re out of luck. Your Workers’ Comp lawyer can look into why you were denied compensation before your Workers’ Comp hearing. They can also represent you at a hearing before the Commission to dispute that decision as soon as possible.',
+          'Wage checks don’t cover the first seven calendar days you can’t work. Checks start on day 8, and if you are out more than three weeks, the first seven days are paid back ([Va. Code § 65.2-509](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-509/)). Medical care isn’t part of the waiting period. Here’s [when workers’ comp starts paying](/virginia-workers-comp-lawyer/when-does-virginia-workers-comp-start-paying/).',
+        ],
+      },
+      {
+        h2: 'Step 3: File Your Claim With the Commission',
+        blocks: [
+          'A claim must be on file with the Commission within two years of the accident, or the right to compensation is barred ([Va. Code § 65.2-601](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-601/)). Always file, even if the insurance company accepts your injury and starts paying. A filed claim protects that deadline if anything goes wrong later. The Commission’s rules call for a signed, written claim stating who you are, your employer, the date of the accident, the injury, the benefits you’re seeking, and the periods you were disabled ([Commission Rule 1.1](https://www.workcomp.virginia.gov/documents/rules-commission)). Here’s [how to file a workers’ comp claim](/how-to-file-a-workers-comp-claim/).',
+        ],
+      },
+      {
+        h2: 'Step 4: The Insurance Company Accepts or Denies',
+        blocks: [
+          'After the claim is filed, the insurance company decides whether to accept or deny it. The Commission can order the employer to say whether the claim is accepted or to give its reasons for denying it ([Commission Rule 1.5](https://www.workcomp.virginia.gov/documents/rules-commission)). A denial has to be sent to you and to the Commission in writing, promptly ([Commission Rule 4.1](https://www.workcomp.virginia.gov/documents/rules-commission)).',
+          'If the parties reach an agreement as to compensation, it is filed with the Commission, and the Commission has to approve it before it binds anyone ([Va. Code § 65.2-701](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-701/)). If a payment is more than two weeks late, the law adds a 20 percent penalty unless the Commission finds the payment was made as promptly as practicable and the delay had good cause outside the employer’s control ([Va. Code § 65.2-524](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-524/)).',
+          'An accepted claim isn’t the end of the waiting. Checks and treatment can continue for a long time, and each stage of recovery can bring new disputes: an independent medical exam, a release to light duty, or whether you’ve [reached maximum medical improvement](/virginia-workers-comp-lawyer/what-is-maximum-medical-improvement-in-virginia-workers-comp-claims/). Here’s [how long each workers’ comp benefit lasts](/how-long-does-workers-comp-last-in-virginia/).',
+        ],
+      },
+      {
+        h2: 'Step 5: Ask the Commission for a Hearing',
+        blocks: [
+          'If you and the insurance company can’t agree, either of you can apply to the Commission for a hearing ([Va. Code § 65.2-702](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-702/)). You can ask for a hearing no matter what the insurance company decides. You don’t have to wait for a denial. ' + DISPUTE,
+          'The Commission sets the hearing date right after it receives the application, and the hearing is to be held “as soon as practicable.” The law doesn’t put a number of weeks on that ([Va. Code § 65.2-702](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-702/)). Some disputes are decided on the written record without a hearing, when no material fact is in dispute ([Commission Rule 2.1](https://www.workcomp.virginia.gov/documents/rules-commission)). Others can be referred to alternative dispute resolution before they get to a hearing ([Commission Rule 1.9](https://www.workcomp.virginia.gov/documents/rules-commission)).',
+          'Urgent disputes have a faster track. If the employer has applied to stop your benefits and the Commission has found probable cause to suspend them, or if a dispute comes up after the Commission has determined the accident is compensable, you can ask for an expedited hearing. You have to show that waiting would cause severe economic hardship. If the hearing is granted, the hearing is set between 10 and 28 days later, and the deputy commissioner issues an opinion within 14 days after the record closes ([Commission Rule 2.3](https://www.workcomp.virginia.gov/documents/rules-commission)).',
+        ],
+      },
+      {
+        h2: 'Step 6: The Hearing Before a Deputy Commissioner',
+        blocks: [
+          'A hearing is conducted as a judicial proceeding before a deputy commissioner, who acts as the trial judge. Witnesses testify under oath and a record is made, and the Commission isn’t bound by the technical rules of evidence ([Commission Rule 2.2](https://www.workcomp.virginia.gov/documents/rules-commission)). The Commission charges no fee for a hearing ([Workers’ Compensation Commission](https://www.workcomp.virginia.gov/hearings)).',
+          'Most of the work happens before that day: gathering medical records, deciding which witnesses to call, and designating the records that will be evidence. Here’s [how to prepare for a Virginia workers’ comp hearing](/virginia-workers-comp-lawyer/how-to-prepare-for-a-virginia-workers-comp-hearing/).',
+        ],
+      },
+      {
+        h2: 'Step 7: The Deputy Commissioner’s Decision',
+        blocks: [
+          'After the hearing, the deputy commissioner issues an opinion and award on the issues in dispute ([Va. Code § 65.2-704](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-704/)). The Commission’s rules set a 14-day deadline for that decision only for expedited hearings. For an ordinary hearing, the rules don’t set one.',
+          'A deputy commissioner’s decision isn’t the final word, and it isn’t binding on other cases. A side that wants the full Commission to review it has 30 days from the date the award is issued.',
+        ],
+      },
+      {
+        h2: 'Step 8: Review by the Full Commission',
+        blocks: [
+          'The next step is a request for review by the full Commission, which has appellate authority over deputy commissioners. A request has to be filed within 30 days after the award is issued ([Va. Code § 65.2-705](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-705/); [Commission Rule 3.1](https://www.workcomp.virginia.gov/documents/rules-commission)). If one side asks for review, the other side has 14 days after that application to file its own request ([§ 65.2-705](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-705/)).',
+          'The request should point to the specific findings of fact and conclusions of law that are being challenged, and an error that isn’t assigned may be treated as waived ([Commission Rule 3.1](https://www.workcomp.virginia.gov/documents/rules-commission)). New evidence is generally not allowed at this stage unless the parties agree ([Commission Rule 3.3](https://www.workcomp.virginia.gov/documents/rules-commission)). The Commission sets a schedule for written statements, and a party can ask for oral argument when it files the request for review, and the Commission may grant it ([Commission Rule 3.2 and 3.4](https://www.workcomp.virginia.gov/documents/rules-commission)). Here’s [how the review deadline works](/how-to-appeal-a-workers-comp-denial-in-virginia/).',
+        ],
+      },
+      {
+        h2: 'Step 9: Appeal to the Court of Appeals of Virginia',
+        blocks: [
+          'A Full Commission award can be appealed to the Court of Appeals of Virginia. You can’t appeal a deputy commissioner’s decision until the full Commission has reviewed it ([Va. Code § 65.2-706](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-706/)). The notice of appeal has to be filed with the clerk of the Commission within 30 days of the award ([§ 65.2-706](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-706/)).',
+          'Appeals are decided on the record the Commission made, which is why the hearing matters so much. On questions of fact, the Commission’s award is conclusive ([§ 65.2-706](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-706/)), and a court will leave the Commission’s fact findings alone if credible evidence supports them (a Court of Appeals decision involving Goodyear Tire, Tuck v. Goodyear Tire & Rubber Co., 47 Va. App. 276 (2005)), so the appeal is mostly about legal error. A party who loses in the Court of Appeals can petition the Supreme Court of Virginia to hear the case, but the Supreme Court decides whether to take it ([Va. Code § 17.1-411](https://law.lis.virginia.gov/vacode/title17.1/chapter4/section17.1-411/)).',
+        ],
+      },
+      {
+        h2: 'Where Settlement Fits In',
+        blocks: [
+          'Settlement isn’t a step at the end of the line. It can happen at almost any point: after the claim is accepted, before a hearing, after a decision, or while an appeal is pending. Any agreement needs the Commission’s approval, and the Commission approves it only if it clearly finds the agreement is in your best interests ([Va. Code § 65.2-701](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-701/)).',
+          'A settlement ends the benefits it covers. That is why the timing matters as much as the number: settling before surgery, before you reach maximum medical improvement, or before a dispute is decided changes what you know when you sign. Here’s [whether to accept a lump sum](/should-i-accept-a-lump-sum-settlement-for-my-workers-comp-claim/), [how to settle before or after surgery](/settle-workers-comp-before-or-after-surgery-virginia/), and [how a settlement is calculated](/virginia-workers-comp-lawyer/how-to-calculate-a-virginia-workers-comp-settlement/).',
+        ],
+      },
+      {
+        h2: 'The Deadlines That Don’t Wait',
+        blocks: [
+          {
+            ul: [
+              'Written notice to your employer: within 30 days of the accident ([§ 65.2-600](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-600/)).',
+              'Claim filed with the Commission: within two years of the accident ([§ 65.2-601](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-601/)).',
+              'Request for Full Commission review: within 30 days after the award is issued ([§ 65.2-705](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-705/)).',
+              'Notice of appeal to the Court of Appeals: within 30 days of the Full Commission’s award ([§ 65.2-706](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-706/)).',
+            ],
+          },
+          'Exceptions exist to some of these, but a missed deadline can end a claim. The time between them is where cases get long. Here’s [how long a workers’ comp claim can stay open](/how-long-can-a-workers-comp-claim-stay-open/).',
         ],
       },
     ],
     closing: {
-      h2: 'Waiting on Your Virginia Workers’ Comp Benefits?',
+      h2: 'Waiting on a Virginia Workers’ Comp Case?',
       blocks: [
-        'After you’re injured in a work accident, there’s no single answer for how long your Virginia Workers’ Comp settlement will take. You may already be worried about how you’ll cover your family expenses in the meantime and pay off those bills.',
-        'At [Pathfinder Injury Law](/), we’re ready to help with your Workers’ Comp claim as soon as possible. That’s why we offer free consultations with a Workers’ Comp lawyer in Virginia. If you’re struggling to settle your Workers’ Comp claim quickly, call {phone} or fill out the {contact} below.',
+        'The length of a case depends on what the insurance company does at each step and whether a dispute reaches a hearing. Each step has deadlines that keep running while you wait. [Pathfinder Injury Law](/) handles only Virginia workers’ compensation claims. Call {phone} or use the {contact} on this page.',
       ],
     },
   },
