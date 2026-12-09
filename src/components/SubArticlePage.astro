@@ -5,7 +5,7 @@
 // contact form.
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
-import GuideHead from './GuideHead.astro';
+import ReviewedByline from './ReviewedByline.astro';
 import ContactSection from './ContactSection.astro';
 import { site } from '../data/site';
 import { subArticles, ARTICLE_BASE, type Block, type SubArticle } from '../data/subArticles';
@@ -52,15 +52,14 @@ const isList = (b: Block): b is { ul: string[] } => typeof b !== 'string';
   overlay
   author
 >
-  <PageHero title={article.h1} slim />
+  <PageHero
+    title={article.h1}
+    crumbs={[{ name: 'Workers’ Comp', href: ARTICLE_BASE }, { name: article.crumb }]}
+  />
 
   <div class="wrap page-body">
     <article class="prose">
-      <GuideHead
-        title={article.h1}
-        crumbs={[{ name: 'Workers’ Comp', href: ARTICLE_BASE }, { name: article.crumb }]}
-        path={path}
-      />
+      <ReviewedByline path={path} />
       {article.intro.map((p, i) => <p class={i === 0 ? 'lead' : undefined} set:html={inline(p)} />)}
 
       {sections.map((s) => (

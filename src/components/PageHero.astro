@@ -11,17 +11,9 @@ interface Props {
   lockup?: { line1: string; line2: string };
   // The 404 and thank-you bodies draw their own compass on a map band, so they turn this one off.
   compass?: boolean;
-  // Guide pages (Bryn, Dec 9): a thin photo strip only. The breadcrumb, title, reviewed badge and date
-  // sit at the top of the article instead (GuideHead.astro), so the title reads with the text below it.
-  slim?: boolean;
 }
-const { title, crumbs = [], image = '/images/photos/e4-misty-river.jpg', lockup, compass: showCompass = true, slim = false } = Astro.props;
+const { title, crumbs = [], image = '/images/photos/e4-misty-river.jpg', lockup, compass: showCompass = true } = Astro.props;
 ---
-{slim ? (
-<div class="page-hero-slim" aria-hidden="true">
-  <Photo class="hero-photo" src={image} alt="" width="2000" height="1333" sizes="100vw" fetchpriority="high" />
-</div>
-) : (
 <section class:list={['page-hero', 'on-dark', lockup && 'page-hero-lockup']}>
   <Photo class="hero-photo" src={image} alt="" width="2000" height="1333" sizes="100vw" fetchpriority="high" />
   <div class="wrap">
@@ -44,39 +36,3 @@ const { title, crumbs = [], image = '/images/photos/e4-misty-river.jpg', lockup,
     )}
   </div>
 </section>
-)}
-<style is:global>
-  /* Guide pages: a thin strip of the same Blue Ridge photo, with the same soft shade, and no text on it. */
-  .page-hero-slim {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    height: clamp(5.5rem, 10vw, 9rem);
-    background: var(--forest);
-  }
-  .page-hero-slim .hero-photo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 45%;
-    z-index: -2;
-  }
-  .page-hero-slim::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(0deg, rgba(20, 36, 27, 0.35) 0%, rgba(20, 36, 27, 0.1) 100%);
-  }
-  /* The title now starts the article, so the gap above it can be smaller. */
-  .page-hero-slim + .page-body {
-    padding-top: 2rem;
-  }
-  @media (min-width: 60rem) {
-    .page-hero-slim + .page-body {
-      padding-top: 3rem;
-    }
-  }
-</style>
