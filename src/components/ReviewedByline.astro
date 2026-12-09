@@ -1,0 +1,27 @@
+---
+// The "who and when" badge on guide pages, under the page title (SkunkWorks idea #2, Dec 9).
+// Bryn's wording, Dec 9: "Attorney Reviewed - Bryn Swartz, Esq.", shown as a small trust badge
+// with a green check (Bryn: "a little badge thing - with a green checkmark"). The name links to his
+// bio page, which the Article structured data already names as the author. The date is the page's
+// own last-change date from src/data/pageDates.json (scripts/page-dates.mjs), the same date the
+// sitemap and the Article dateModified use, so all three agree. No date on file, no date shown.
+import pageDates from '../data/pageDates.json';
+import { longDate } from '../data/blogPosts';
+
+interface Props {
+  path: string;
+}
+const iso = (pageDates as Record<string, string>)[Astro.props.path];
+// Noon Eastern keeps the day from slipping when longDate formats it in America/New_York.
+const updated = iso ? new Date(`${iso}T12:00:00-05:00`) : null;
+---
+<div class="reviewed">
+  <a class="reviewed-badge" href="/bryn-swartz/">
+    <svg class="reviewed-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="12" />
+      <path d="M6.5 12.5l3.6 3.6 7.4-7.6" />
+    </svg>
+    <span><strong>Attorney Reviewed</strong> - Bryn Swartz, Esq.</span>
+  </a>
+  {updated && <p class="reviewed-date">Updated <time datetime={iso}>{longDate(updated)}</time></p>}
+</div>
