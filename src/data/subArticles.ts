@@ -577,39 +577,75 @@ export const subArticles: SubArticle[] = [
   },
 
   {
+    // Rewritten Dec 7, 2026 (file 58 #3, W2-1): "does workers comp cover lost wages" 416 impressions at
+    // 27.8, "does workers comp pay for lost wages" 154 at 29.5 (Search Console). This page owns the
+    // "lost wages" question; timing lives on when-does-...-start-paying and the yes/no on if-i-get-injured.
     slug: 'does-virginia-workers-comp-pay-for-lost-wages',
-    title: "Does Virginia Workers’ Comp Pay for Lost Wages?",
+    title: 'Does Workers’ Comp Cover Lost Wages in Virginia?',
     description:
-      "Can you get workers' comp for lost wages after a work accident? Here's what Pathfinder Injury Law wants you to know. Call 804-505-0633.",
+      'Yes, in part. Virginia workers’ comp pays two-thirds of your average weekly wage while you can’t work, and part of the gap on light duty. How it’s figured.',
     h1: 'Does Virginia Workers’ Comp Pay for Lost Wages?',
     crumb: 'Does Workers’ Comp Pay Lost Wages?',
     intro: [
-      'After a serious work injury in Virginia, you may be directed to your Workers’ Comp benefits to recover from your injuries. You can’t cover your bills and needs without your wages, so it’s vital that you get coverage.',
-      'But does Virginia Workers’ Comp pay for lost wages? Yes, in part. Here’s how wage benefits work.',
+      'Yes, but not all of them. While a doctor says you can’t work because of a covered injury, Virginia workers’ comp pays two-thirds of your average weekly wage, up to a weekly maximum: $1,507.01 for injuries on or after July 1, 2026 ([Va. Code § 65.2-500](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/); [Commission rates](https://www.workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage)). If you go back on light duty for less money, it pays two-thirds of the difference ([Va. Code § 65.2-502](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-502/)).',
+      'Everything turns on one number, your average weekly wage. Here’s how lost wages are paid, how that number is figured, and what workers’ comp doesn’t replace.',
     ],
     sections: [
       {
-        h2: 'Your Virginia Wage Replacement Benefits',
+        h2: 'Which Lost Wages Does Workers’ Comp Pay?',
         blocks: [
-          'When you’re hurt on the job in Virginia, you may be due benefits that cover your losses for a work accident. You may expect coverage for your medical bills, from specialist care to travel costs. But what about your wages?',
-          'Disability benefits replace a portion of the wages you would have received. Although you won’t receive your full paycheck, these funds can help keep you and your family supported and fed while you heal from your injuries.',
-          'If the insurance company accepts your claim for lost wages, it sends you an Award Agreement. Once that is signed and the Commission enters an award, you are paid for the time you are unable to work because of the injury, starting on day 8, and if you are out of work more than three weeks, the first seven days are paid too ([Va. Code § 65.2-509](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-509/)).',
+          'Virginia pays lost wages in two main ways, depending on whether you can work at all:',
+          {
+            ul: [
+              'Out of work completely (temporary total disability): two-thirds of your average weekly wage, up to the weekly maximum. For injuries on or after July 1, 2026, the minimum is $376.75, or your full average weekly wage if it is less than that ([Va. Code § 65.2-500](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/); [Commission rates](https://www.workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage)).',
+              'Back at work for less pay (temporary partial disability): two-thirds of the difference between what you earned before the injury and what you earn now, for example on light duty or fewer hours ([Va. Code § 65.2-502](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-502/)).',
+            ],
+          },
+          'A permanent rating for an arm, leg, hand, foot, or other listed body part is paid separately, as a set number of weeks at your compensation rate ([Va. Code § 65.2-503](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-503/)). Here’s [how impairment ratings work in Virginia](/impairment-rating-virginia-workers-comp/).',
         ],
       },
       {
-        h2: 'How Much Do Wage Checks Pay?',
+        h2: 'How Is Your Average Weekly Wage Figured?',
         blocks: [
-          'The funds you receive depend on your original wages and the severity of your injuries. For example, if you’re unable to work in any capacity, you may be eligible for total disability benefits. ' + TTD,
-          'But let’s say you injured your back at work. You may be unable to perform all your usual tasks at work, but you’re able to work to some degree. In these cases, you may receive wages for the work you’re able to do, as well as partial disability benefits. ' +
-            TPD,
-          'Wondering about taxes on these checks? Read [Are Workers’ Comp benefits taxable?](/are-workers-comp-benefits-taxable/)',
+          'Your average weekly wage is generally your total earnings, including overtime pay, from the job where you got hurt during the 52 weeks before the injury, divided by 52. When that method would be unfair, for example because you worked there only a short time, the Commission can use another one, such as the wages of a similar worker ([Va. Code § 65.2-101](https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/)).',
+          'Mistakes here are common, and they shrink every check for as long as you are paid. Check the wage figure on any Award Agreement before you sign it against your own pay stubs, and look for these:',
+          {
+            ul: [
+              'Overtime left out',
+              'Weeks you didn’t work counted as zero when they shouldn’t be',
+              'Only part of the year counted when you worked the whole year',
+              'A raise or a new position not reflected',
+            ],
+          },
+          'Here’s [how Virginia workers’ comp benefits are calculated](/virginia-workers-comp-lawyer/how-is-workers-comp-calculated-in-virginia/).',
+        ],
+      },
+      {
+        h2: 'What Workers’ Comp Doesn’t Replace',
+        blocks: [
+          {
+            ul: [
+              'Your full paycheck. The checks are two-thirds of your average weekly wage, up to the maximum, not your regular pay.',
+              'The first seven days out of work, unless you are out more than three weeks ([Va. Code § 65.2-509](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-509/)). Here’s [when Virginia workers’ comp starts paying](/virginia-workers-comp-lawyer/when-does-virginia-workers-comp-start-paying/).',
+              'Pain and suffering. Virginia workers’ comp doesn’t pay for it.',
+              'Time your doctor says you can do your regular job. Lost wages are paid only for time your doctor says you can’t work, or can work only with restrictions, because of the injury.',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'How Long Are Lost Wages Paid?',
+        blocks: [
+          'Total disability checks continue while a doctor keeps you out of work, and partial disability checks continue while you earn less because of the injury. Total and partial checks together are generally capped at 500 weeks, with exceptions such as permanent and total incapacity ([Va. Code § 65.2-518](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-518/)). Weeks of total disability count against the time allowed for partial disability ([Va. Code § 65.2-502](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-502/)).',
+          'Checks can stop sooner. Turning down a light-duty job that fits your restrictions can suspend them while the refusal lasts ([Va. Code § 65.2-510](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-510/)). Here’s [how long workers’ comp lasts in Virginia](/how-long-does-workers-comp-last-in-virginia/).',
+          'Lost-wage checks are generally not taxed as income. Here’s [whether workers’ comp is taxable](/are-workers-comp-benefits-taxable/).',
         ],
       },
     ],
     closing: {
       h2: 'Not Getting Your Wage Checks?',
       blocks: [
-        'Pathfinder Injury Law handles only Virginia workers’ compensation claims. Call {phone} or fill out the [form on this page](#contact).',
+        'Most wage disputes come down to the average weekly wage, the doctor’s work status, or a light-duty offer, and each one turns on records you can check. [Pathfinder Injury Law](/) handles only Virginia workers’ compensation claims. Call {phone} or use the {contact} on this page.',
       ],
     },
   },
@@ -792,8 +828,7 @@ export const subArticles: SubArticle[] = [
       {
         h2: 'How Much Do the Checks Pay?',
         blocks: [
-          TTD + ' The maximum is tied by law to Virginia’s average weekly wage and changes every July 1, so the one that applies to you depends on your date of injury. For injuries on or after July 1, 2026, the maximum is $1,507.01 a week and the minimum is $376.75 ([Commission rates](https://www.workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage); [Va. Code § 65.2-500](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/)). Here’s [how Virginia workers’ comp benefits are calculated](/virginia-workers-comp-lawyer/how-is-workers-comp-calculated-in-virginia/).',
-          TPD,
+          'Two-thirds of your average weekly wage while you can’t work, up to a weekly maximum that can change every July 1. For injuries on or after July 1, 2026, the maximum is $1,507.01 ([Va. Code § 65.2-500](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/); [Commission rates](https://www.workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage)). On light duty for less pay, the checks are two-thirds of the difference. Here’s [how Virginia workers’ comp pays lost wages](/virginia-workers-comp-lawyer/does-virginia-workers-comp-pay-for-lost-wages/) and how your average weekly wage is figured.',
         ],
       },
       {
@@ -836,9 +871,12 @@ export const subArticles: SubArticle[] = [
 
   {
     slug: 'if-i-get-injured-at-work-in-virginia-do-i-get-paid',
-    title: "Do You Get Paid If You’re Hurt at Work in Virginia?",
+    // Refreshed Dec 7, 2026 (file 58 #3, W2-1): "accident at work do you get paid" and its variants
+    // (about 640 impressions at positions 35 to 59) plus "if i get injured at work do i get paid" (254 at
+    // 30.1). This page owns the yes/no question; the wage math lives on the lost-wages page.
+    title: 'Accident at Work: Do You Get Paid in Virginia?',
     description:
-      "Yes, if the injury is covered. Virginia workers’ comp pays two-thirds of your average weekly wage, up to $1,507.01 a week, starting on day 8.",
+      "Yes, if the accident is covered. Virginia workers’ comp pays two-thirds of your average weekly wage from day 8, but not your full paycheck. Who pays and when.",
     h1: 'If I Get Injured at Work in Virginia, Do I Get Paid?',
     crumb: 'Do I Get Paid If Injured at Work?',
     intro: [
@@ -857,7 +895,7 @@ export const subArticles: SubArticle[] = [
               'Medical treatment: care that is reasonable, necessary, and causally related to the accident, from the first day ([Va. Code § 65.2-603](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-603/)).',
             ],
           },
-          'Your average weekly wage is generally your total earnings, including overtime pay, from the job where you got hurt during the 52 weeks before the injury, divided by 52 ([Va. Code § 65.2-101](https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/)). Mistakes in that number shrink every check. Here’s [how Virginia workers’ comp benefits are calculated](/virginia-workers-comp-lawyer/how-is-workers-comp-calculated-in-virginia/).',
+          'Here’s [how lost wages are paid and how your average weekly wage is figured](/virginia-workers-comp-lawyer/does-virginia-workers-comp-pay-for-lost-wages/).',
         ],
       },
       {
@@ -876,15 +914,8 @@ export const subArticles: SubArticle[] = [
       {
         h2: 'What Has to Happen Before You Get Paid',
         blocks: [
-          {
-            ul: [
-              'Tell your employer about the accident in writing. ' + NOTICE,
-              'File a claim with the Commission, even if the insurance company accepts your injury and starts paying. ' + FILING + ' A filed claim protects that deadline if anything goes wrong later. Here’s [how to file a workers’ comp claim](/how-to-file-a-workers-comp-claim/).',
-              'After you file, the Commission will order the insurance company to respond to your claim within 30 days. It may accept the claim or deny it.',
-              'If it accepts, it sends you an Award Agreement. Once that is signed and the Commission enters an award, you are paid for the time you can’t work because of the injury.',
-            ],
-          },
-          'Be careful what you say to the [insurance adjuster](/how-to-avoid-work-comp-adjusters-tricks/), and do not assume they are looking out for you. Here’s [what to know before giving a recorded statement](/insurance-recorded-statement/) and [when Virginia workers’ comp starts paying](/virginia-workers-comp-lawyer/when-does-virginia-workers-comp-start-paying/).',
+          'Three things usually have to happen: you tell your employer about the accident in writing, the insurance company accepts the claim or the Commission orders it to pay, and the injury keeps you out of work, or earning less, for more than seven days. ' + NOTICE + ' File a claim with the Commission too, even if the insurance company accepts your injury and starts paying. ' + FILING,
+          'Here’s [when Virginia workers’ comp starts paying](/virginia-workers-comp-lawyer/when-does-virginia-workers-comp-start-paying/), step by step, and [how to file a workers’ comp claim](/how-to-file-a-workers-comp-claim/).',
         ],
       },
       {

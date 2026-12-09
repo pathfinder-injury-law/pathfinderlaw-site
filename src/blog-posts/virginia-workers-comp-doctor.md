@@ -104,7 +104,7 @@ Emergency care is one of the situations where the Commission can order the emplo
 
 ### Does the Insurance Company Have to Pay for Everything My Doctor Orders?
 
-It is required to pay for treatment that is reasonable, necessary, and related to the accident. That doesn’t mean it will. Insurance companies often push back on surgery, injections, and specialist referrals. If it refuses, you can ask the Commission for a hearing.
+It is required to pay for treatment that is reasonable, necessary, and related to the accident. That doesn’t mean it will. Insurance companies often push back on surgery, injections, and specialist referrals. If it refuses, you can ask the Commission for a hearing. Here’s [what to do if workers’ comp denies surgery or treatment](/can-workers-comp-deny-surgery-virginia/).
 
 ## Talk to Pathfinder Injury Law About Your Medical Care
 
