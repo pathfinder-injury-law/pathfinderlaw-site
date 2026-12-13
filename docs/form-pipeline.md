@@ -13,7 +13,7 @@ How the website's contact forms work, what a person must do before launch, and h
 7. It emails both inboxes (`bswartz@` and `mtruman@pathfinderlaw.com`, nobody else) through Gmail, sent as `admin@pathfinderlaw.com`, with Reply-To set to the visitor. Screened messages get "[Screened]" at the start of the subject.
 8. It records in the database whether the email was delivered. If sending fails, the visitor sees the firm's phone number (804-505-0633) instead of a success message, and the outside alarm is pinged.
 9. If Gmail refused the email, the Worker tries again on its own every 15 minutes (up to 3 times, within 24 hours). See "Re-send of undelivered leads" below.
-10. **Intake sheet (added Nov 19, 2026; off until its two secrets are set).** After the email step, the Worker also posts the lead to the firm's Google Sheet "Intake" tab through a signed call. This is extra: steps 4 to 9 do not depend on it. See "Intake sheet push" below.
+10. **Case app lead push (reworked Dec 13, 2026; off until its two secrets are set).** After the email step, the Worker also posts each real entry to the firm's case app through a signed call. This is extra: steps 4 to 9 do not depend on it. See "Case app lead push" below.
 
 ### The step-by-step questions (added Oct 31, 2026)
 The form asks one question per screen. Questions, answers and the sorting rule are in `src/worker/intake.ts` (shared by the page and the Worker; the Worker re-sorts on its own and never trusts the page).
@@ -90,40 +90,48 @@ A real lead whose email Gmail refused (Gmail down or erroring) is re-sent automa
 - **After 3 failed tries:** nothing more is sent. The next morning's daily check lists the person to call back, as before (it now counts `sending` rows as undelivered too, alongside `pending` and `failed`).
 - **Older failed rows are not touched.** The one lead from before this change (`12cb90c8`, Nov 9, 2026, already called back) is outside the 24-hour window and stays `failed` as the record.
 
-### Intake sheet push (added Nov 19, 2026)
-Code: `src/worker/sheet.ts`. Database columns: `migrations/0002_sheet_status.sql`, which only adds columns. The push stays off until **both** `INTAKE_URL` and `INTAKE_SECRET` are set, and it never runs in preview mode.
+### Case app lead push (reworked Dec 13, 2026)
+The agreement is the case app's **"Website Lead Form Contract" v1.2 (12-13-26)**, kept in the case app project (Architect). It replaced the Nov 19 Google Sheet design: the case app now keeps leads in its own database. If either side needs a change, the contract changes first (through Bryn), then the code.
 
-**Which leads go.**
-- Every submission that is emailed goes, except the morning self-test.
-- Bots are never emailed, so they never go.
-- Screened messages that are still emailed go with `Status` = `Screened`. All others go as `New`.
+Code: `src/worker/lead.ts`. Database columns: `migrations/0002_lead_status.sql`, which only adds columns. The push stays off until **both** `LEAD_ENDPOINT` and `LEAD_KEY` are set, and it never runs in preview mode.
 
-**What is sent.** These columns: `LeadID` (the database row id), `ReceivedAt` (UTC), `Name`, `Phone`, `Email`, `Source` = `Website`, `DOI`, `Employer`, `Summary`, and `Status`.
-- `DOI` and `Employer` are sent blank. The form asks for neither a date nor a company name, so staff fill them in.
-- `Summary` is, in order: the sorting tag; then `When: <choice>. Where: <choice>.` (the "When did it happen?" and "Where do you work?" choices, whichever were asked); then the answers; then what the person typed.
+**Which entries go.**
+- Every entry that passed all three bot checks: Turnstile (success, an allowed hostname, and the action name `lead`), the hidden trap field, and the minimum fill time.
+- All four sorts go (PRIORITY, possible, refer out, likely not a case), and so do entries the screening rules flagged (agency pitches and the like). The case app sorts them again itself.
+- Never the morning self-test. Never an entry whose Turnstile check was down or not set up (those are still emailed, as before, and staff add them from the email).
+- A page loaded before the action name existed still passes for the email; it just is not forwarded.
 
-**Signing.** The body is `{ "v": 1, "ts": <unix seconds>, "payload": "<payload JSON as a string>", "sig": "<hex>" }`.
-- `sig` is HMAC-SHA256 over `ts + "." + payload`, keyed with `INTAKE_SECRET`, as lowercase hex.
-- The Apps Script side recomputes it, refuses a `ts` more than 300 seconds off, and skips a `LeadID` it already has.
-- It answers `{"ok":true,"leadId":"..."}`. Anything else counts as a failure, recorded as a fixed code (`not_json`, `wrong_lead`, `app_bad_signature`, `http_500`, `network`, and so on).
+**What is sent.** Exactly these keys (the receiver refuses any other): `submissionId` (the database row id), `submittedAt` (milliseconds), `name`, `phone`, `email`, `message` (only what the person typed; left out when blank), `how`, `when`, `work`, `surgery`, `missedWork` (the picks that were asked, as their stored keys such as `sixMonths`), `acknowledged` (always `true`), and `siteClass` (the Worker's sort). Not sent: the Turnstile token, the trap field, the fill time, or the visitor's IP address.
+
+**Signing.** Three things in the headers:
+- `x-pf-timestamp`: the Worker's clock in milliseconds. The receiver allows 300 seconds of difference.
+- `x-pf-signature`: lowercase hex HMAC-SHA256 of `timestamp + "." + ip + "." + body`, keyed with `LEAD_KEY`. The site always uses an empty `ip` (the contract makes it optional), so the visitor's IP never leaves the Worker.
+- `x-pf-client-ip` is not sent.
+
+**Answers.**
+- 200 `{"ok":true,"submissionId":"<same id>"}`, or 409 (already saved): delivered.
+- 429, 503, any other server error, or no answer in 10 seconds: retried on the cron.
+- 400, 405, 413, 415 (contract faults): given up at once, alarm pinged.
+- 401, an HTML page, or the wrong id echoed (setup faults): alarm pinged, retried with a fresh signature.
 
 **When it runs.**
-- The first push runs in the background after the visitor gets an answer, so Google never slows the form.
+- The first push runs in the background after the visitor gets an answer, so the receiver never slows the form.
 - The visitor's answer and the email never depend on it.
-- A lead whose email failed still goes to the sheet.
+- An entry whose email failed still goes to the case app.
 
-**Record.** Each push writes `sheet_status`: `pending`, then `sending`, then `sent`, `failed`, or `gave_up`. It also writes `sheet_tries`, `sheet_at`, and `sheet_detail` (a code only).
+**Record.** Each push writes `lead_status`: `pending`, then `sending`, then `sent`, `failed`, or `gave_up`. It also writes `lead_tries`, `lead_at`, and `lead_detail` (a code only). The same migration adds `route` (the sort) and `answers` (the picks as JSON keys, so a retry can rebuild the fields; no free text).
 
 **Retry.**
-- The `*/15` cron runs the email re-send and then the sheet retry.
+- The `*/15` cron runs the email re-send and then the lead retry.
 - It picks `pending`, `sending`, and `failed` rows older than 5 minutes and younger than 24 hours, up to 10 per run.
-- Unlike email, a `sending` row is safe to retry, because the sheet skips a `LeadID` it already has.
+- Unlike email, a `sending` row is safe to retry, because the receiver saves each `submissionId` once.
+- Each retry has a new timestamp and signature, with the same id, body, and `submittedAt`.
 - After 10 tries (about 2 hours) a row becomes `gave_up`.
 
 **Alerts.**
 - A passing failure alerts nobody, because the email already went.
-- A setup problem pings `ALERT_URL`, at most every 6 hours. The setup problems are a sign-in or HTML page, a bad signature, a wrong lead id, and HTTP 401, 403, or 404.
-- The next morning's daily check lists yesterday's leads that never reached the sheet, by name and time only, so they can be added by hand from the email.
+- A setup or contract problem pings `ALERT_URL`, at most every 6 hours.
+- The next morning's daily check lists yesterday's entries that never reached the case app, by name and time only, so they can be added by hand from the email.
 
 **Before migration 0002 is applied,** everything else works as before. The first push still happens once, untracked, and the retry and the daily-check section do nothing.
 
@@ -137,7 +145,7 @@ Bryn asked to see which pages lead people to call or write. Two counters do that
 - **Form sends.** After a message is accepted and is not screened as spam, the Worker adds 1 for the page it was sent from (the browser's Referer). Failed sends, screened messages, and the morning self-test are not counted.
 - **What is stored.** One row per day (Eastern time), page path, and kind (`call` or `form`), holding a count: table `contact_counts`, migration `0003_contact_counts.sql`. No IP address, browser, cookie, name, phone, or message. Each row stops at 100 a day, so a bot cannot run up the database writes the contact form needs.
 - **Reading the counts.** `npm run counts` (last 30 days by page), `npm run counts -- 7`, or `npm run counts -- 30 day` (by day). It runs a read-only query through Wrangler, so it needs a Wrangler login. There is no public page or endpoint that shows the counts.
-- **Until migration 0003 is applied** to `pathfinder-forms-us`, both counters quietly do nothing (the code catches the missing table) and the form works as before. Apply it after merge, with Bryn's OK: `npx wrangler d1 migrations apply pathfinder-forms-us --remote`. That command applies every migration not yet applied. Migration 0002 belongs to the Intake sheet work (PR 138); if 138 is not merged yet, only 0003 runs, and 0002 can follow later, since each migration is tracked by name.
+- **Until migration 0003 is applied** to `pathfinder-forms-us`, both counters quietly do nothing (the code catches the missing table) and the form works as before. Apply it after merge, with Bryn's OK: `npx wrangler d1 migrations apply pathfinder-forms-us --remote`. That command applies every migration not yet applied. Migration 0002 belongs to the case app lead push (PR 138); if 138 is not merged yet, only 0003 runs, and 0002 can follow later, since each migration is tracked by name.
 
 ## Secrets and settings (names are exact)
 
@@ -147,8 +155,8 @@ Bryn asked to see which pages lead people to call or write. Two counters do that
 | `TURNSTILE_SECRET` | Worker secret | The Turnstile site's secret key | Bryn |
 | `HEARTBEAT_URL` | Worker secret | The check-in service's "I am alive" address | Bryn (after the vendor is chosen) |
 | `ALERT_URL` | Worker secret | The check-in service's "failure" address | Bryn |
-| `INTAKE_URL` | Worker secret | The Intake sheet's Apps Script web app address (`.../exec`). Kept out of the public repo. | Bryn |
-| `INTAKE_SECRET` | Worker secret | The shared signing key, a random 32-byte value. The same value goes in the Apps Script's Script Properties. | Bryn; nobody else views or stores it |
+| `LEAD_ENDPOINT` | Worker secret | The case app receiver's address, supplied by the case app team. Kept out of the public repo. | Bryn |
+| `LEAD_KEY` | Worker secret | The shared lead key. The same value sits in the case app's Google Secret Manager. To rotate: the case app accepts a "next" key alongside the current one, Bryn changes this secret to the next key, then the old key is removed there. | Bryn; nobody else views or stores it |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Build variable (not secret; it is public on the page) | Turnstile's public site key | Set in the live Worker's Build variables |
 | `ALLOWED_HOSTNAMES` | Plain variable in `wrangler.jsonc` (not secret) | Comma-separated hostnames a Turnstile token may be issued for. Default `pathfinderlaw.com,www.pathfinderlaw.com` (also used if unset). A token from any other hostname is stored as screened (`turnstile_wrong_hostname`), not emailed, and the visitor sees the phone number, the same as a failed check. For the launch test, add the locked test hostname to the list in `wrangler.jsonc`, deploy, test, then remove it. Edit it in the file, not the dashboard: every deploy resets plain variables to the file. | Claude or Bryn, by a commit |
 
@@ -177,17 +185,16 @@ Previews need none of these. The previews build uses Cloudflare's published alwa
 8. **Choose the outside check-in service** (free tier, texts both phones and emails). Create two checks: a **heartbeat** expected daily by about 7:45 a.m. Eastern (give its ping address to `HEARTBEAT_URL`) and a **failure** address that alerts at once (`ALERT_URL`). The Worker only does a plain GET, so any vendor that supports this works.
 9. **Gmail filters** (Bryn or Claude): label and keep in the inbox "[Screened]" and "[Form Test" subjects.
 
-### Testing the Intake sheet push against the TEST receiver (on a Mac, before switch-on)
-This site has no preview copy (`workers_dev` and `preview_urls` are off), and preview mode deliberately skips the sheet. So the end-to-end test runs the Worker on a Mac with `wrangler dev --local`: a local database, no live site, no production data. Gmail is not configured locally, so the email step fails on purpose and nothing is sent.
-1. Apply the migrations to the local database only: `npx wrangler d1 migrations apply pathfinder-forms-us --local`.
-2. Start the local server with the TEST receiver's address and secret in the process environment (`CLOUDFLARE_INCLUDE_PROCESS_ENV=true`, inside `env -i` so nothing else leaks in), bound to this Mac only with `--ip 127.0.0.1`. The secret comes from the Mac's Keychain item "Pathfinder Intake Receiver TEST" by command substitution. It is never typed, shown, or written to a file. The TEST address stays out of this public repo.
-3. Post made-up leads to `http://127.0.0.1:8787/api/contact`, then read `sheet_status` from the local database (`--local`). Expect `sent` for a new lead. The receiver's own log confirms `created` and `duplicate`.
-4. Stop the server with Control+C. Production is switched on only by the steps below.
+### Testing the lead push against the case app's TEST receiver (before switch-on)
+Fake people only. The TEST receiver writes to the case app's separate TEST database, and the case app team removes the test leads afterward with Bryn's OK. The TEST address and key stay out of this public repo. The key comes from the Mac's Keychain item "Pathfinder Intake Receiver TEST" by command substitution, never typed, shown, or written to a file. Any local server binds to 127.0.0.1 only.
+- **Contract steps (signature, 409, sizes, fields).** Run straight against the TEST receiver from this Mac, using the same signing code as `lead.ts`.
+- **Through the Worker.** Cloudflare's always-pass Turnstile test key returns no action name and the hostname `example.com`, so a locally run Worker never forwards (by design). The Worker's own paths (background push, cron retry, fallback when the receiver is wrong or down) are covered by `tests/lead.test.ts`. The first real end-to-end entry is the switch-on test below.
+- No test email goes to mtruman@. Locally Gmail is not configured, so nothing is sent.
 
-### Switching on the Intake sheet push (each step is an account change and needs Bryn's own yes)
+### Switching on the lead push (each step is an account change and needs Bryn's own yes)
 1. Apply the column migration: `npx wrangler d1 migrations apply pathfinder-forms-us --remote` (adds columns only).
-2. Bryn adds the Worker secrets `INTAKE_URL` and `INTAKE_SECRET` (Settings, Variables and Secrets, type Secret).
-3. Send a test from a phone on the live site. Confirm one row appears in the Intake tab, then confirm the database row shows `sheet_status = sent` (read the status only).
+2. Bryn adds the Worker secrets `LEAD_ENDPOINT` and `LEAD_KEY` (Settings, Variables and Secrets, type Secret). The live receiver must exist first.
+3. Send a test from a phone on the live site. Confirm with the case app team that one lead arrived, then confirm the database row shows `lead_status = sent` (read the status only).
 4. To switch it off, delete either secret. Nothing else changes.
 
 ## Launch checklist

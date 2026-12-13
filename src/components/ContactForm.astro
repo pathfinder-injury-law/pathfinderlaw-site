@@ -268,6 +268,7 @@ const questions = [
         }
         widgetId = ts.render(widget, {
           sitekey: form.dataset.sitekey,
+          action: 'lead', // the case app only gets entries whose token carries this (contract v1.2)
           callback: (t: string) => {
             token = t;
             failed = false;
