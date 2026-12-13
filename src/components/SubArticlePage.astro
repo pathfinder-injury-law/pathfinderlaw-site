@@ -5,6 +5,7 @@
 // contact form.
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
+import ReviewedByline from './ReviewedByline.astro';
 import ContactSection from './ContactSection.astro';
 import { site } from '../data/site';
 import { subArticles, ARTICLE_BASE, type Block, type SubArticle } from '../data/subArticles';
@@ -58,6 +59,7 @@ const isList = (b: Block): b is { ul: string[] } => typeof b !== 'string';
 
   <div class="wrap page-body">
     <article class="prose">
+      <ReviewedByline path={path} />
       {article.intro.map((p, i) => <p class={i === 0 ? 'lead' : undefined} set:html={inline(p)} />)}
 
       {sections.map((s) => (

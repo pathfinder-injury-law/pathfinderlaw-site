@@ -1,0 +1,102 @@
+---
+// The "who and when" badge on guide pages, at the top of the article text, just above the first
+// paragraph (Bryn, Dec 9: it belongs with the article, not on the photo band) (SkunkWorks idea #2, Dec 9).
+// Bryn's wording, Dec 9: "Attorney Reviewed - Bryn Swartz, Esq.", shown as a small trust badge
+// with a green check (Bryn: "a little badge thing - with a green checkmark"). The name links to his
+// bio page, which the Article structured data already names as the author. The date is the page's
+// own last-change date from src/data/pageDates.json (scripts/page-dates.mjs), the same date the
+// sitemap and the Article dateModified use, so all three agree. No date on file, no date shown.
+import pageDates from '../data/pageDates.json';
+import { longDate } from '../data/blogPosts';
+
+interface Props {
+  path: string;
+}
+const iso = (pageDates as Record<string, string>)[Astro.props.path];
+// Noon Eastern keeps the day from slipping when longDate formats it in America/New_York.
+const updated = iso ? new Date(`${iso}T12:00:00-05:00`) : null;
+---
+<div class="reviewed">
+  <a class="reviewed-badge" href="/bryn-swartz/">
+    <svg class="reviewed-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="12" />
+      <path d="M6.8 12.2l3.4 3.4 7-7.2" />
+    </svg>
+    <span><strong>Attorney Reviewed</strong> - Bryn Swartz, Esq.</span>
+  </a>
+  {updated && <p class="reviewed-date">Updated <time datetime={iso}>{longDate(updated)}</time></p>}
+</div>
+
+<style>
+  /* Sage pill on the pale sage page, forest text (about 9:1). The check circle is Brand Book sky blue
+     (#6fb1c8), the only blue on the page (Bryn, Dec 9: "use the sage green background and only make
+     the checkmark blue"). No stark white. */
+  .reviewed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 0 0 1.5rem;
+  }
+  .reviewed-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 1rem 0.35rem 0.4rem;
+    border-radius: 999px;
+    background: var(--sage);
+    border: 1px solid color-mix(in srgb, var(--pine) 30%, transparent);
+    color: var(--forest);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease);
+  }
+  .reviewed-badge strong {
+    font-weight: 750;
+  }
+  .reviewed-badge:hover {
+    background: var(--mist);
+  }
+  .reviewed-badge:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 3px;
+  }
+  .reviewed-check {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .reviewed-check circle {
+    fill: var(--sky);
+  }
+  .reviewed-check path {
+    fill: none;
+    stroke: var(--mist);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .reviewed-date {
+    margin: 0;
+    color: var(--pine);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  /* Bryn, Dec 9: "move it up a little closer to the line". Less space between the photo band and the
+     badge on pages that start with it (the side column moves up with it). */
+  :global(.page-body:has(> .prose > .reviewed:first-child)) {
+    padding-top: 1.75rem;
+  }
+  @media (min-width: 60rem) {
+    :global(.page-body:has(> .prose > .reviewed:first-child)) {
+      padding-top: 2.25rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reviewed-badge {
+      transition: none;
+    }
+  }
+</style>

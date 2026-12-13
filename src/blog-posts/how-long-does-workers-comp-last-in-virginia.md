@@ -13,7 +13,7 @@ In Virginia, workers’ comp wage benefits for one injury are generally capped a
 
 Often, something else ends a benefit long before that: going back to work, a doctor’s release, a refused job offer, a settlement, or the insurance company asking the Commission to stop the checks. Each benefit has its own clock, and the rules for one affect the others.
 
-This article is about how long each benefit lasts. For the deadlines to file a claim and to reopen one, here’s [how long a workers’ comp claim can stay open](/how-long-can-a-workers-comp-claim-stay-open/).
+This article is about how long each benefit lasts. For the deadlines to file a claim and to reopen one, here’s [how long a workers’ comp claim can stay open](/how-long-can-a-workers-comp-claim-stay-open/). For the steps of a case from injury to hearing, review, and appeal, here’s [how long a Virginia workers’ comp case takes](/virginia-workers-comp-lawyer/how-long-do-virginia-workers-comp-settlements-take/).
 
 ## How Long Does Each Workers’ Comp Benefit Last?
 
@@ -49,7 +49,7 @@ The checks usually stop for one of these reasons, not because the weeks ran out:
 
 Once you have an award, the insurance company can’t end your checks on its own say-so. To stop or reduce them, it has to file a written application with the Commission, under oath, stating its grounds and the last date it paid ([Va. Code § 65.2-708](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-708/); [16VAC30-50-20(D)](https://law.lis.virginia.gov/admincode/title16/agency30/chapter50/section20/)). You then have up to 15 days from the date it was filed to send the Commission evidence against it ([16VAC30-50-20(E)](https://law.lis.virginia.gov/admincode/title16/agency30/chapter50/section20/)). If the Commission rejects the application, compensation is reinstated immediately. If it accepts it, the dispute goes to the Commission’s alternative dispute resolution process, a decision on the written record, or a hearing.
 
-That 15-day window is easy to miss, because it runs from the filing date, not the day the application reaches your mailbox. The insurer must send you its supporting documents, such as a doctor’s note or a job offer, and answering them often takes medical evidence you have to get in front of the Commission quickly.
+That 15-day window is easy to miss, because it runs from the filing date, not the day the application reaches your mailbox. The insurer must send you its supporting documents, such as a doctor’s note or a job offer, and answering them often takes medical evidence you have to get in front of the Commission quickly. Here’s [what to do when the insurer stops your checks](/insurer-stopped-workers-comp-checks-virginia/).
 
 ## How Long Do Partial Wage Checks Last on Light Duty?
 
@@ -86,7 +86,7 @@ The back and neck are not on the schedule. A spine injury can still lead to thes
 - An injury that results in total paralysis for all practical purposes, as the Commission decides from the medical evidence
 - A brain injury so severe that the worker is permanently unemployable in gainful employment
 
-In those cases, the weekly checks continue for the worker’s lifetime with no limit on the total amount ([Va. Code § 65.2-500(D)](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/)). Proving that an injury fits one of these definitions is often the whole fight, because the difference is between a limit of 500 weeks and payments for life.
+In those cases, the weekly checks continue for the worker’s lifetime with no limit on the total amount ([Va. Code § 65.2-500(D)](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/)). Proving that an injury fits one of these definitions is often the whole fight, because the difference is between a limit of 500 weeks and payments for life. Here’s more on [permanent total disability in Virginia](/permanent-total-disability-workers-comp-virginia/).
 
 ## How Long Does Workers’ Comp Pay for Medical Treatment?
 

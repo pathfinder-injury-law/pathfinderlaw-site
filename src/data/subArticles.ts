@@ -475,7 +475,7 @@ export const subArticles: SubArticle[] = [
       {
         h2: 'What Workers’ Comp Doesn’t Cover',
         blocks: [
-          'Workers’ comp does not pay for pain and suffering. It pays for specific things: medical care, part of your lost wages, and permanent loss of use of certain body parts. Here’s [how impairment ratings work](/impairment-rating-virginia-workers-comp/).',
+          'Workers’ comp does not pay for pain and suffering. It pays for specific things: medical care, part of your lost wages, and permanent loss of use of certain body parts. Here’s [why comp doesn’t pay for pain and suffering](/pain-and-suffering-workers-comp-virginia/) and [how impairment ratings work](/impairment-rating-virginia-workers-comp/).',
         ],
       },
     ],
@@ -577,39 +577,75 @@ export const subArticles: SubArticle[] = [
   },
 
   {
+    // Rewritten Dec 7, 2026 (file 58 #3, W2-1): "does workers comp cover lost wages" 416 impressions at
+    // 27.8, "does workers comp pay for lost wages" 154 at 29.5 (Search Console). This page owns the
+    // "lost wages" question; timing lives on when-does-...-start-paying and the yes/no on if-i-get-injured.
     slug: 'does-virginia-workers-comp-pay-for-lost-wages',
-    title: "Does Virginia Workers’ Comp Pay for Lost Wages?",
+    title: 'Does Workers’ Comp Cover Lost Wages in Virginia?',
     description:
-      "Can you get workers' comp for lost wages after a work accident? Here's what Pathfinder Injury Law wants you to know. Call 804-505-0633.",
+      'Yes, in part. Virginia workers’ comp pays two-thirds of your average weekly wage while you can’t work, and part of the gap on light duty. How it’s figured.',
     h1: 'Does Virginia Workers’ Comp Pay for Lost Wages?',
     crumb: 'Does Workers’ Comp Pay Lost Wages?',
     intro: [
-      'After a serious work injury in Virginia, you may be directed to your Workers’ Comp benefits to recover from your injuries. You can’t cover your bills and needs without your wages, so it’s vital that you get coverage.',
-      'But does Virginia Workers’ Comp pay for lost wages? Yes, in part. Here’s how wage benefits work.',
+      'Yes, but not all of them. While a doctor says you can’t work because of a covered injury, Virginia workers’ comp pays two-thirds of your average weekly wage, up to a weekly maximum: $1,507.01 for injuries on or after July 1, 2026 ([Va. Code § 65.2-500](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/); [Commission rates](https://www.workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage)). If you go back on light duty for less money, it pays two-thirds of the difference ([Va. Code § 65.2-502](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-502/)).',
+      'Everything turns on one number, your average weekly wage. Here’s how lost wages are paid, how that number is figured, and what workers’ comp doesn’t replace.',
     ],
     sections: [
       {
-        h2: 'Your Virginia Wage Replacement Benefits',
+        h2: 'Which Lost Wages Does Workers’ Comp Pay?',
         blocks: [
-          'When you’re hurt on the job in Virginia, you may be due benefits that cover your losses for a work accident. You may expect coverage for your medical bills, from specialist care to travel costs. But what about your wages?',
-          'Disability benefits replace a portion of the wages you would have received. Although you won’t receive your full paycheck, these funds can help keep you and your family supported and fed while you heal from your injuries.',
-          'If the insurance company accepts your claim for lost wages, it sends you an Award Agreement. Once that is signed and the Commission enters an award, you are paid for the time you are unable to work because of the injury, starting on day 8, and if you are out of work more than three weeks, the first seven days are paid too ([Va. Code § 65.2-509](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-509/)).',
+          'Virginia pays lost wages in two main ways, depending on whether you can work at all:',
+          {
+            ul: [
+              'Out of work completely (temporary total disability): two-thirds of your average weekly wage, up to the weekly maximum. For injuries on or after July 1, 2026, the minimum is $376.75, or your full average weekly wage if it is less than that ([Va. Code § 65.2-500](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/); [Commission rates](https://www.workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage)).',
+              'Back at work for less pay (temporary partial disability): two-thirds of the difference between what you earned before the injury and what you earn now, for example on light duty or fewer hours ([Va. Code § 65.2-502](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-502/)).',
+            ],
+          },
+          'A permanent rating for an arm, leg, hand, foot, or other listed body part is paid separately, as a set number of weeks at your compensation rate ([Va. Code § 65.2-503](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-503/)). Here’s [how impairment ratings work in Virginia](/impairment-rating-virginia-workers-comp/).',
         ],
       },
       {
-        h2: 'How Much Do Wage Checks Pay?',
+        h2: 'How Is Your Average Weekly Wage Figured?',
         blocks: [
-          'The funds you receive depend on your original wages and the severity of your injuries. For example, if you’re unable to work in any capacity, you may be eligible for total disability benefits. ' + TTD,
-          'But let’s say you injured your back at work. You may be unable to perform all your usual tasks at work, but you’re able to work to some degree. In these cases, you may receive wages for the work you’re able to do, as well as partial disability benefits. ' +
-            TPD,
-          'Wondering about taxes on these checks? Read [Are Workers’ Comp benefits taxable?](/are-workers-comp-benefits-taxable/)',
+          'Your average weekly wage is generally your total earnings, including overtime pay, from the job where you got hurt during the 52 weeks before the injury, divided by 52. When that method would be unfair, for example because you worked there only a short time, the Commission can use another one, such as the wages of a similar worker ([Va. Code § 65.2-101](https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/)).',
+          'Mistakes here are common, and they shrink every check for as long as you are paid. Check the wage figure on any Award Agreement before you sign it against your own pay stubs, and look for these:',
+          {
+            ul: [
+              'Overtime left out',
+              'Weeks you didn’t work counted as zero when they shouldn’t be',
+              'Only part of the year counted when you worked the whole year',
+              'A raise or a new position not reflected',
+            ],
+          },
+          'Here’s [how Virginia workers’ comp benefits are calculated](/virginia-workers-comp-lawyer/how-is-workers-comp-calculated-in-virginia/).',
+        ],
+      },
+      {
+        h2: 'What Workers’ Comp Doesn’t Replace',
+        blocks: [
+          {
+            ul: [
+              'Your full paycheck. The checks are two-thirds of your average weekly wage, up to the maximum, not your regular pay.',
+              'The first seven days out of work, unless you are out more than three weeks ([Va. Code § 65.2-509](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-509/)). Here’s [when Virginia workers’ comp starts paying](/virginia-workers-comp-lawyer/when-does-virginia-workers-comp-start-paying/).',
+              'Pain and suffering. Virginia workers’ comp doesn’t pay for it.',
+              'Time your doctor says you can do your regular job. Lost wages are paid only for time your doctor says you can’t work, or can work only with restrictions, because of the injury.',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'How Long Are Lost Wages Paid?',
+        blocks: [
+          'Total disability checks continue while a doctor keeps you out of work, and partial disability checks continue while you earn less because of the injury. Total and partial checks together are generally capped at 500 weeks, with exceptions such as permanent and total incapacity ([Va. Code § 65.2-518](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-518/)). Weeks of total disability count against the time allowed for partial disability ([Va. Code § 65.2-502](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-502/)).',
+          'Checks can stop sooner. Turning down a light-duty job that fits your restrictions can suspend them while the refusal lasts ([Va. Code § 65.2-510](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-510/)). Here’s [how long workers’ comp lasts in Virginia](/how-long-does-workers-comp-last-in-virginia/).',
+          'Lost-wage checks are generally not taxed as income. Here’s [whether workers’ comp is taxable](/are-workers-comp-benefits-taxable/).',
         ],
       },
     ],
     closing: {
       h2: 'Not Getting Your Wage Checks?',
       blocks: [
-        'Pathfinder Injury Law handles only Virginia workers’ compensation claims. Call {phone} or fill out the [form on this page](#contact).',
+        'Most wage disputes come down to the average weekly wage, the doctor’s work status, or a light-duty offer, and each one turns on records you can check. [Pathfinder Injury Law](/) handles only Virginia workers’ compensation claims. Call {phone} or use the {contact} on this page.',
       ],
     },
   },
@@ -729,37 +765,106 @@ export const subArticles: SubArticle[] = [
 
   {
     slug: 'how-long-do-virginia-workers-comp-settlements-take',
-    title: "How Long Does a Workers' Comp Settlement Take in Virginia?",
+    title: 'How Long Does a Virginia Workers’ Comp Case Take?',
     description:
-      "The trusted team at Pathfinder Injury Law will guide you through the Virginia workers' compensation claim process. Read more on our website.",
-    h1: 'How Long Do Virginia Workers’ Comp Settlements Take?',
-    crumb: 'How Long Settlements Take',
+      'A Virginia workers’ comp case from injury to hearing, review, appeal, and settlement: each step, the deadlines, and what the law does and doesn’t set.',
+    h1: 'How Long Does a Virginia Workers’ Comp Case Take, Start to Finish?',
+    crumb: 'How Long a Case Takes',
     intro: [
-      'After a serious injury at work, it can be tough to wait for your Workers’ Comp benefits to arrive. You may be worried about how long your Virginia Workers’ Comp settlement will take, especially as your medical bills and other debts pile up.',
-      'Here’s the good news: a lawyer from Pathfinder Injury Law may be able to help you understand the process. If you’re struggling to overcome your injuries following a work accident, take a look at how you can get your benefits as soon as possible and how a [Workers’ Comp lawyer in Virginia](/virginia-workers-comp-lawyer/) can help.',
-      'A settlement is optional. Nobody can force you to settle. Settlement ends the benefits it covers, and the Commission must approve all settlements.',
+      'There is no set length for a Virginia workers’ comp case, and a settlement is only one way it can end. An accepted claim can run for years of checks and medical care. A disputed claim adds a hearing, a Full Commission review, and sometimes an appeal. What the law does set are deadlines, and those start running right after the accident.',
+      'Here is the case from start to finish, in order: what happens at each step, which deadlines apply, and where the waiting usually comes from. How long a case takes depends on what happens at each step, and the law gives few time limits for the insurance company’s steps.',
+      'A settlement is optional. Nobody can force you to settle. Settlement ends the benefits it covers, and the Commission must approve all settlements ([Va. Code § 65.2-701](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-701/)).',
     ],
     sections: [
       {
-        h2: 'Filing Your Claim Quickly',
+        h2: 'Step 1: Report the Injury and Get Treatment',
         blocks: [
-          'After a work accident, you need to report your injuries to your employer and request your Workers’ Comp benefits as soon as possible. ' + NOTICE + ' ' + FILING,
-          'If you were hurt at work, see a doctor promptly, even if the injury seems minor. Delayed injuries may not be obvious right away, and it can hurt your claim if the insurance company thinks you weren’t injured in the accident. Getting looked at as soon as possible helps erase those doubts.',
+          'The first deadline is the shortest. ' + NOTICE + ' The notice has to be written, and it has to say who you are, when and where the accident happened, and the nature and cause of the injury ([Va. Code § 65.2-600](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-600/)).',
+          'The employer, or its insurance company, then has to report the injury to the Commission within 10 days after the injury and the employer’s knowledge of it ([Va. Code § 65.2-900](https://law.lis.virginia.gov/vacode/title65.2/chapter9/section65.2-900/)). Get medical care for the injury right away, and here’s [how the choice of doctor works](/virginia-workers-comp-doctor/).',
         ],
       },
       {
-        h2: 'Getting Compensated Isn’t Always Simple',
+        h2: 'Step 2: The 7-Day Waiting Period',
         blocks: [
-          'You may have thought you did everything right and on time, so your Workers’ Comp benefits should arrive soon, right? But you may have instead received a denial letter, leaving you without funds for your needs, like utilities and groceries.',
-          'That means it may take a little longer to get your Virginia Workers’ Comp settlement, but that doesn’t mean you’re out of luck. Your Workers’ Comp lawyer can look into why you were denied compensation before your Workers’ Comp hearing. They can also represent you at a hearing before the Commission to dispute that decision as soon as possible.',
+          'Wage checks don’t cover the first seven calendar days you can’t work. Checks start on day 8, and if you are out more than three weeks, the first seven days are paid back ([Va. Code § 65.2-509](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-509/)). Medical care isn’t part of the waiting period. Here’s [when workers’ comp starts paying](/virginia-workers-comp-lawyer/when-does-virginia-workers-comp-start-paying/).',
+        ],
+      },
+      {
+        h2: 'Step 3: File Your Claim With the Commission',
+        blocks: [
+          'A claim must be on file with the Commission within two years of the accident, or the right to compensation is barred ([Va. Code § 65.2-601](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-601/)). Always file, even if the insurance company accepts your injury and starts paying. A filed claim protects that deadline if anything goes wrong later. The Commission’s rules call for a signed, written claim stating who you are, your employer, the date of the accident, the injury, the benefits you’re seeking, and the periods you were disabled ([Commission Rule 1.1](https://www.workcomp.virginia.gov/documents/rules-commission)). Here’s [how to file a workers’ comp claim](/how-to-file-a-workers-comp-claim/).',
+        ],
+      },
+      {
+        h2: 'Step 4: The Insurance Company Accepts or Denies',
+        blocks: [
+          'After the claim is filed, the insurance company decides whether to accept or deny it. The Commission can order the employer to say whether the claim is accepted or to give its reasons for denying it ([Commission Rule 1.5](https://www.workcomp.virginia.gov/documents/rules-commission)). A denial has to be sent to you and to the Commission in writing, promptly ([Commission Rule 4.1](https://www.workcomp.virginia.gov/documents/rules-commission)).',
+          'If the parties reach an agreement as to compensation, it is filed with the Commission, and the Commission has to approve it before it binds anyone ([Va. Code § 65.2-701](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-701/)). If a payment is more than two weeks late, the law adds a 20 percent penalty unless the Commission finds the payment was made as promptly as practicable and the delay had good cause outside the employer’s control ([Va. Code § 65.2-524](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-524/)).',
+          'An accepted claim isn’t the end of the waiting. Checks and treatment can continue for a long time, and each stage of recovery can bring new disputes: an independent medical exam, a release to light duty, or whether you’ve [reached maximum medical improvement](/virginia-workers-comp-lawyer/what-is-maximum-medical-improvement-in-virginia-workers-comp-claims/). Here’s [how long each workers’ comp benefit lasts](/how-long-does-workers-comp-last-in-virginia/).',
+        ],
+      },
+      {
+        h2: 'Step 5: Ask the Commission for a Hearing',
+        blocks: [
+          'If you and the insurance company can’t agree, either of you can apply to the Commission for a hearing ([Va. Code § 65.2-702](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-702/)). You can ask for a hearing no matter what the insurance company decides. You don’t have to wait for a denial. ' + DISPUTE,
+          'The Commission sets the hearing date right after it receives the application, and the hearing is to be held “as soon as practicable.” The law doesn’t put a number of weeks on that ([Va. Code § 65.2-702](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-702/)). Some disputes are decided on the written record without a hearing, when no material fact is in dispute ([Commission Rule 2.1](https://www.workcomp.virginia.gov/documents/rules-commission)). Others can be referred to alternative dispute resolution before they get to a hearing ([Commission Rule 1.9](https://www.workcomp.virginia.gov/documents/rules-commission)).',
+          'Urgent disputes have a faster track. If the employer has applied to stop your benefits and the Commission has found probable cause to suspend them, or if a dispute comes up after the Commission has determined the accident is compensable, you can ask for an expedited hearing. You have to show that waiting would cause severe economic hardship. If the hearing is granted, the hearing is set between 10 and 28 days later, and the deputy commissioner issues an opinion within 14 days after the record closes ([Commission Rule 2.3](https://www.workcomp.virginia.gov/documents/rules-commission)).',
+        ],
+      },
+      {
+        h2: 'Step 6: The Hearing Before a Deputy Commissioner',
+        blocks: [
+          'A hearing is conducted as a judicial proceeding before a deputy commissioner, who acts as the trial judge. Witnesses testify under oath and a record is made, and the Commission isn’t bound by the technical rules of evidence ([Commission Rule 2.2](https://www.workcomp.virginia.gov/documents/rules-commission)). The Commission charges no fee for a hearing ([Workers’ Compensation Commission](https://www.workcomp.virginia.gov/hearings)).',
+          'Most of the work happens before that day: gathering medical records, deciding which witnesses to call, and designating the records that will be evidence. Here’s [how to prepare for a Virginia workers’ comp hearing](/virginia-workers-comp-lawyer/how-to-prepare-for-a-virginia-workers-comp-hearing/).',
+        ],
+      },
+      {
+        h2: 'Step 7: The Deputy Commissioner’s Decision',
+        blocks: [
+          'After the hearing, the deputy commissioner issues an opinion and award on the issues in dispute ([Va. Code § 65.2-704](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-704/)). The Commission’s rules set a 14-day deadline for that decision only for expedited hearings. For an ordinary hearing, the rules don’t set one.',
+          'A deputy commissioner’s decision isn’t the final word, and it isn’t binding on other cases. A side that wants the full Commission to review it has 30 days from the date the award is issued.',
+        ],
+      },
+      {
+        h2: 'Step 8: Review by the Full Commission',
+        blocks: [
+          'The next step is a request for review by the full Commission, which has appellate authority over deputy commissioners. A request has to be filed within 30 days after the award is issued ([Va. Code § 65.2-705](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-705/); [Commission Rule 3.1](https://www.workcomp.virginia.gov/documents/rules-commission)). If one side asks for review, the other side has 14 days after that application to file its own request ([§ 65.2-705](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-705/)).',
+          'The request should point to the specific findings of fact and conclusions of law that are being challenged, and an error that isn’t assigned may be treated as waived ([Commission Rule 3.1](https://www.workcomp.virginia.gov/documents/rules-commission)). New evidence is generally not allowed at this stage unless the parties agree ([Commission Rule 3.3](https://www.workcomp.virginia.gov/documents/rules-commission)). The Commission sets a schedule for written statements, and a party can ask for oral argument when it files the request for review, and the Commission may grant it ([Commission Rule 3.2 and 3.4](https://www.workcomp.virginia.gov/documents/rules-commission)). Here’s [how the review deadline works](/how-to-appeal-a-workers-comp-denial-in-virginia/).',
+        ],
+      },
+      {
+        h2: 'Step 9: Appeal to the Court of Appeals of Virginia',
+        blocks: [
+          'A Full Commission award can be appealed to the Court of Appeals of Virginia. You can’t appeal a deputy commissioner’s decision until the full Commission has reviewed it ([Va. Code § 65.2-706](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-706/)). The notice of appeal has to be filed with the clerk of the Commission within 30 days of the award ([§ 65.2-706](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-706/)).',
+          'Appeals are decided on the record the Commission made, which is why the hearing matters so much. On questions of fact, the Commission’s award is conclusive ([§ 65.2-706](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-706/)), and a court will leave the Commission’s fact findings alone if credible evidence supports them (a Court of Appeals decision involving Goodyear Tire, Tuck v. Goodyear Tire & Rubber Co., 47 Va. App. 276 (2005)), so the appeal is mostly about legal error. A party who loses in the Court of Appeals can petition the Supreme Court of Virginia to hear the case, but the Supreme Court decides whether to take it ([Va. Code § 17.1-411](https://law.lis.virginia.gov/vacode/title17.1/chapter4/section17.1-411/)).',
+        ],
+      },
+      {
+        h2: 'Where Settlement Fits In',
+        blocks: [
+          'Settlement isn’t a step at the end of the line. It can happen at almost any point: after the claim is accepted, before a hearing, after a decision, or while an appeal is pending. Any agreement needs the Commission’s approval, and the Commission approves it only if it clearly finds the agreement is in your best interests ([Va. Code § 65.2-701](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-701/)).',
+          'A settlement ends the benefits it covers. That is why the timing matters as much as the number: settling before surgery, before you reach maximum medical improvement, or before a dispute is decided changes what you know when you sign. Here’s [whether to accept a lump sum](/should-i-accept-a-lump-sum-settlement-for-my-workers-comp-claim/), [how to settle before or after surgery](/settle-workers-comp-before-or-after-surgery-virginia/), and [how a settlement is calculated](/virginia-workers-comp-lawyer/how-to-calculate-a-virginia-workers-comp-settlement/).',
+        ],
+      },
+      {
+        h2: 'The Deadlines That Don’t Wait',
+        blocks: [
+          {
+            ul: [
+              'Written notice to your employer: within 30 days of the accident ([§ 65.2-600](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-600/)).',
+              'Claim filed with the Commission: within two years of the accident ([§ 65.2-601](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-601/)).',
+              'Request for Full Commission review: within 30 days after the award is issued ([§ 65.2-705](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-705/)).',
+              'Notice of appeal to the Court of Appeals: within 30 days of the Full Commission’s award ([§ 65.2-706](https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-706/)).',
+            ],
+          },
+          'Exceptions exist to some of these, but a missed deadline can end a claim. The time between them is where cases get long. Here’s [how long a workers’ comp claim can stay open](/how-long-can-a-workers-comp-claim-stay-open/).',
         ],
       },
     ],
     closing: {
-      h2: 'Waiting on Your Virginia Workers’ Comp Benefits?',
+      h2: 'Waiting on a Virginia Workers’ Comp Case?',
       blocks: [
-        'After you’re injured in a work accident, there’s no single answer for how long your Virginia Workers’ Comp settlement will take. You may already be worried about how you’ll cover your family expenses in the meantime and pay off those bills.',
-        'At [Pathfinder Injury Law](/), we’re ready to help with your Workers’ Comp claim as soon as possible. That’s why we offer free consultations with a Workers’ Comp lawyer in Virginia. If you’re struggling to settle your Workers’ Comp claim quickly, call {phone} or fill out the {contact} below.',
+        'The length of a case depends on what the insurance company does at each step and whether a dispute reaches a hearing. Each step has deadlines that keep running while you wait. [Pathfinder Injury Law](/) handles only Virginia workers’ compensation claims. Call {phone} or use the {contact} on this page.',
       ],
     },
   },
@@ -792,8 +897,7 @@ export const subArticles: SubArticle[] = [
       {
         h2: 'How Much Do the Checks Pay?',
         blocks: [
-          TTD + ' The maximum is tied by law to Virginia’s average weekly wage and changes every July 1, so the one that applies to you depends on your date of injury. For injuries on or after July 1, 2026, the maximum is $1,507.01 a week and the minimum is $376.75 ([Commission rates](https://www.workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage); [Va. Code § 65.2-500](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/)). Here’s [how Virginia workers’ comp benefits are calculated](/virginia-workers-comp-lawyer/how-is-workers-comp-calculated-in-virginia/).',
-          TPD,
+          'Two-thirds of your average weekly wage while you can’t work, up to a weekly maximum that can change every July 1. For injuries on or after July 1, 2026, the maximum is $1,507.01 ([Va. Code § 65.2-500](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-500/); [Commission rates](https://www.workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage)). On light duty for less pay, the checks are two-thirds of the difference. Here’s [how Virginia workers’ comp pays lost wages](/virginia-workers-comp-lawyer/does-virginia-workers-comp-pay-for-lost-wages/) and how your average weekly wage is figured.',
         ],
       },
       {
@@ -804,7 +908,7 @@ export const subArticles: SubArticle[] = [
               'Tell your employer about the accident in writing. ' + NOTICE,
               'Your employer or its insurance company must report the injury to the Commission within 10 days after learning of it ([Va. Code § 65.2-900](https://law.lis.virginia.gov/vacode/title65.2/chapter9/section65.2-900/)).',
               'File a claim with the Commission, even if the insurance company accepts your injury and starts paying. ' + FILING + ' A filed claim protects that deadline if anything goes wrong later. Here’s [how to file a workers’ comp claim](/how-to-file-a-workers-comp-claim/).',
-              'After you file, the Commission will order the insurance company to respond to your claim within 30 days. It may accept the claim or deny it.',
+              'After you file, the Commission usually orders the insurance company to answer your claim within 30 days. It can accept the claim or deny it.',
               'If the insurance company accepts your claim for lost wages, it sends you an Award Agreement. Once that is signed and the Commission enters an award, you are paid for the time you are unable to work because of the injury, starting on day 8, and if you are out of work more than three weeks, the first seven days are paid too ([Va. Code § 65.2-509](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-509/)).',
             ],
           },
@@ -836,9 +940,12 @@ export const subArticles: SubArticle[] = [
 
   {
     slug: 'if-i-get-injured-at-work-in-virginia-do-i-get-paid',
-    title: "Do You Get Paid If You’re Hurt at Work in Virginia?",
+    // Refreshed Dec 7, 2026 (file 58 #3, W2-1): "accident at work do you get paid" and its variants
+    // (about 640 impressions at positions 35 to 59) plus "if i get injured at work do i get paid" (254 at
+    // 30.1). This page owns the yes/no question; the wage math lives on the lost-wages page.
+    title: 'Accident at Work: Do You Get Paid in Virginia?',
     description:
-      "Yes, if the injury is covered. Virginia workers’ comp pays two-thirds of your average weekly wage, up to $1,507.01 a week, starting on day 8.",
+      "Yes, if the accident is covered. Virginia workers’ comp pays two-thirds of your average weekly wage from day 8, but not your full paycheck. Who pays and when.",
     h1: 'If I Get Injured at Work in Virginia, Do I Get Paid?',
     crumb: 'Do I Get Paid If Injured at Work?',
     intro: [
@@ -857,7 +964,7 @@ export const subArticles: SubArticle[] = [
               'Medical treatment: care that is reasonable, necessary, and causally related to the accident, from the first day ([Va. Code § 65.2-603](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-603/)).',
             ],
           },
-          'Your average weekly wage is generally your total earnings, including overtime pay, from the job where you got hurt during the 52 weeks before the injury, divided by 52 ([Va. Code § 65.2-101](https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/)). Mistakes in that number shrink every check. Here’s [how Virginia workers’ comp benefits are calculated](/virginia-workers-comp-lawyer/how-is-workers-comp-calculated-in-virginia/).',
+          'Here’s [how lost wages are paid and how your average weekly wage is figured](/virginia-workers-comp-lawyer/does-virginia-workers-comp-pay-for-lost-wages/).',
         ],
       },
       {
@@ -876,15 +983,8 @@ export const subArticles: SubArticle[] = [
       {
         h2: 'What Has to Happen Before You Get Paid',
         blocks: [
-          {
-            ul: [
-              'Tell your employer about the accident in writing. ' + NOTICE,
-              'File a claim with the Commission, even if the insurance company accepts your injury and starts paying. ' + FILING + ' A filed claim protects that deadline if anything goes wrong later. Here’s [how to file a workers’ comp claim](/how-to-file-a-workers-comp-claim/).',
-              'After you file, the Commission will order the insurance company to respond to your claim within 30 days. It may accept the claim or deny it.',
-              'If it accepts, it sends you an Award Agreement. Once that is signed and the Commission enters an award, you are paid for the time you can’t work because of the injury.',
-            ],
-          },
-          'Be careful what you say to the [insurance adjuster](/how-to-avoid-work-comp-adjusters-tricks/), and do not assume they are looking out for you. Here’s [what to know before giving a recorded statement](/insurance-recorded-statement/) and [when Virginia workers’ comp starts paying](/virginia-workers-comp-lawyer/when-does-virginia-workers-comp-start-paying/).',
+          'Three things usually have to happen: you tell your employer about the accident in writing, the insurance company accepts the claim or the Commission orders it to pay, and the injury keeps you out of work, or earning less, for more than seven days. ' + NOTICE + ' File a claim with the Commission too, even if the insurance company accepts your injury and starts paying. ' + FILING,
+          'Here’s [when Virginia workers’ comp starts paying](/virginia-workers-comp-lawyer/when-does-virginia-workers-comp-start-paying/), step by step, and [how to file a workers’ comp claim](/how-to-file-a-workers-comp-claim/).',
         ],
       },
       {

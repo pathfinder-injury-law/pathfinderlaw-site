@@ -1,15 +1,28 @@
 ---
-title: "Should You Give the Insurance Adjuster a Recorded Statement?"
-metaTitle: "Should I Give the Adjuster a Recorded Statement? (VA)"
-description: "The adjuster on your Virginia workers’ comp claim wants a recorded statement. What they ask, how answers get used, and what to do before you say yes."
+title: "Should You Give the Insurance Adjuster a Recorded Statement in Virginia?"
+metaTitle: "Insurance Adjuster Recorded Statement in Virginia"
+description: "No Virginia law makes you give the comp adjuster a recorded statement on the first call. Your options, what they ask, and how answers get used against you."
 date: 2022-12-08T22:16:54Z
-updated: 2026-10-31T20:00:00Z
+updated: 2026-11-30T17:00:00Z
 tags: ["insurance","claim-process"]
 ---
 
 *Nothing in this article should be taken as legal advice. Every case is different.*
 
-Soon after you report a work injury in Virginia, an adjuster for your employer’s insurance company will usually call and ask for a recorded statement. You can ask to schedule it for later. Before you agree, it helps to know what the statement is for: the adjuster uses it to decide whether to accept or deny your claim, and anything you say, or forget to say, can be used against you for the rest of the case.
+You don’t have to give the insurance adjuster a recorded statement on the first call, and Virginia’s workers’ comp law doesn’t require you to give one at all. Soon after you report a work injury, an adjuster for your employer’s insurance company will usually call and ask. You can say yes, ask to schedule it for later, offer a written statement instead, or decline. Saying no can slow the insurer’s decision, but it doesn’t end your claim: once a claim is filed with the Virginia Workers’ Compensation Commission, the insurer can question you under oath in a deposition. Whatever you choose, the statement is used to decide whether to accept or deny your claim, and anything you say, or forget to say, can be used against you for the rest of the case.
+
+## Do I Have to Give a Recorded Statement in Virginia?
+
+**No statute in Virginia’s Workers’ Compensation Act requires an injured worker to give the insurance company a recorded statement.** Here is what each choice means:
+
+| Your choice | What happens |
+|---|---|
+| Give it on the first call | The adjuster gets your account before you have your dates, doctors, and body parts straight |
+| Schedule it for later | You get time to gather your records and list every body part that hurts |
+| Offer a written statement | You control the wording and can check it before you send it |
+| Decline | The insurer may take longer to decide, or deny and wait for the Commission to sort it out; it can still question you under oath once a claim is filed |
+
+The adjuster usually calls before you have filed a claim with the Commission. Your claim must be on file within two years of the accident, although exceptions apply ([Va. Code § 65.2-601](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-601/)), and you should file it even if the insurer accepts. Here’s [how workers’ comp works in Virginia](/workers-comp-process-in-virginia/), step by step.
 
 ## Who Is Calling, and When
 
@@ -71,7 +84,7 @@ An adjuster can stretch out a claim by asking for the same documents again and a
 The insurance company is on a clock too:
 
 - Your employer or its insurance company must report your injury to the Commission within 10 days after learning of it ([Va. Code § 65.2-900](https://law.lis.virginia.gov/vacode/title65.2/chapter9/section65.2-900/)).
-- After you file a claim with the Commission, the Commission will order the insurance company to respond within 30 days. It may accept the claim or deny it.
+- After you file a claim with the Commission, the Commission usually orders the insurance company to answer it within 30 days. The insurance company can accept the claim or deny it.
 - If a payment is not made within two weeks after it becomes due, the law adds 20 percent to the unpaid amount, unless the Commission finds the delay had good cause ([Va. Code § 65.2-524](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-524/)).
 
 Your own deadlines matter more. You must give your employer written notice within 30 days of the accident, and your claim must be filed with the Commission within two years, although exceptions apply. File it even if the insurance company is paying. Here’s [how to file a workers’ comp claim](/how-to-file-a-workers-comp-claim/).
