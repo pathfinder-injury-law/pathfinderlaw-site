@@ -5,7 +5,7 @@ import { handleContact } from '../src/worker/contact.ts';
 import { resetTokenCache } from '../src/worker/google.ts';
 import { runScheduled } from '../src/worker/index.ts';
 import { buildDailyCheck, runSelfTest } from '../src/worker/scheduled.ts';
-import { LEAD_MAX_TRIES, runLeadRetry } from '../src/worker/lead.ts';
+import { LEAD_401_MAX_TRIES, LEAD_MAX_TRIES, runLeadRetry } from '../src/worker/lead.ts';
 import { goodInput, liveEnv, makeDb, makeWorld, post } from './helpers.ts';
 
 // Made-up values only. The repo is public: no real person's details, address or key in tests.
@@ -225,6 +225,24 @@ test('lead: a bad signature (401), an HTML page or the wrong id is a setup probl
     assert.deepEqual([rows(env)[0].lead_status, rows(env)[0].lead_detail], ['failed', code], String(reply));
     assert.equal(alerts(w.calls), 1, String(reply));
   }
+});
+
+test('lead: a 401 is retried on the cron at most 3 times, each with a fresh signature, then left for a person', async () => {
+  const env = on();
+  const first = world({ app: 401, now: '2026-11-03T15:00:00Z' });
+  await send(env, first);
+  assert.equal(alerts(first.calls), 1);
+  const sigs = [first.posts[0].headers['x-pf-signature']];
+  for (let i = 1; i <= 6; i++) {
+    const at = new Date(Date.parse('2026-11-03T15:00:00Z') + i * 15 * 60_000).toISOString();
+    const w = world({ app: 401, now: at });
+    await quiet(() => runLeadRetry(env, w.deps));
+    sigs.push(...w.posts.map((p) => p.headers['x-pf-signature']));
+  }
+  assert.equal(sigs.length, LEAD_401_MAX_TRIES); // the first try plus 3 retries
+  assert.equal(new Set(sigs).size, sigs.length); // never the same signature twice
+  const [row] = rows(env);
+  assert.deepEqual([row.lead_status, row.lead_detail, row.lead_tries], ['gave_up', 'http_401', LEAD_401_MAX_TRIES]);
 });
 
 test('lead: after the last try the row is given up and the daily check asks for it to be added by hand', async () => {

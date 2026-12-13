@@ -35,6 +35,10 @@ const SETUP_ALERT_SECONDS = 6 * 3600;
 const SETUP_CODES = new Set(['not_json', 'wrong_lead', 'http_400', 'http_401', 'http_403', 'http_404', 'http_405', 'http_413', 'http_415']);
 // Contract faults: a retry would get the same answer, so the row gives up at once.
 const NO_RETRY = new Set(['http_400', 'http_405', 'http_413', 'http_415']);
+// A bad signature (401) may be a passing clock or key-rotation hiccup, so it is retried on the cron
+// with a fresh timestamp and signature, but at most 3 times after the first try (contract v1.2,
+// clarified 12-13). After that the row is left for a person (the daily check lists it).
+export const LEAD_401_MAX_TRIES = 4;
 
 export const leadEnabled = (env: Env) => !env.PREVIEW_MODE && !!env.LEAD_ENDPOINT && !!env.LEAD_KEY;
 
@@ -147,7 +151,11 @@ export async function pushLead(env: Env, deps: Deps, r: LeadRow): Promise<boolea
     }
   }
   const result = await postLead(env, deps, r);
-  const status = result.ok ? 'sent' : NO_RETRY.has(result.code) || tries >= LEAD_MAX_TRIES ? 'gave_up' : 'failed';
+  const status = result.ok
+    ? 'sent'
+    : NO_RETRY.has(result.code) || tries >= LEAD_MAX_TRIES || (result.code === 'http_401' && tries >= LEAD_401_MAX_TRIES)
+      ? 'gave_up'
+      : 'failed';
   // Written only while the row is still ours ('sending'), so a slow push can never overwrite a
   // newer result. Unclaimed (no columns yet, or tracking failed): the push happened, untracked.
   if (db && claimed) {

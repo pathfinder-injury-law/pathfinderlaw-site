@@ -112,7 +112,7 @@ Code: `src/worker/lead.ts`. Database columns: `migrations/0002_lead_status.sql`,
 - 200 `{"ok":true,"submissionId":"<same id>"}`, or 409 (already saved): delivered.
 - 429, 503, any other server error, or no answer in 10 seconds: retried on the cron.
 - 400, 405, 413, 415 (contract faults): given up at once, alarm pinged.
-- 401, an HTML page, or the wrong id echoed (setup faults): alarm pinged, retried with a fresh signature.
+- 401, an HTML page, or the wrong id echoed (setup faults): alarm pinged, retried with a fresh signature. A 401 is retried at most 3 times after the first try, then left for a person (contract v1.2, clarified 12-13).
 
 **When it runs.**
 - The first push runs in the background after the visitor gets an answer, so the receiver never slows the form.
