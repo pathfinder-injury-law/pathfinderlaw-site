@@ -4,23 +4,24 @@ import type { Deps, Env } from './types.ts';
 
 // Case app lead push: every real entry (it passed Turnstile with action "lead", the trap field and
 // the fill time) also goes to the firm's case app, through its signed receiver.
-// The agreement is the case app's "Website Lead Form Contract" v1.2 (12-13-26). Change that page
-// first (through Bryn), then this file.
+// The agreement is the case app's "Website Lead Form Contract" v1.3 (12-14-26); the website's copy
+// is docs/lead-contract.md. Change the master first (through Bryn), then that file, then this one.
 //
 // This path is EXTRA. The D1 log, the two emails, the email re-send and the daily check do not
 // depend on it, so a failure here loses nothing: the lead is already in both inboxes.
 //
-// Off until both secrets are set (LEAD_ENDPOINT, LEAD_KEY) and never in preview mode.
+// Off until both secrets are set (INTAKE_URL, INTAKE_SECRET) and never in preview mode.
 //
-// Signing (contract "Proving the Post Is Real"):
-//   x-pf-timestamp = Worker clock in milliseconds (receiver allows 300 s of skew)
-//   x-pf-signature = lowercase hex HMAC-SHA256(key = LEAD_KEY, message = ts + "." + ip + "." + body)
-//   x-pf-client-ip = not sent. The visitor's IP is optional in v1.2, so the site never shares it and
-//                    signs the empty string in its place. Per-visitor limits stay in this Worker.
-// The receiver saves each submissionId once (409 on a repeat), so a retry can never add a second
-// lead. That is why a 'pending' or 'sending' row is safe to retry.
+// Envelope and signature (contract v1.3):
+//   body = {"v":1,"ts":<unix seconds>,"payload":"<the fields as a JSON STRING>","sig":"<hex>"}
+//   sig  = lowercase hex HMAC-SHA256(key = INTAKE_SECRET, message = ts + "." + payload)
+// The payload string is built once and signed and sent exactly as is. The receiver allows 300 s of
+// clock difference. The visitor's IP is never sent; per-visitor limits stay in this Worker.
+// The receiver saves each submissionId once and answers a repeat like a first save, so a retry can
+// never add a second lead. That is why a 'pending' or 'sending' row is safe to retry.
 //
-// Success is 200 {"ok":true,"submissionId":"<the same id>"} or 409 (already saved).
+// Success is 200 {"ok":true,"leadId":"<the same submissionId>"}. (409 is also taken as "already
+// saved", though v1.3 no longer sends it.)
 
 export const LEAD_AFTER_MINUTES = 5; // leave a lead alone while its own request may still be pushing it
 export const LEAD_WINDOW_HOURS = 24;
@@ -32,15 +33,14 @@ const SETUP_ALERT_SECONDS = 6 * 3600;
 
 // Codes that mean the setup or the contract is wrong (not a passing hiccup): these ping ALERT_URL,
 // at most every 6 hours.
-const SETUP_CODES = new Set(['not_json', 'wrong_lead', 'http_400', 'http_401', 'http_403', 'http_404', 'http_405', 'http_413', 'http_415']);
+const SETUP_CODES = new Set(['not_json', 'wrong_lead', 'app_not_ok', 'redirect', 'http_400', 'http_401', 'http_403', 'http_404', 'http_405', 'http_413', 'http_415']);
 // Contract faults: a retry would get the same answer, so the row gives up at once.
 const NO_RETRY = new Set(['http_400', 'http_405', 'http_413', 'http_415']);
 // A bad signature (401) may be a passing clock or key-rotation hiccup, so it is retried on the cron
-// with a fresh timestamp and signature, but at most 3 times after the first try (contract v1.2,
-// clarified 12-13). After that the row is left for a person (the daily check lists it).
+// with a fresh timestamp and signature, but at most 3 times after the first try (contract v1.3). After that the row is left for a person (the daily check lists it).
 export const LEAD_401_MAX_TRIES = 4;
 
-export const leadEnabled = (env: Env) => !env.PREVIEW_MODE && !!env.LEAD_ENDPOINT && !!env.LEAD_KEY;
+export const leadEnabled = (env: Env) => !env.PREVIEW_MODE && !!env.INTAKE_URL && !!env.INTAKE_SECRET;
 
 // What the push needs from an entry. The same shape comes from a fresh submission and from a D1 row.
 export interface LeadRow {
@@ -52,6 +52,7 @@ export interface LeadRow {
   message: string; // the logged message: answers one per line, then what the person typed
   answers: string | null; // JSON of the step-by-step picks, or null for a plain message
   route: string | null;
+  outcome?: string | null; // 'screened' when the screening rules flagged it (still emailed, tagged)
 }
 
 // The logged message puts the answers first and what the person typed after this line. The
@@ -68,20 +69,20 @@ const ROUTES = ['priority', 'possible', 'refer', 'unlikely'];
 
 // Exactly the contract's keys, no others (the receiver refuses unknown keys). `acknowledged` is
 // always true: an entry without the box ticked is refused before it is ever saved.
-export function leadBody(r: LeadRow): Record<string, string | number | boolean> {
+export function leadBody(r: LeadRow): Record<string, string | boolean> {
   let picks: Partial<Intake> = {};
   try {
     picks = r.answers ? (JSON.parse(r.answers) as Partial<Intake>) : {};
   } catch {
     picks = {};
   }
-  const body: Record<string, string | number | boolean> = {
+  const body: Record<string, string | boolean> = {
     submissionId: r.id,
-    submittedAt: Date.parse(r.created_at),
+    submittedAt: new Date(r.created_at).toISOString(), // ISO time, UTC
     name: r.name,
-    phone: r.phone,
-    email: r.email,
   };
+  if (r.phone) body.phone = r.phone;
+  if (r.email) body.email = r.email;
   const typed = typedMessage(r);
   if (typed) body.message = typed;
   for (const k of PICKS) {
@@ -90,38 +91,46 @@ export function leadBody(r: LeadRow): Record<string, string | number | boolean> 
   }
   body.acknowledged = true;
   if (r.route && ROUTES.includes(r.route)) body.siteClass = r.route;
+  if (r.outcome === 'screened') body.screened = true;
   return body;
 }
 
 const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 
-export async function signLead(key: string, ts: number, ip: string, body: string): Promise<string> {
+export async function signLead(key: string, ts: number, payload: string): Promise<string> {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(`${ts}.${ip}.${body}`)));
+  return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(`${ts}.${payload}`)));
+}
+
+// The whole request body: the envelope around the signed payload string.
+export async function leadEnvelope(key: string, nowMs: number, r: LeadRow): Promise<string> {
+  const ts = Math.floor(nowMs / 1000);
+  const payload = JSON.stringify(leadBody(r)); // built once: this exact string is signed and sent
+  return JSON.stringify({ v: 1, ts, payload, sig: await signLead(key, ts, payload) });
 }
 
 // One signed POST. Returns ok or a fixed error code; never the response text.
 export async function postLead(env: Env, deps: Deps, r: LeadRow): Promise<{ ok: true } | { ok: false; code: string }> {
   try {
-    const ts = deps.now().getTime();
-    const body = JSON.stringify(leadBody(r)); // built once: these exact bytes are signed and sent
-    const sig = await signLead(env.LEAD_KEY!, ts, '', body);
-    const res = await deps.fetch(env.LEAD_ENDPOINT!, {
+    const body = await leadEnvelope(env.INTAKE_SECRET!, deps.now().getTime(), r);
+    const res = await deps.fetch(env.INTAKE_URL!, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-pf-timestamp': String(ts), 'x-pf-signature': sig },
+      headers: { 'content-type': 'application/json' },
       body,
+      redirect: 'manual', // v1.3 has no redirect; a redirect counts as a wrong setup
       signal: AbortSignal.timeout(LEAD_TIMEOUT_MS),
     });
     if (res.status === 409) return { ok: true }; // already saved: delivered
-    if (!res.ok) return { ok: false, code: `http_${res.status}` };
-    let data: { ok?: unknown; submissionId?: unknown };
+    if (res.status >= 300 && res.status < 400) return { ok: false, code: 'redirect' }; // never followed
+    if (res.status !== 200) return { ok: false, code: `http_${res.status}` };
+    let data: { ok?: unknown; leadId?: unknown };
     try {
       data = JSON.parse(await res.text());
     } catch {
-      return { ok: false, code: 'not_json' }; // an HTML error or sign-in page
+      return { ok: false, code: 'not_json' }; // the reply was not JSON: a wrong address or setup
     }
     if (data?.ok !== true) return { ok: false, code: 'app_not_ok' };
-    return data.submissionId === r.id ? { ok: true } : { ok: false, code: 'wrong_lead' };
+    return data.leadId === r.id ? { ok: true } : { ok: false, code: 'wrong_lead' };
   } catch {
     return { ok: false, code: 'network' }; // includes the 10-second timeout
   }
@@ -186,7 +195,7 @@ export async function runLeadRetry(env: Env, deps: Deps): Promise<{ sent: number
   try {
     rows = (
       await env.DB.prepare(
-        `SELECT id, created_at, name, phone, email, message, answers, route, lead_tries FROM submissions
+        `SELECT id, created_at, name, phone, email, message, answers, route, outcome, lead_tries FROM submissions
          WHERE is_test = 0 AND lead_status IN ('pending', 'sending', 'failed') AND created_at >= ? AND created_at < ?
          ORDER BY created_at LIMIT ${SCAN_LIMIT}`,
       )

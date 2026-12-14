@@ -315,7 +315,7 @@ export async function processSubmission(
 
   const status = turnstileBlocked(reason) ? 'verification_failed' : delivery === 'failed' ? 'delivery_failed' : 'ok';
   const lead: LeadRow | undefined = forLead
-    ? { id, created_at: created, name: sub.name, phone: sub.phone, email: sub.email, message: loggedMessage(sub), answers, route: leadRoute }
+    ? { id, created_at: created, name: sub.name, phone: sub.phone, email: sub.email, message: loggedMessage(sub), answers, route: leadRoute, outcome }
     : undefined;
   return { status, outcome, reason, delivery, ...(lead ? { lead } : {}) };
 }

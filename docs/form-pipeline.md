@@ -91,9 +91,9 @@ A real lead whose email Gmail refused (Gmail down or erroring) is re-sent automa
 - **Older failed rows are not touched.** The one lead from before this change (`12cb90c8`, Nov 9, 2026, already called back) is outside the 24-hour window and stays `failed` as the record.
 
 ### Case app lead push (reworked Dec 13, 2026)
-The agreement is the case app's **"Website Lead Form Contract" v1.2 (12-13-26)**, kept in the case app project (Architect). It replaced the Nov 19 Google Sheet design: the case app now keeps leads in its own database. If either side needs a change, the contract changes first (through Bryn), then the code.
+The agreement is the case app's **"Website Lead Form Contract" v1.3 (12-14-26)**, kept in the case app project (Architect); the website's copy is `docs/lead-contract.md`. It replaced the Nov 19 Google Sheet design: the case app now keeps leads in its own database. If either side needs a change, the contract changes first (through Bryn), then the code.
 
-Code: `src/worker/lead.ts`. Database columns: `migrations/0002_lead_status.sql`, which only adds columns. The push stays off until **both** `LEAD_ENDPOINT` and `LEAD_KEY` are set, and it never runs in preview mode.
+Code: `src/worker/lead.ts`. Database columns: `migrations/0002_lead_status.sql`, which only adds columns. The push stays off until **both** `INTAKE_URL` and `INTAKE_SECRET` are set, and it never runs in preview mode.
 
 **Which entries go.**
 - Every entry that passed all three bot checks: Turnstile (success, an allowed hostname, and the action name `lead`), the hidden trap field, and the minimum fill time.
@@ -101,18 +101,18 @@ Code: `src/worker/lead.ts`. Database columns: `migrations/0002_lead_status.sql`,
 - Never the morning self-test. Never an entry whose Turnstile check was down or not set up (those are still emailed, as before, and staff add them from the email).
 - A page loaded before the action name existed still passes for the email; it just is not forwarded.
 
-**What is sent.** Exactly these keys (the receiver refuses any other): `submissionId` (the database row id), `submittedAt` (milliseconds), `name`, `phone`, `email`, `message` (only what the person typed; left out when blank), `how`, `when`, `work`, `surgery`, `missedWork` (the picks that were asked, as their stored keys such as `sixMonths`), `acknowledged` (always `true`), and `siteClass` (the Worker's sort). Not sent: the Turnstile token, the trap field, the fill time, or the visitor's IP address.
+**What is sent.** Exactly these keys (the receiver refuses any other): `submissionId` (the database row id), `submittedAt` (ISO time, UTC), `name`, `phone`, `email`, `message` (only what the person typed; left out when blank), `how`, `when`, `work`, `surgery`, `missedWork` (the picks that were asked, as their stored keys such as `sixMonths`), `acknowledged` (always `true`), `siteClass` (the Worker's sort), and `screened` (`true` only when the screening rules flagged it; it was still emailed, tagged). Not sent: the Turnstile token, the trap field, the fill time, or the visitor's IP address.
 
-**Signing.** Three things in the headers:
-- `x-pf-timestamp`: the Worker's clock in milliseconds. The receiver allows 300 seconds of difference.
-- `x-pf-signature`: lowercase hex HMAC-SHA256 of `timestamp + "." + ip + "." + body`, keyed with `LEAD_KEY`. The site always uses an empty `ip` (the contract makes it optional), so the visitor's IP never leaves the Worker.
-- `x-pf-client-ip` is not sent.
+**Envelope and signing.** The body is `{"v":1,"ts":<unix seconds>,"payload":"<the keys above as a JSON string>","sig":"<hex>"}`.
+- `sig`: lowercase hex HMAC-SHA256 of `ts + "." + payload`, keyed with `INTAKE_SECRET`. The payload string is built once and sent exactly as signed.
+- The receiver allows 300 seconds of clock difference. No signature headers, and the visitor's IP never leaves the Worker.
+- No redirect is followed; a redirect counts as a setup fault.
 
 **Answers.**
-- 200 `{"ok":true,"submissionId":"<same id>"}`, or 409 (already saved): delivered.
-- 429, 503, any other server error, or no answer in 10 seconds: retried on the cron.
-- 400, 405, 413, 415 (contract faults): given up at once, alarm pinged.
-- 401, an HTML page, or the wrong id echoed (setup faults): alarm pinged, retried with a fresh signature. A 401 is retried at most 3 times after the first try, then left for a person (contract v1.2, clarified 12-13).
+- 200 `{"ok":true,"leadId":"<same id>"}`: delivered. A repeat of a saved id gets the same answer. (A 409 is also taken as delivered.)
+- 429 `rate_limited`, 500 or 503 `server_error`, any other server error, or no answer in 10 seconds: retried on the cron.
+- 400 or 413 `bad_payload`, 405, 415 (contract faults): given up at once, alarm pinged.
+- 401 `bad_signature` or `stale`, a reply that isn't JSON, a redirect, or the wrong id echoed (setup faults): alarm pinged, retried with a fresh `ts` and `sig`. A 401 is retried at most 3 times after the first try, then left for a person.
 
 **When it runs.**
 - The first push runs in the background after the visitor gets an answer, so the receiver never slows the form.
@@ -155,8 +155,8 @@ Bryn asked to see which pages lead people to call or write. Two counters do that
 | `TURNSTILE_SECRET` | Worker secret | The Turnstile site's secret key | Bryn |
 | `HEARTBEAT_URL` | Worker secret | The check-in service's "I am alive" address | Bryn (after the vendor is chosen) |
 | `ALERT_URL` | Worker secret | The check-in service's "failure" address | Bryn |
-| `LEAD_ENDPOINT` | Worker secret | The case app receiver's address, supplied by the case app team. Kept out of the public repo. | Bryn |
-| `LEAD_KEY` | Worker secret | The shared lead key. The same value sits in the case app's Google Secret Manager. To rotate: the case app accepts a "next" key alongside the current one, Bryn changes this secret to the next key, then the old key is removed there. | Bryn; nobody else views or stores it |
+| `INTAKE_URL` | Worker secret | The case app receiver's address, supplied by the case app team. Kept out of the public repo. | Bryn |
+| `INTAKE_SECRET` | Worker secret | The shared lead secret (TEST and production differ). The same value sits in the case app's Google Secret Manager. To rotate: the case app accepts a "next" secret alongside the current one, Bryn changes this secret to the next one, then the old one is removed there. | Bryn; nobody else views or stores it |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Build variable (not secret; it is public on the page) | Turnstile's public site key | Set in the live Worker's Build variables |
 | `ALLOWED_HOSTNAMES` | Plain variable in `wrangler.jsonc` (not secret) | Comma-separated hostnames a Turnstile token may be issued for. Default `pathfinderlaw.com,www.pathfinderlaw.com` (also used if unset). A token from any other hostname is stored as screened (`turnstile_wrong_hostname`), not emailed, and the visitor sees the phone number, the same as a failed check. For the launch test, add the locked test hostname to the list in `wrangler.jsonc`, deploy, test, then remove it. Edit it in the file, not the dashboard: every deploy resets plain variables to the file. | Claude or Bryn, by a commit |
 
@@ -185,16 +185,18 @@ Previews need none of these. The previews build uses Cloudflare's published alwa
 8. **Choose the outside check-in service** (free tier, texts both phones and emails). Create two checks: a **heartbeat** expected daily by about 7:45 a.m. Eastern (give its ping address to `HEARTBEAT_URL`) and a **failure** address that alerts at once (`ALERT_URL`). The Worker only does a plain GET, so any vendor that supports this works.
 9. **Gmail filters** (Bryn or Claude): label and keep in the inbox "[Screened]" and "[Form Test" subjects.
 
-### Testing the lead push against the case app's TEST receiver (before switch-on)
-Fake people only. The TEST receiver writes to the case app's separate TEST database, and the case app team removes the test leads afterward with Bryn's OK. The TEST address and key stay out of this public repo. The key comes from the Mac's Keychain item "Pathfinder Intake Receiver TEST" by command substitution, never typed, shown, or written to a file. Any local server binds to 127.0.0.1 only.
-- **Mock receiver first.** `scripts/mock-lead-receiver.mjs` enforces `docs/lead-contract.md` on this Mac only (127.0.0.1, made-up key, keeps nothing). `tests/lead-mock.test.ts` runs the Worker's push against it over real HTTP: a good lead, a duplicate, a wrong key, a stale timestamp, a bad payload, a timeout, and the retry schedule. To try it by hand: `LEAD_KEY=<made-up> node scripts/mock-lead-receiver.mjs`, then `wrangler dev --ip 127.0.0.1` with `LEAD_ENDPOINT=http://127.0.0.1:8790/lead` and the same made-up `LEAD_KEY` (a local Worker only forwards entries with a real Turnstile pass, so use the test file for the full path).
-- **Contract steps (signature, 409, sizes, fields).** Run straight against the TEST receiver from this Mac, using the same signing code as `lead.ts`.
+### Testing the lead push (before switch-on)
+Fake people only. Any local server binds to 127.0.0.1 only. No address or secret goes in this public repo.
+- **Stage 1 (now): the case app's Firebase emulator on the Mac mini.** A local `wrangler dev` posts to the emulator's localhost address. Nothing is deployed or written to the case app's TEST database (it holds real pilot cases). The secret comes from the Keychain item "Pathfinder Intake Receiver TEST" (created by Bryn) by command substitution, never typed, shown, or written to a file.
+- **Stage 2 (with the case app's Intake slice):** a deployed TEST address, after the case app's Audit review and Bryn's yes.
+- **Mock receiver first.** `scripts/mock-lead-receiver.mjs` enforces `docs/lead-contract.md` on this Mac only (127.0.0.1, made-up key, keeps nothing). `tests/lead-mock.test.ts` runs the Worker's push against it over real HTTP: a good lead, a duplicate, a wrong key, a stale timestamp, a bad payload, a timeout, and the retry schedule. To try it by hand: `INTAKE_SECRET=<made-up> node scripts/mock-lead-receiver.mjs`, then `wrangler dev --ip 127.0.0.1` with `INTAKE_URL=http://127.0.0.1:8790/lead` and the same made-up `INTAKE_SECRET` (a local Worker only forwards entries with a real Turnstile pass, so use the test file for the full path).
+- **Contract steps (signature, duplicate, sizes, fields).** The same list, run against the emulator from this Mac with the signing code in `lead.ts`.
 - **Through the Worker.** Cloudflare's always-pass Turnstile test key returns no action name and the hostname `example.com`, so a locally run Worker never forwards (by design). The Worker's own paths (background push, cron retry, fallback when the receiver is wrong or down) are covered by `tests/lead.test.ts`. The first real end-to-end entry is the switch-on test below.
 - No test email goes to mtruman@. Locally Gmail is not configured, so nothing is sent.
 
 ### Switching on the lead push (each step is an account change and needs Bryn's own yes)
 1. Apply the column migration: `npx wrangler d1 migrations apply pathfinder-forms-us --remote` (adds columns only).
-2. Bryn adds the Worker secrets `LEAD_ENDPOINT` and `LEAD_KEY` (Settings, Variables and Secrets, type Secret). The live receiver must exist first.
+2. Bryn adds the Worker secrets `INTAKE_URL` and `INTAKE_SECRET` (Settings, Variables and Secrets, type Secret). The live receiver must exist first.
 3. Send a test from a phone on the live site. Confirm with the case app team that one lead arrived, then confirm the database row shows `lead_status = sent` (read the status only).
 4. To switch it off, delete either secret. Nothing else changes.
 

@@ -11,11 +11,14 @@ import { goodInput, liveEnv, makeDb, makeWorld, post } from './helpers.ts';
 // Made-up values only. The repo is public: no real person's details, address or key in tests.
 const URL_ = 'https://receiver.example/lead';
 const KEY = 'test-key-not-real';
-const on = (extra = {}) => liveEnv({ LEAD_ENDPOINT: URL_, LEAD_KEY: KEY, ...extra });
+const on = (extra = {}) => liveEnv({ INTAKE_URL: URL_, INTAKE_SECRET: KEY, ...extra });
+// The envelope {v, ts, payload, sig} and the fields inside its payload string.
+const envOf = (post: { body: string }) => JSON.parse(post.body) as { v: number; ts: number; payload: string; sig: string };
+const pl = (post: { body: string }) => JSON.parse(envOf(post).payload);
 
 beforeEach(() => resetTokenCache());
 
-type Reply = 'ok' | 'down' | 'html' | 'wrong' | 'not_ok' | number;
+type Reply = 'ok' | 'down' | 'html' | 'wrong' | 'not_ok' | 'redirect' | number;
 // makeWorld plus a scripted case app receiver. Replies are used one per call; the last one repeats.
 function world(opts: Parameters<typeof makeWorld>[0] & { app?: Reply | Reply[] } = {}) {
   const w = makeWorld(opts);
@@ -27,14 +30,15 @@ function world(opts: Parameters<typeof makeWorld>[0] & { app?: Reply | Reply[] }
     const body = String(init.body);
     posts.push({ body, headers: init.headers as Record<string, string> });
     const r = replies[Math.min(posts.length - 1, replies.length - 1)];
-    const submissionId = JSON.parse(body).submissionId;
+    const leadId = JSON.parse(JSON.parse(body).payload).submissionId;
     if (r === 'down') throw new Error('network');
-    if (r === 409) return Response.json({ ok: true, submissionId }, { status: 409 });
-    if (typeof r === 'number') return Response.json({ ok: false }, { status: r });
+    if (r === 409) return Response.json({ ok: true, leadId }, { status: 409 });
+    if (r === 'redirect') return new Response(null, { status: 302, headers: { location: 'https://elsewhere.example/' } });
+    if (typeof r === 'number') return Response.json({ ok: false, error: 'server_error' }, { status: r });
     if (r === 'html') return new Response('<html>Error</html>', { status: 200 });
-    if (r === 'wrong') return Response.json({ ok: true, submissionId: 'someone-else' });
+    if (r === 'wrong') return Response.json({ ok: true, leadId: 'someone-else' });
     if (r === 'not_ok') return Response.json({ ok: false });
-    return Response.json({ ok: true, submissionId });
+    return Response.json({ ok: true, leadId });
   }) as typeof fetch;
   return { ...w, posts };
 }
@@ -61,24 +65,27 @@ test('lead: off by default; with no secrets nothing is posted and the row is not
   assert.deepEqual(await runLeadRetry(env, world({ now: '2026-11-03T16:00:00Z' }).deps), { sent: 0, failed: 0 });
 });
 
-test('lead: an entry is emailed as before, then posted once with exactly the contract keys, signed in the headers', async () => {
+test('lead: an entry is emailed as before, then posted once in the signed envelope with exactly the contract keys', async () => {
   const env = on();
   const w = world();
   const res = await send(env, w, { intake, message: 'Fell off a ladder.' });
   assert.equal(res.status, 200);
   assert.equal(gmail(w.calls).length, 1);
   assert.equal(w.posts.length, 1);
-  const { body, headers } = w.posts[0];
-  const ts = Date.parse('2026-11-03T15:00:00Z');
+  const { headers } = w.posts[0];
+  assert.deepEqual(Object.keys(headers), ['content-type']); // no signature headers, no visitor IP
   assert.equal(headers['content-type'], 'application/json');
-  assert.equal(headers['x-pf-timestamp'], String(ts));
-  assert.equal('x-pf-client-ip' in headers, false); // the visitor's IP is never shared
-  assert.equal(headers['x-pf-signature'], createHmac('sha256', KEY).update(`${ts}..${body}`).digest('hex'));
-  const p = JSON.parse(body);
+  const e = envOf(w.posts[0]);
+  assert.deepEqual(Object.keys(e), ['v', 'ts', 'payload', 'sig']);
+  assert.equal(e.v, 1);
+  assert.equal(e.ts, Date.parse('2026-11-03T15:00:00Z') / 1000); // unix seconds
+  assert.equal(typeof e.payload, 'string');
+  assert.equal(e.sig, createHmac('sha256', KEY).update(`${e.ts}.${e.payload}`).digest('hex'));
+  const p = pl(w.posts[0]);
   const [row] = rows(env);
   assert.deepEqual(Object.keys(p), ['submissionId', 'submittedAt', 'name', 'phone', 'email', 'message', 'how', 'when', 'work', 'surgery', 'missedWork', 'acknowledged', 'siteClass']);
   assert.equal(p.submissionId, row.id);
-  assert.equal(p.submittedAt, ts);
+  assert.equal(p.submittedAt, '2026-11-03T15:00:00.000Z');
   assert.equal(p.name, 'Pat Example');
   assert.equal(p.phone, '(804) 555-0100');
   assert.equal(p.email, 'pat@example.com');
@@ -97,7 +104,7 @@ test('lead: a refer-out entry sends only the picks that were asked, and a blank 
   const env = on();
   const w = world();
   await send(env, w, { intake: { how: 'sick', when: 'year' }, message: '' });
-  const p = JSON.parse(w.posts[0].body);
+  const p = pl(w.posts[0]);
   assert.equal(p.how, 'sick');
   assert.equal(p.when, 'year');
   assert.equal(p.siteClass, 'refer');
@@ -108,7 +115,7 @@ test('lead: a plain message (no step-by-step answers) sends the message and no p
   const env = on();
   const w = world();
   await send(env, w);
-  const p = JSON.parse(w.posts[0].body);
+  const p = pl(w.posts[0]);
   assert.equal(p.message, 'I hurt my back at work in Richmond and my claim was denied.');
   for (const k of ['how', 'when', 'siteClass']) assert.equal(k in p, false, k);
 });
@@ -118,7 +125,7 @@ test('lead: a 5,000-character story goes whole', async () => {
   const w = world();
   const long = 'a'.repeat(5000);
   await send(env, w, { intake, message: long });
-  assert.equal(JSON.parse(w.posts[0].body).message, long);
+  assert.equal(pl(w.posts[0]).message, long);
 });
 
 test('lead: only entries that passed all three bot checks go; screening-rule flags still go', async () => {
@@ -177,12 +184,32 @@ test('lead: if the receiver is down the visitor and the email are unaffected, no
   assert.equal(row.lead_status, 'sent');
   assert.equal(row.lead_tries, 2);
   // Same id, body and true submit time on the retry; a new timestamp and signature.
-  const p = JSON.parse(later.posts[0].body);
+  const p = pl(later.posts[0]);
   assert.equal(p.submissionId, row.id);
-  assert.equal(p.submittedAt, Date.parse('2026-11-03T15:00:00Z'));
-  const ts = Date.parse('2026-11-03T15:15:00Z');
-  assert.equal(later.posts[0].headers['x-pf-timestamp'], String(ts));
-  assert.equal(later.posts[0].headers['x-pf-signature'], createHmac('sha256', KEY).update(`${ts}..${later.posts[0].body}`).digest('hex'));
+  assert.equal(p.submittedAt, '2026-11-03T15:00:00.000Z');
+  const e = envOf(later.posts[0]);
+  assert.equal(e.ts, Date.parse('2026-11-03T15:15:00Z') / 1000);
+  assert.equal(e.sig, createHmac('sha256', KEY).update(`${e.ts}.${e.payload}`).digest('hex'));
+  assert.equal(e.payload, envOf(w.posts[0]).payload); // the same fields, re-signed
+});
+
+test('lead: a flagged entry that was still emailed carries screened: true; a clean one carries no screened key', async () => {
+  const env = on();
+  const w = world();
+  await send(env, w, { message: 'We are an SEO agency and can grow your rankings. Book a call.' });
+  await send(env, w, { email: 'sam@example.com', name: 'Sam Example' });
+  assert.equal(rows(env)[0].outcome, 'screened');
+  assert.equal(pl(w.posts[0]).screened, true);
+  assert.equal('screened' in pl(w.posts[1]), false);
+});
+
+test('lead: a redirect is never followed; it is a setup problem, paged and retried', async () => {
+  const env = on();
+  const w = world({ app: 'redirect' });
+  await send(env, w);
+  assert.deepEqual([rows(env)[0].lead_status, rows(env)[0].lead_detail], ['failed', 'redirect']);
+  assert.equal(w.calls.filter((c) => c.url.includes('elsewhere.example')).length, 0);
+  assert.equal(alerts(w.calls), 1);
 });
 
 test('lead: 409 (already saved) counts as delivered', async () => {
@@ -232,12 +259,12 @@ test('lead: a 401 is retried on the cron at most 3 times, each with a fresh sign
   const first = world({ app: 401, now: '2026-11-03T15:00:00Z' });
   await send(env, first);
   assert.equal(alerts(first.calls), 1);
-  const sigs = [first.posts[0].headers['x-pf-signature']];
+  const sigs = [envOf(first.posts[0]).sig];
   for (let i = 1; i <= 6; i++) {
     const at = new Date(Date.parse('2026-11-03T15:00:00Z') + i * 15 * 60_000).toISOString();
     const w = world({ app: 401, now: at });
     await quiet(() => runLeadRetry(env, w.deps));
-    sigs.push(...w.posts.map((p) => p.headers['x-pf-signature']));
+    sigs.push(...w.posts.map((p) => envOf(p).sig));
   }
   assert.equal(sigs.length, LEAD_401_MAX_TRIES); // the first try plus 3 retries
   assert.equal(new Set(sigs).size, sigs.length); // never the same signature twice
