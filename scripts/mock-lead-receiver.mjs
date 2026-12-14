@@ -2,17 +2,18 @@
 // A stand-in for the case app's lead receiver, for local testing only (never deployed).
 // It enforces docs/lead-contract.md (contract v1.3): the envelope {v, ts, payload, sig}, the
 // signature over ts + "." + payload, the 300-second window, exactly the allowed keys and values,
-// the 16,000-byte cap, and one save per submissionId. It keeps leads in memory only and forgets
+// the 32,000-byte cap, a 64-hex secret used as 32 bytes, any envelope fault answered as 401
+// bad_signature, and one save per submissionId. It keeps leads in memory only and forgets
 // them when it stops, so no test data piles up anywhere.
 //
 // Usage (bound to this Mac only):
-//   INTAKE_SECRET=<a made-up test secret> node scripts/mock-lead-receiver.mjs [port]
+//   INTAKE_SECRET=<a made-up 64-hex test secret> node scripts/mock-lead-receiver.mjs [port]
 // Then point a local `wrangler dev` at it with INTAKE_URL=http://127.0.0.1:<port>/lead and the
 // same INTAKE_SECRET. Extra switches: MOCK_MODE=slow (never answers), down (503), busy (429).
 import { createServer } from 'node:http';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-export const MAX_BYTES = 16_000;
+export const MAX_BYTES = 32_000;
 export const SKEW_SECONDS = 300;
 const PICKS = {
   how: ['accident', 'overtime', 'sick', 'disability', 'other'],
@@ -34,18 +35,20 @@ const no = (status, error) => [status, { ok: false, error }];
 // fields, then dedupe and save. Returns [status, body].
 export function judge(store, key, raw, nowMs = Date.now()) {
   if (Buffer.byteLength(raw) > MAX_BYTES) return no(413, 'bad_payload');
+  if (!/^[0-9a-fA-F]{64}$/.test(key)) return no(500, 'server_error'); // receiver not set up
+  // Any envelope fault is answered as a bad signature: nothing in it can be trusted yet.
   let env;
   try {
     env = JSON.parse(raw);
   } catch {
-    return no(400, 'bad_payload');
+    return no(401, 'bad_signature');
   }
-  if (!env || typeof env !== 'object' || Array.isArray(env)) return no(400, 'bad_payload');
+  if (!env || typeof env !== 'object' || Array.isArray(env)) return no(401, 'bad_signature');
   const { v, ts, payload, sig } = env;
-  if (Object.keys(env).some((k) => !['v', 'ts', 'payload', 'sig'].includes(k)) || v !== 1 || !Number.isInteger(ts) || typeof payload !== 'string' || typeof sig !== 'string') {
-    return no(400, 'bad_payload');
+  if (Object.keys(env).length !== 4 || Object.keys(env).some((k) => !['v', 'ts', 'payload', 'sig'].includes(k)) || v !== 1 || !Number.isSafeInteger(ts) || typeof payload !== 'string' || typeof sig !== 'string') {
+    return no(401, 'bad_signature');
   }
-  const want = createHmac('sha256', key).update(`${ts}.${payload}`).digest();
+  const want = createHmac('sha256', Buffer.from(key, 'hex')).update(`${ts}.${payload}`, 'utf8').digest();
   if (!/^[0-9a-f]{64}$/.test(sig) || !timingSafeEqual(want, Buffer.from(sig, 'hex'))) return no(401, 'bad_signature');
   if (Math.abs(Math.floor(nowMs / 1000) - ts) > SKEW_SECONDS) return no(401, 'stale');
   let b;
@@ -78,7 +81,7 @@ export function startMock({ key, port = 0, mode = '', clock = () => Date.now() }
   const server = createServer((req, res) => {
     const send = (status, body) => res.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(body));
     if (req.url !== '/lead') return send(404, { ok: false, error: 'bad_payload' });
-    if (req.method !== 'POST') return send(405, { ok: false, error: 'bad_payload' });
+    if (req.method !== 'POST') return send(405, { ok: false, error: 'bad_payload' }); // GET included
     const chunks = [];
     let size = 0;
     req.on('data', (c) => {
@@ -105,7 +108,7 @@ export function startMock({ key, port = 0, mode = '', clock = () => Date.now() }
 if (import.meta.url === `file://${process.argv[1]}`) {
   const key = process.env.INTAKE_SECRET;
   if (!key) {
-    console.log('Set INTAKE_SECRET to a made-up test secret first.');
+    console.log('Set INTAKE_SECRET to a made-up 64-hex test secret first.');
     process.exit(1);
   }
   const m = await startMock({ key, port: Number(process.argv[2] ?? 8790), mode: process.env.MOCK_MODE ?? '' });

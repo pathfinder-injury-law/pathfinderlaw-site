@@ -5,12 +5,12 @@ import { handleContact } from '../src/worker/contact.ts';
 import { resetTokenCache } from '../src/worker/google.ts';
 import { runScheduled } from '../src/worker/index.ts';
 import { buildDailyCheck, runSelfTest } from '../src/worker/scheduled.ts';
-import { LEAD_401_MAX_TRIES, LEAD_MAX_TRIES, runLeadRetry } from '../src/worker/lead.ts';
+import { LEAD_401_MAX_TRIES, LEAD_MAX_TRIES, runLeadRetry, signLead } from '../src/worker/lead.ts';
 import { goodInput, liveEnv, makeDb, makeWorld, post } from './helpers.ts';
 
 // Made-up values only. The repo is public: no real person's details, address or key in tests.
 const URL_ = 'https://receiver.example/lead';
-const KEY = 'test-key-not-real';
+const KEY = 'ab'.repeat(32); // made up: 64 hex characters, like the real secret's format
 const on = (extra = {}) => liveEnv({ INTAKE_URL: URL_, INTAKE_SECRET: KEY, ...extra });
 // The envelope {v, ts, payload, sig} and the fields inside its payload string.
 const envOf = (post: { body: string }) => JSON.parse(post.body) as { v: number; ts: number; payload: string; sig: string };
@@ -80,7 +80,7 @@ test('lead: an entry is emailed as before, then posted once in the signed envelo
   assert.equal(e.v, 1);
   assert.equal(e.ts, Date.parse('2026-11-03T15:00:00Z') / 1000); // unix seconds
   assert.equal(typeof e.payload, 'string');
-  assert.equal(e.sig, createHmac('sha256', KEY).update(`${e.ts}.${e.payload}`).digest('hex'));
+  assert.equal(e.sig, createHmac('sha256', Buffer.from(KEY, 'hex')).update(`${e.ts}.${e.payload}`).digest('hex'));
   const p = pl(w.posts[0]);
   const [row] = rows(env);
   assert.deepEqual(Object.keys(p), ['submissionId', 'submittedAt', 'name', 'phone', 'email', 'message', 'how', 'when', 'work', 'surgery', 'missedWork', 'acknowledged', 'siteClass']);
@@ -189,7 +189,7 @@ test('lead: if the receiver is down the visitor and the email are unaffected, no
   assert.equal(p.submittedAt, '2026-11-03T15:00:00.000Z');
   const e = envOf(later.posts[0]);
   assert.equal(e.ts, Date.parse('2026-11-03T15:15:00Z') / 1000);
-  assert.equal(e.sig, createHmac('sha256', KEY).update(`${e.ts}.${e.payload}`).digest('hex'));
+  assert.equal(e.sig, createHmac('sha256', Buffer.from(KEY, 'hex')).update(`${e.ts}.${e.payload}`).digest('hex'));
   assert.equal(e.payload, envOf(w.posts[0]).payload); // the same fields, re-signed
 });
 
@@ -209,6 +209,21 @@ test('lead: a redirect is never followed; it is a setup problem, paged and retri
   await send(env, w);
   assert.deepEqual([rows(env)[0].lead_status, rows(env)[0].lead_detail], ['failed', 'redirect']);
   assert.equal(w.calls.filter((c) => c.url.includes('elsewhere.example')).length, 0);
+  assert.equal(alerts(w.calls), 1);
+});
+
+test('lead: the contract v1.3 worked example signs to the agreed signature (64-hex secret used as 32 bytes)', async () => {
+  const ex = '{"submissionId":"test-0001","submittedAt":"2026-12-13T15:00:00.000Z","name":"Test Person","phone":"555-555-0100","email":"test@example.com","acknowledged":true}';
+  assert.equal(await signLead('000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f', 1797264000, ex), '75e9d73f8d45f436c9373afa4758e0ca4aa1efd12f5b3e3134ed52ee88b5ee42');
+});
+
+test('lead: a secret that is not 64 hex characters posts nothing and alerts as a setup problem', async () => {
+  const env = on({ INTAKE_SECRET: 'not-a-hex-secret' });
+  const w = world();
+  const res = await send(env, w);
+  assert.equal(res.status, 200); // the visitor and the email are unaffected
+  assert.equal(w.posts.length, 0);
+  assert.deepEqual([rows(env)[0].lead_status, rows(env)[0].lead_detail], ['failed', 'bad_secret']);
   assert.equal(alerts(w.calls), 1);
 });
 

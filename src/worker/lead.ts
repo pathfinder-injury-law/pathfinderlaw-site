@@ -14,7 +14,9 @@ import type { Deps, Env } from './types.ts';
 //
 // Envelope and signature (contract v1.3):
 //   body = {"v":1,"ts":<unix seconds>,"payload":"<the fields as a JSON STRING>","sig":"<hex>"}
-//   sig  = lowercase hex HMAC-SHA256(key = INTAKE_SECRET, message = ts + "." + payload)
+//   sig  = lowercase hex HMAC-SHA256(key = INTAKE_SECRET decoded from 64 hex characters to 32 bytes,
+//          message = ts + "." + payload). A secret that is not 64 hex characters is a setup fault:
+//          nothing is posted and the owner is alerted.
 // The payload string is built once and signed and sent exactly as is. The receiver allows 300 s of
 // clock difference. The visitor's IP is never sent; per-visitor limits stay in this Worker.
 // The receiver saves each submissionId once and answers a repeat like a first save, so a retry can
@@ -33,7 +35,7 @@ const SETUP_ALERT_SECONDS = 6 * 3600;
 
 // Codes that mean the setup or the contract is wrong (not a passing hiccup): these ping ALERT_URL,
 // at most every 6 hours.
-const SETUP_CODES = new Set(['not_json', 'wrong_lead', 'app_not_ok', 'redirect', 'http_400', 'http_401', 'http_403', 'http_404', 'http_405', 'http_413', 'http_415']);
+const SETUP_CODES = new Set(['bad_secret', 'not_json', 'wrong_lead', 'app_not_ok', 'redirect', 'http_400', 'http_401', 'http_403', 'http_404', 'http_405', 'http_413', 'http_415']);
 // Contract faults: a retry would get the same answer, so the row gives up at once.
 const NO_RETRY = new Set(['http_400', 'http_405', 'http_413', 'http_415']);
 // A bad signature (401) may be a passing clock or key-rotation hiccup, so it is retried on the cron
@@ -97,8 +99,15 @@ export function leadBody(r: LeadRow): Record<string, string | boolean> {
 
 const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 
+export const SECRET_FORMAT = /^[0-9a-fA-F]{64}$/;
+export class BadSecret extends Error {}
+
+// The secret is 64 hex characters, used as the 32 bytes they spell (never as text).
 export async function signLead(key: string, ts: number, payload: string): Promise<string> {
-  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  if (!SECRET_FORMAT.test(key)) throw new BadSecret();
+  const bytes = new Uint8Array(32);
+  for (let i = 0; i < 32; i++) bytes[i] = parseInt(key.slice(i * 2, i * 2 + 2), 16);
+  const k = await crypto.subtle.importKey('raw', bytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(`${ts}.${payload}`)));
 }
 
@@ -111,8 +120,13 @@ export async function leadEnvelope(key: string, nowMs: number, r: LeadRow): Prom
 
 // One signed POST. Returns ok or a fixed error code; never the response text.
 export async function postLead(env: Env, deps: Deps, r: LeadRow): Promise<{ ok: true } | { ok: false; code: string }> {
+  let body: string;
   try {
-    const body = await leadEnvelope(env.INTAKE_SECRET!, deps.now().getTime(), r);
+    body = await leadEnvelope(env.INTAKE_SECRET!, deps.now().getTime(), r);
+  } catch {
+    return { ok: false, code: 'bad_secret' }; // the secret is not 64 hex characters: nothing is posted
+  }
+  try {
     const res = await deps.fetch(env.INTAKE_URL!, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },

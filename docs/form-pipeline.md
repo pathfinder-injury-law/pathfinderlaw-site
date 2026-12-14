@@ -104,7 +104,7 @@ Code: `src/worker/lead.ts`. Database columns: `migrations/0002_lead_status.sql`,
 **What is sent.** Exactly these keys (the receiver refuses any other): `submissionId` (the database row id), `submittedAt` (ISO time, UTC), `name`, `phone`, `email`, `message` (only what the person typed; left out when blank), `how`, `when`, `work`, `surgery`, `missedWork` (the picks that were asked, as their stored keys such as `sixMonths`), `acknowledged` (always `true`), `siteClass` (the Worker's sort), and `screened` (`true` only when the screening rules flagged it; it was still emailed, tagged). Not sent: the Turnstile token, the trap field, the fill time, or the visitor's IP address.
 
 **Envelope and signing.** The body is `{"v":1,"ts":<unix seconds>,"payload":"<the keys above as a JSON string>","sig":"<hex>"}`.
-- `sig`: lowercase hex HMAC-SHA256 of `ts + "." + payload`, keyed with `INTAKE_SECRET`. The payload string is built once and sent exactly as signed.
+- `sig`: lowercase hex HMAC-SHA256 of `ts + "." + payload`, keyed with `INTAKE_SECRET` (64 hex characters, decoded to 32 bytes). The payload string is built once and sent exactly as signed.
 - The receiver allows 300 seconds of clock difference. No signature headers, and the visitor's IP never leaves the Worker.
 - No redirect is followed; a redirect counts as a setup fault.
 

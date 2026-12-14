@@ -11,7 +11,8 @@ import { goodInput, liveEnv, makeWorld, post } from './helpers.ts';
 // @ts-ignore plain .mjs helper
 import { startMock } from '../scripts/mock-lead-receiver.mjs';
 
-const KEY = 'mock-secret-not-real';
+const KEY = 'cd'.repeat(32); // made up, 64 hex characters
+const OTHER = 'ef'.repeat(32);
 const T0 = Date.parse('2026-11-03T15:00:00Z');
 let clock = T0;
 let mock: { url: string; store: { leads: Map<string, any>; mode: string }; close: () => Promise<void> };
@@ -48,7 +49,7 @@ async function raw(body: string) {
   const res = await fetch(mock.url, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
   return [res.status, await res.json()] as const;
 }
-const sign = (ts: number, payload: string, key = KEY) => createHmac('sha256', key).update(`${ts}.${payload}`).digest('hex');
+const sign = (ts: number, payload: string, key = KEY) => createHmac('sha256', Buffer.from(key, 'hex')).update(`${ts}.${payload}`).digest('hex');
 const envelope = (payload: string, ts = Math.floor(clock / 1000)) => JSON.stringify({ v: 1, ts, payload, sig: sign(ts, payload) });
 
 test('mock: a good post is saved once with the contract fields and answers ok with the same id', async () => {
@@ -82,12 +83,12 @@ test('mock: the same submissionId again with a new ts and sig answers 200 ok and
 test('mock: a wrong secret is refused 401 bad_signature, and the Worker alarms', async () => {
   fresh();
   const w = world(T0);
-  const env = w.env('some-other-secret');
+  const env = w.env(OTHER);
   await quiet(() => handleContact(post(goodInput()), env, w.deps));
   assert.deepEqual([rows(env)[0].lead_status, rows(env)[0].lead_detail], ['failed', 'http_401']);
   assert.equal(alerts(w.calls), 1);
   assert.equal(mock.store.leads.size, 0);
-  assert.deepEqual(await raw(await leadEnvelope('some-other-secret', clock, sample())), [401, { ok: false, error: 'bad_signature' }]);
+  assert.deepEqual(await raw(await leadEnvelope(OTHER, clock, sample())), [401, { ok: false, error: 'bad_signature' }]);
 });
 
 test('mock: a ts 10 minutes old is refused 401 stale', async () => {
@@ -121,9 +122,23 @@ test('mock: an extra key, a missing acknowledged, or an unknown pick-list value 
   assert.deepEqual(await postLead(w.env(), w.deps, sample({ answers: '{"how":"bogus"}' })), { ok: false, code: 'http_400' });
 });
 
-test('mock: a body over 16,000 bytes is refused 413', async () => {
+test('mock: a body over 32,000 bytes is refused 413', async () => {
   fresh();
-  assert.deepEqual(await raw(envelope(JSON.stringify({ ...leadBody(sample()), message: 'a'.repeat(16_100) }))), [413, { ok: false, error: 'bad_payload' }]);
+  assert.deepEqual(await raw(envelope(JSON.stringify({ ...leadBody(sample()), message: 'a'.repeat(32_100) }))), [413, { ok: false, error: 'bad_payload' }]);
+});
+
+test('mock: a broken envelope is refused 401 bad_signature (nothing in it can be trusted)', async () => {
+  fresh();
+  assert.deepEqual(await raw('not json'), [401, { ok: false, error: 'bad_signature' }]);
+  assert.deepEqual(await raw(JSON.stringify({ v: 2, ts: 1, payload: '{}', sig: 'x' })), [401, { ok: false, error: 'bad_signature' }]);
+});
+
+test('mock: a worst-case 5,000-character message (all quote marks) fits under the 32,000-byte cap', async () => {
+  fresh();
+  const w = world(T0);
+  const env = w.env();
+  await quiet(() => handleContact(post(goodInput({ intake, message: '"'.repeat(5000) })), env, w.deps));
+  assert.equal(rows(env)[0].lead_status, 'sent');
 });
 
 test('mock: a 5,000-character message is saved whole', async () => {

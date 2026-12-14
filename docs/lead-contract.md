@@ -6,9 +6,9 @@ Code: `src/worker/lead.ts`. Local stand-in receiver for testing: `scripts/mock-l
 
 ## Request
 
-- `POST` to the address in the Worker secret `INTAKE_URL`, `Content-Type: application/json`, body at most 16,000 bytes. No redirect is followed.
+- `POST` to the address in the Worker secret `INTAKE_URL`, `Content-Type: application/json`, body at most 32,000 bytes. No redirect is followed.
 - Body: `{"v":1,"ts":<unix seconds>,"payload":"<the fields below, as a JSON string>","sig":"<hex>"}`
-- `sig` = lowercase hex HMAC-SHA256 of `ts + "." + payload`, keyed with the Worker secret `INTAKE_SECRET`, over the payload string exactly as sent. The payload is built once and never re-serialized.
+- `sig` = lowercase hex HMAC-SHA256 of `ts + "." + payload`, keyed with the Worker secret `INTAKE_SECRET` (64 hex characters, used as the 32 bytes they spell; any other format is a setup fault and nothing is posted), over the payload string exactly as sent. The payload is built once and never re-serialized.
 - Refused when `ts` is more than 300 seconds off. Every retry gets a new `ts` and `sig`, with the same payload fields.
 - No signature headers. The visitor's IP address is never sent.
 
@@ -54,8 +54,8 @@ When Turnstile itself can't be reached (a Cloudflare fault, not a failed check),
 | 200 `{"ok":true,"leadId":"<same id>"}` | delivered (a repeat of a saved id gets this same answer) |
 | 409 | delivered (not used by v1.3; accepted anyway) |
 | 200 with a different id or `ok` not true, a reply that is not JSON, or a redirect | setup fault: alert, retry on the cron |
-| 400 or 413 `bad_payload`, 405, 415 | contract fault: alert, no retry |
-| 401 `bad_signature` or `stale` | alert; retry on the cron with a new `ts` and `sig`, at most 3 times after the first try, then left for a person |
+| 400 or 413 `bad_payload` (400 only once the signature has passed), 405 (any GET), 415 | contract fault: alert, no retry |
+| 401 `bad_signature` (also any broken envelope) or `stale` | alert; retry on the cron with a new `ts` and `sig`, at most 3 times after the first try, then left for a person |
 | 429 `rate_limited`, 500 or 503 `server_error`, or no answer in 10 seconds | retry on the cron |
 
 Retries run every 15 minutes for entries 5 minutes to 24 hours old, at most 10 tries in all. The visitor's answer and the email to the firm never wait on the receiver.
