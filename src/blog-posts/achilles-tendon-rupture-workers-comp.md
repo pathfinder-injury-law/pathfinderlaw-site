@@ -1,15 +1,17 @@
 ---
-title: "Achilles Tendon Rupture at Work in Virginia: Workers’ Comp and Settlements"
-metaTitle: "Achilles Tendon Workers’ Comp Settlement in Virginia"
-description: "Tore your Achilles tendon at work in Virginia? When workers’ comp covers a rupture, how insurers fight it, how it’s rated, and what drives a settlement."
+title: "Achilles Tendon Workers’ Compensation in Virginia: Is a Tear at Work Covered?"
+metaTitle: "Achilles Tendon Workers’ Compensation in Virginia"
+description: "Yes, Virginia workers’ compensation can cover an Achilles tendon tear from a specific accident at work. What it pays, how it’s rated, and how insurers fight it."
 date: 2026-11-01T20:00:00Z
-updated: 2026-11-10T21:00:00Z
+updated: 2026-12-14T21:00:00Z
 tags: ["body-parts","settlement"]
 ---
 
 *Nothing in this article should be taken as legal advice. Every case is different.*
 
-Virginia workers’ comp covers an Achilles tendon rupture when a specific accident at work caused it, such as a push-off with a heavy load, a jump down from a truck, or a missed step on a ladder. It can pay for your treatment, two-thirds of your average weekly wage while you can’t work, and a set number of weeks of pay for any permanent loss of use of your leg or foot. There is no average settlement for a torn Achilles. And the insurance company is likely to argue that your tendon was already worn out before you ever got to work.
+Yes, Virginia workers’ compensation can cover a torn Achilles tendon when a specific accident at work caused the tear, such as a push-off with a heavy load, a jump down from a truck, or a missed step on a ladder. When it is covered, workers’ comp can pay for your treatment, two-thirds of your average weekly wage while you can’t work, up to a weekly maximum, and a set number of weeks of pay for any permanent loss of use of your leg or foot.
+
+Two arguments come up in most Achilles claims: the insurance company says you were “just walking,” or it says your tendon was already worn out. There is no average settlement for a torn Achilles, and this page explains what moves the value instead.
 
 ## What Virginia Workers’ Comp Pays for a Torn Achilles
 
