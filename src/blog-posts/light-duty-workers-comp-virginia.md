@@ -1,9 +1,9 @@
 ---
 title: "Can I Refuse Light Duty? Virginia Workers’ Comp Rules"
 metaTitle: "Can I Refuse Light Duty on Workers’ Comp in Virginia?"
-description: "Refusing a light-duty job in Virginia can stop your wage checks but not your medical care. When a refusal is justified, what light duty pays, and a full-duty release."
+description: "Refusing light duty or modified duty in Virginia can stop your wage checks, but not your medical care. When a refusal is justified, and what light duty pays."
 date: 2026-11-02T16:00:00Z
-updated: 2026-11-16T16:00:00Z
+updated: 2026-12-14T16:00:00Z
 tags: ["benefits","return-to-work"]
 ---
 
@@ -11,7 +11,9 @@ tags: ["benefits","return-to-work"]
 
 You can refuse a light-duty job in Virginia, but if the job fits your doctor’s restrictions and the Commission finds your refusal wasn’t justified, your wage checks stop for as long as the refusal lasts. Your medical care and any permanent disability payments continue. You can usually fix a refusal by accepting the job or similar work, but generally only within six months from the last day for which you were paid wage checks before they were stopped. And if the light-duty job pays less than you earned before, workers’ comp generally pays two-thirds of the difference.
 
-## What Happens If You Refuse Light Duty in Virginia
+Light duty goes by other names: modified duty, restricted duty, and transitional duty. Virginia’s workers’ comp statute doesn’t use any of those three names. It asks whether the job is “suitable to” your capacity, so the same rules apply whatever your employer calls the job.
+
+## What Happens If You Refuse Light Duty or Modified Duty in Virginia
 
 **Refusing suitable light duty without a good reason stops your wage checks, not your medical care.** Under [Va. Code § 65.2-510(A)](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-510/), a worker who refuses work “suitable to his capacity” keeps only medical benefits and permanent disability payments (a rating) during the refusal, “unless in the opinion of the Commission such refusal was justified.”
 
@@ -125,6 +127,10 @@ One detail helps workers who aren’t released to full duty: if your restriction
 6. **Make sure your claim is filed with the Commission.** File it even if the insurance company accepted your injury and is paying. You can ask the Commission for a hearing on whether the job is suitable, whatever the insurance company decides.
 
 ## Light Duty Questions
+
+### Can I Refuse Modified Duty on Workers’ Comp?
+
+You can, but refusing modified duty is treated the same as refusing light duty. If the job fits your doctor’s restrictions and the Commission finds the refusal wasn’t justified, your wage checks stop while the refusal lasts ([Va. Code § 65.2-510(A)](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-510/)). The name on the offer doesn’t matter. What matters is whether the duties, hours, and location fit the restrictions your treating doctor wrote down.
 
 ### Can I Refuse Light Duty Because It Pays Less?
 
