@@ -51,7 +51,7 @@ export interface Calls { url: string; method: string; body: string; auth?: strin
 
 // Routes every outside call the Worker makes to a scripted stand-in.
 let counter = 0;
-export function makeWorld(opts: { gmail?: number | number[]; token?: number | number[]; gmailThrows?: number; turnstile?: 'pass' | 'fail' | 'down'; hostname?: string; now?: string } = {}) {
+export function makeWorld(opts: { gmail?: number | number[]; token?: number | number[]; gmailThrows?: number; turnstile?: 'pass' | 'fail' | 'down'; hostname?: string; action?: string; now?: string } = {}) {
   const calls: Calls[] = [];
   // A list of statuses is used one per call, in order; the last one repeats.
   const seq = (v: number | number[] | undefined, n: number) => (Array.isArray(v) ? v[Math.min(n, v.length - 1)] : v);
@@ -77,7 +77,7 @@ export function makeWorld(opts: { gmail?: number | number[]; token?: number | nu
       }
       if (u.includes('siteverify')) {
         if (opts.turnstile === 'down') throw new Error('network');
-        return Response.json({ success: opts.turnstile !== 'fail', hostname: opts.hostname ?? 'pathfinderlaw.com' });
+        return Response.json({ success: opts.turnstile !== 'fail', hostname: opts.hostname ?? 'pathfinderlaw.com', action: opts.action ?? 'lead' });
       }
       return new Response('ok'); // heartbeat / alert pings
     }) as typeof fetch,
