@@ -1,12 +1,25 @@
 import { GMAIL_SCOPE, GMAIL_SEND_URL, GOOGLE_TOKEN_URL, RECIPIENTS, SENDER } from './config.ts';
+import { alertThrottled, logCode } from './alerts.ts';
 import type { Deps, Env } from './types.ts';
 
-// kind 'auth' = Google refused our permission (key revoked, delegation removed,
-// admin@ password flow broke, etc.). It drives the immediate alert.
+// Two ways to get a Gmail access token. The Worker uses the first one that is set up:
+// 1. OAuth (preferred, added Dec 13, 2026): admin@ signed in once and granted only gmail.send to the
+//    firm's own Internal OAuth client. The Worker trades the stored refresh token for an access token.
+//    If the secrets ever leaked, the most anyone could do is send as admin@.
+//    Secrets: GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN (all three).
+// 2. Service account with domain-wide delegation (the original path, GOOGLE_SA_KEY). Delegation cannot
+//    be narrowed to one mailbox, so that key could send as anyone at the domain. It stays only until
+//    the OAuth path has carried a test email and a real form notification; then Bryn deletes the
+//    delegation, the key and this secret, and a later change removes this path.
+
+// kind 'auth' = Google refused our permission (key revoked, delegation removed, etc.).
+// kind 'revoked' = the OAuth refresh token no longer works (invalid_grant): usually admin@'s password
+// was changed or its sessions were signed out. Re-consent is needed. Both drive the immediate alert.
+type Kind = 'auth' | 'revoked' | 'http' | 'network' | 'config';
 export class SendError extends Error {
-  kind: 'auth' | 'http' | 'network' | 'config';
+  kind: Kind;
   status: number;
-  constructor(kind: 'auth' | 'http' | 'network' | 'config', status = 0) {
+  constructor(kind: Kind, status = 0) {
     super(kind); // message is only a code; never include request or response text
     this.kind = kind;
     this.status = status;
@@ -62,33 +75,56 @@ export const resetTokenCache = () => {
   cached = null;
 };
 
-async function accessToken(env: Env, deps: Deps): Promise<string> {
-  if (!env.GOOGLE_SA_KEY) throw new SendError('config');
-  const tokenUrl = env.GOOGLE_TOKEN_URL || GOOGLE_TOKEN_URL;
-  const nowMs = deps.now().getTime();
-  if (cached && cached.for === tokenUrl && cached.expires - 60_000 > nowMs) return cached.token;
+export const oauthConfigured = (env: Env) => !!(env.GMAIL_CLIENT_ID && env.GMAIL_CLIENT_SECRET && env.GMAIL_REFRESH_TOKEN);
 
-  let jwt: string;
-  try {
-    const sa = JSON.parse(env.GOOGLE_SA_KEY);
-    jwt = await signJwt(sa.client_email, sa.private_key, deps.now(), tokenUrl);
-  } catch {
-    throw new SendError('config');
+// How often the "re-consent needed" alarm may ring while the token stays dead.
+const REVOKED_ALERT_SECONDS = 6 * 3600;
+
+async function accessToken(env: Env, deps: Deps): Promise<string> {
+  const oauth = oauthConfigured(env);
+  if (!oauth && !env.GOOGLE_SA_KEY) throw new SendError('config');
+  const tokenUrl = env.GOOGLE_TOKEN_URL || GOOGLE_TOKEN_URL;
+  const mode = oauth ? 'oauth' : 'sa';
+  const nowMs = deps.now().getTime();
+  if (cached && cached.for === `${mode}:${tokenUrl}` && cached.expires - 60_000 > nowMs) return cached.token;
+
+  let form: URLSearchParams;
+  if (oauth) {
+    form = new URLSearchParams({
+      grant_type: 'refresh_token',
+      client_id: env.GMAIL_CLIENT_ID!,
+      client_secret: env.GMAIL_CLIENT_SECRET!,
+      refresh_token: env.GMAIL_REFRESH_TOKEN!,
+    });
+  } else {
+    try {
+      const sa = JSON.parse(env.GOOGLE_SA_KEY!);
+      form = new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: await signJwt(sa.client_email, sa.private_key, deps.now(), tokenUrl) });
+    } catch {
+      throw new SendError('config');
+    }
   }
   let res: Response;
   try {
-    res = await fetchWithRetry(deps, tokenUrl, {
-      method: 'POST',
-      headers: { 'content-type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: jwt }),
-    });
+    res = await fetchWithRetry(deps, tokenUrl, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: form });
   } catch {
     throw new SendError('network');
   }
-  if (!res.ok) throw new SendError(res.status >= 400 && res.status < 500 ? 'auth' : 'http', res.status);
+  if (!res.ok) {
+    if (oauth && res.status === 400) {
+      // Only the error code is read, never logged with any other text.
+      const err = ((await res.json().catch(() => null)) as { error?: unknown } | null)?.error;
+      if (err === 'invalid_grant') {
+        logCode('gmail_grant_revoked');
+        await alertThrottled(env, deps, 'gmail_grant_revoked', REVOKED_ALERT_SECONDS);
+        throw new SendError('revoked', 400);
+      }
+    }
+    throw new SendError(res.status >= 400 && res.status < 500 ? 'auth' : 'http', res.status);
+  }
   const body = (await res.json().catch(() => null)) as { access_token?: string; expires_in?: number } | null;
   if (!body?.access_token) throw new SendError('auth', res.status);
-  cached = { token: body.access_token, expires: nowMs + (body.expires_in ?? 3600) * 1000, for: tokenUrl };
+  cached = { token: body.access_token, expires: nowMs + (body.expires_in ?? 3600) * 1000, for: `${mode}:${tokenUrl}` };
   return body.access_token;
 }
 

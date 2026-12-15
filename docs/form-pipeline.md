@@ -105,7 +105,10 @@ Bryn asked to see which pages lead people to call or write. Two counters do that
 
 | Name | Type | What it is | Who adds it |
 |---|---|---|---|
-| `GOOGLE_SA_KEY` | Worker secret | The whole JSON key file of the service account `forms-sender@pathfinder-forms-sender.iam.gserviceaccount.com` | Bryn pastes it into the secret box; nobody views or stores it |
+| `GOOGLE_SA_KEY` | Worker secret | The whole JSON key file of the service account `forms-sender@pathfinder-forms-sender.iam.gserviceaccount.com` (old path; deleted after the OAuth switch below) | Bryn pastes it into the secret box; nobody views or stores it |
+| `GMAIL_CLIENT_ID` | Worker secret | The Internal OAuth client's ID (Gmail by OAuth, preferred) | Bryn, from his Keychain |
+| `GMAIL_CLIENT_SECRET` | Worker secret | That client's secret | Bryn, from his Keychain |
+| `GMAIL_REFRESH_TOKEN` | Worker secret | admin@'s one-time gmail.send grant | Bryn, from his Keychain |
 | `TURNSTILE_SECRET` | Worker secret | The Turnstile site's secret key | Bryn |
 | `HEARTBEAT_URL` | Worker secret | The check-in service's "I am alive" address | Bryn (after the vendor is chosen) |
 | `ALERT_URL` | Worker secret | The check-in service's "failure" address | Bryn |
@@ -136,6 +139,21 @@ Previews need none of these. The previews build uses Cloudflare's published alwa
    - A blocked visitor sees the form's failure message with the phone number.
 8. **Choose the outside check-in service** (free tier, texts both phones and emails). Create two checks: a **heartbeat** expected daily by about 7:45 a.m. Eastern (give its ping address to `HEARTBEAT_URL`) and a **failure** address that alerts at once (`ALERT_URL`). The Worker only does a plain GET, so any vendor that supports this works.
 9. **Gmail filters** (Bryn or Claude): label and keep in the inbox "[Screened]" and "[Form Test" subjects.
+
+### Gmail by OAuth instead of the service account (security fix H7, Dec 13, 2026)
+Why: the service account's domain-wide delegation lists gmail.send, and delegation cannot be narrowed to one mailbox, so whoever held that key could send as anyone at pathfinderlaw.com. The OAuth grant can only send as admin@.
+
+How it works (`src/worker/google.ts`):
+- When all three secrets `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET` and `GMAIL_REFRESH_TOKEN` are set, the Worker trades the refresh token for an access token and never uses `GOOGLE_SA_KEY`. With any of them missing it uses the old key, so deploying the code changes nothing until the secrets are in.
+- If Google answers `invalid_grant` (the grant was revoked, usually because admin@'s password was changed or its sessions were signed out), the send is recorded as `revoked`, `ALERT_URL` is pinged (at most every 6 hours for this cause), and the code `gmail_grant_revoked` is logged. Leads stay saved in the database and the visitor sees the phone number, as for any failed send. The morning self-test also fails, so the heartbeat alarm rings. Fix: run the consent script again and replace `GMAIL_REFRESH_TOKEN`.
+
+Switch-over (each step is Bryn's own click, sign-in or yes):
+1. Google Cloud console, project `pathfinder-forms-sender`: Google Auth Platform, Audience = **Internal**; Data Access: add only `.../auth/gmail.send`; Clients: create an OAuth client of type **Desktop app**.
+2. On the Mac, in the site folder: `node scripts/gmail-consent.mjs`. Paste the client ID and secret when asked (hidden), sign in as admin@, click Allow. The three values go to the Keychain item "Pathfinder Gmail OAuth"; nothing is shown or written to a file.
+3. Merge and deploy this change (live; Bryn's yes). Nothing changes yet.
+4. Add the three Worker secrets from the Keychain, for example `security find-generic-password -s "Pathfinder Gmail OAuth" -a refresh_token -w | npx wrangler secret put GMAIL_REFRESH_TOKEN` (and the same for `client_id` and `client_secret`). Sending switches to OAuth once all three are in.
+5. Wait for one test email (the next morning self-test, or a manual one) AND one real form notification to arrive through the new path.
+6. Then, with Bryn's yes: in the Google Admin console (Security, Access and data control, API controls, Domain-wide delegation) confirm nothing else uses the service account's client ID and delete that entry; in the Cloud console delete the service account key and disable the service account; delete the `GOOGLE_SA_KEY` Worker secret. A later change removes the old code path.
 
 ## Launch checklist
 - [ ] Steps 1 to 9 above done
