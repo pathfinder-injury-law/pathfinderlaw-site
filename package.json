@@ -10,10 +10,10 @@
     "counts": "node scripts/contact-counts.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^5.3.0",
-    "astro": "7.4.14"
+    "@fontsource-variable/figtree": "^5.3.1",
+    "astro": "7.5.0"
   },
   "devDependencies": {
-    "wrangler": "4.171.0"
+    "wrangler": "4.173.1"
   }
 }
