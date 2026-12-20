@@ -481,7 +481,8 @@ body:not(.has-overlay) .site-header .nav-toggle svg {
     transition: transform 0.3s var(--ease);
   }
   .desktop-nav > ul > li > a:hover::after,
-  .desktop-nav > ul > li:focus-within > a::after {
+  .desktop-nav > ul > li:focus-within > a::after,
+  .desktop-nav > ul > li:has([aria-current="page"]) > a::after {
     transform: scaleX(1);
   }
   .desktop-nav .header-phone {
@@ -1731,6 +1732,11 @@ mark {
   backdrop-filter: blur(6px);
   transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
 }
+/* Invisible normally; in Windows High Contrast mode it shows as an outline, so the bar keeps its edge there. */
+.call-bar {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
 .call-bar.is-hidden {
   transform: translateY(calc(100% + 1.5rem + env(safe-area-inset-bottom)));
   opacity: 0;
@@ -1843,6 +1849,13 @@ mark {
 @media (min-width: 64rem) {
   .call-bar {
     display: none;
+  }
+}
+/* Where the Call / Message bar shows, a link reached with Tab near the bottom of the screen scrolls up
+   clear of the bar instead of stopping half under it (bar: 12px margin + 48px tall, plus room). */
+@media (max-width: 63.99rem) {
+  html {
+    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
 }
 @media (min-width: 60rem) {
@@ -1982,6 +1995,7 @@ mark {
 }
 .crumbs li + li::before {
   content: "/";
+  content: "/" / ""; /* decorative: screen readers skip it instead of saying "slash" (older browsers use the line above) */
   margin-right: 0.6rem;
   opacity: 0.7;
 }
@@ -2308,6 +2322,7 @@ mark {
 }
 .faq summary::after {
   content: "+";
+  content: "+" / ""; /* decorative: the open or closed state is already announced, so screen readers skip the sign */
   position: absolute;
   right: 1.25rem;
   top: 50%;
@@ -2325,6 +2340,7 @@ mark {
 }
 .faq details[open] summary::after {
   content: "\2212";
+  content: "\2212" / "";
 }
 .faq .answer {
   padding: 0 1.35rem 1.1rem;
@@ -2616,6 +2632,16 @@ mark {
   .peek-text span {
     font-size: 0.85rem;
   }
+}
+
+/* ---------- Current page in the menus ---------- */
+/* The menu link for the page being shown is underlined (and marked aria-current="page" for screen readers),
+   so the current page is not shown by color alone. On wide screens its top-level item keeps its blue bar. */
+.desktop-nav .sub a[aria-current="page"],
+.main-nav-panel a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
 }
 
 /* ---------- Page-to-page transitions ---------- */
