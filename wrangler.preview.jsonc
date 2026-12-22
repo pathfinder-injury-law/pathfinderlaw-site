@@ -13,6 +13,9 @@
   // no cron triggers, no Google access in this account.
   "main": "src/worker/index.ts",
   "vars": { "PREVIEW_MODE": "1" },
+  // Per-PR previews (Workers Builds runs "wrangler preview" on every non-main branch).
+  // Previews do not inherit the settings above, so preview mode is set again here.
+  "previews": { "vars": { "PREVIEW_MODE": "1" } },
   // No account_id: Cloudflare's build supplies the Previews account.
   "assets": {
     "directory": "./dist",
