@@ -23,6 +23,9 @@ export interface Env {
   TURNSTILE_SECRET?: string;
   HEARTBEAT_URL?: string;
   ALERT_URL?: string;
+  // Case app lead push (lead.ts). Both unset = the push is off. Bryn sets them; nobody else sees them.
+  INTAKE_URL?: string; // the case app receiver's address (kept out of the public repo)
+  INTAKE_SECRET?: string; // the shared lead secret, also in the case app's Google Secret Manager
   // Plain variables
   PREVIEW_MODE?: string;
   // Comma-separated hostnames a Turnstile token may come from (default in config.ts).

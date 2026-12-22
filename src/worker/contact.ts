@@ -7,6 +7,7 @@ import { ROUTE_SUBJECT, deadlineNote, intakeLines, intakeRows, route, type Route
 import type { Deps, Env } from './types.ts';
 import { realDeps } from './types.ts';
 import { validate, type Submission } from './validate.ts';
+import { leadEnabled, pushLead, type LeadRow } from './lead.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -17,6 +18,11 @@ const json = (body: unknown, status = 200) =>
 // wrong_hostname: a valid token, but issued on a site not in ALLOWED_HOSTNAMES (treated like fail).
 type Turnstile = 'pass' | 'fail' | 'error' | 'not_configured' | 'wrong_hostname';
 
+// The action name the form's Turnstile widget sends. The case app only gets entries whose token
+// carried it (contract v1.2, ruling A). A page loaded before the action existed still passes for
+// the email; it just is not forwarded.
+export const TURNSTILE_ACTION = 'lead';
+
 export function allowedHostnames(env: Env): string[] {
   return (env.ALLOWED_HOSTNAMES || DEFAULT_ALLOWED_HOSTNAMES)
     .split(',')
@@ -24,22 +30,22 @@ export function allowedHostnames(env: Env): string[] {
     .filter(Boolean);
 }
 
-async function verifyTurnstile(env: Env, deps: Deps, token: string, ip: string | null): Promise<Turnstile> {
+async function verifyTurnstile(env: Env, deps: Deps, token: string, ip: string | null): Promise<{ result: Turnstile; action?: string }> {
   const secret = env.TURNSTILE_SECRET || (env.PREVIEW_MODE ? TURNSTILE_TEST_SECRET : '');
-  if (!secret) return 'not_configured';
-  if (!token) return 'fail';
+  if (!secret) return { result: 'not_configured' };
+  if (!token) return { result: 'fail' };
   try {
     const form = new URLSearchParams({ secret, response: token });
     if (ip) form.set('remoteip', ip); // sent to Cloudflare for the check; never stored or logged
     const res = await deps.fetch(env.TURNSTILE_VERIFY_URL || TURNSTILE_VERIFY_URL, { method: 'POST', body: form });
-    if (!res.ok) return 'error';
-    const data = (await res.json()) as { success?: boolean; hostname?: string };
-    if (data.success !== true) return 'fail';
+    if (!res.ok) return { result: 'error' };
+    const data = (await res.json()) as { success?: boolean; hostname?: string; action?: string };
+    if (data.success !== true) return { result: 'fail' };
     // Previews run on test addresses with the always-pass test key: no hostname check there.
-    if (!env.PREVIEW_MODE && data.hostname && !allowedHostnames(env).includes(data.hostname.toLowerCase())) return 'wrong_hostname';
-    return 'pass';
+    if (!env.PREVIEW_MODE && data.hostname && !allowedHostnames(env).includes(data.hostname.toLowerCase())) return { result: 'wrong_hostname' };
+    return { result: 'pass', action: typeof data.action === 'string' ? data.action : '' };
   } catch {
-    return 'error';
+    return { result: 'error' };
   }
 }
 
@@ -48,6 +54,9 @@ export interface Processed {
   outcome: 'lead' | 'screened' | 'unsure';
   reason: string;
   delivery: 'sent' | 'failed' | 'skipped';
+  // Set when this entry should also go to the case app (lead.ts). The caller pushes it in the
+  // background, so the visitor's answer never waits on the receiver.
+  lead?: LeadRow;
 }
 
 // Added to the end of the subject so the "[Screened]" and "[Form Test" filters still match.
@@ -179,6 +188,7 @@ export async function processSubmission(
 
   // 2. Bot checks and screening.
   let turnstile: Turnstile | 'skipped' = 'skipped';
+  let turnstileAction = '';
   let outcome: Processed['outcome'] = 'lead';
   let reason = 'clean';
   let deliver = true;
@@ -186,7 +196,7 @@ export async function processSubmission(
   if (opts.test) {
     reason = 'self_test';
   } else {
-    turnstile = await verifyTurnstile(env, deps, sub.turnstileToken, opts.ip ?? null);
+    ({ result: turnstile, action: turnstileAction = '' } = await verifyTurnstile(env, deps, sub.turnstileToken, opts.ip ?? null));
     if (turnstile === 'not_configured') {
       // A setup mistake, not an outage: deliver the lead, but sound the alarm (at most hourly).
       logCode('turnstile_not_configured');
@@ -244,6 +254,24 @@ export async function processSubmission(
       .catch(() => logCode('db_update_failed'));
   }
 
+  // The case app gets every entry that passed the three bot checks (contract v1.2, ruling A):
+  // Turnstile (success, hostname, action "lead"), the trap field and the fill time. All four sorts
+  // go, and so do entries the screening rules flagged; the case app sorts them again itself. Never
+  // the self-test, and never an entry whose Turnstile check was down or not set up. Kept in
+  // separate columns and a separate statement, so a missing migration or a failed write here never
+  // touches the email path.
+  const leadRoute = sub.intake ? route(sub.intake) : null;
+  const answers = sub.intake ? JSON.stringify(sub.intake) : null;
+  const forLead =
+    !opts.test && turnstile === 'pass' && turnstileAction === TURNSTILE_ACTION && !sub.company && sub.fillMs >= MIN_FILL_MS && leadEnabled(env);
+  if (logged) {
+    await db!
+      .prepare('UPDATE submissions SET route = ?, answers = ?, lead_status = ? WHERE id = ?')
+      .bind(leadRoute, answers, forLead ? 'pending' : null, id)
+      .run()
+      .catch(() => logCode('lead_track_failed'));
+  }
+
   // 3. Email.
   let delivery: Processed['delivery'] = 'skipped';
   let detail: string | null = null;
@@ -286,12 +314,17 @@ export async function processSubmission(
   }
 
   const status = turnstileBlocked(reason) ? 'verification_failed' : delivery === 'failed' ? 'delivery_failed' : 'ok';
-  return { status, outcome, reason, delivery };
+  const lead: LeadRow | undefined = forLead
+    ? { id, created_at: created, name: sub.name, phone: sub.phone, email: sub.email, message: loggedMessage(sub), answers, route: leadRoute, outcome }
+    : undefined;
+  return { status, outcome, reason, delivery, ...(lead ? { lead } : {}) };
 }
 
 const turnstileBlocked = (reason: string) => reason === 'turnstile_failed' || reason === 'turnstile_wrong_hostname';
 
-export async function handleContact(request: Request, env: Env, deps: Deps = realDeps): Promise<Response> {
+type Ctx = { waitUntil(p: Promise<unknown>): void };
+
+export async function handleContact(request: Request, env: Env, deps: Deps = realDeps, ctx?: Ctx): Promise<Response> {
   if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
   if (!(request.headers.get('content-type') ?? '').toLowerCase().startsWith('application/json')) {
     return json({ ok: false, error: 'bad_request' }, 415);
@@ -310,13 +343,19 @@ export async function handleContact(request: Request, env: Env, deps: Deps = rea
 
   // Previews: same checks as live, but nothing is stored or sent.
   if (env.PREVIEW_MODE) {
-    const t = await verifyTurnstile(env, deps, sub.turnstileToken, null);
+    const { result: t } = await verifyTurnstile(env, deps, sub.turnstileToken, null);
     logCode('preview_submission', { form: sub.form, trap: sub.company !== '', turnstile: t });
     if (t === 'fail') return json({ ok: false, error: 'verification_failed' }, 403);
     return json({ ok: true, preview: true, message: 'Preview: nothing was sent.', ...routeField(sub) });
   }
 
   const result = await processSubmission(env, deps, sub, { ip: request.headers.get('CF-Connecting-IP') });
+  if (result.lead) {
+    // Never throws (pushLead catches everything). In the Worker it runs after the answer is sent.
+    const push = pushLead(env, deps, result.lead);
+    if (ctx) ctx.waitUntil(push);
+    else await push;
+  }
   if (result.status === 'verification_failed') return json({ ok: false, error: 'verification_failed' }, 403);
   if (result.status === 'delivery_failed') return json({ ok: false, error: 'delivery_failed', phone: FIRM_PHONE }, 502);
   // Form-send counter (counts.ts): real messages only, never screened ones. Page path and day only.
