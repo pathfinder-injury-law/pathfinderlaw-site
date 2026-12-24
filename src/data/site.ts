@@ -14,6 +14,9 @@ export const site = {
   phoneDisplay: '(804) 505-0633',
   phoneHeader: '804-505-0633',
   phoneHref: 'tel:+18045050633',
+  // Opens the phone's texting app with a first line the person can edit or erase; nothing sends until they press
+  // Send. The line tells the firm the text came from the website. "?&body=" is the form both iPhone and Android read.
+  smsHref: 'sms:+18045050633?&body=' + encodeURIComponent('Hi, I’m texting from your website.'),
   // The firm takes calls, texts, and email Mon to Fri, 9 to 5. Meetings at both offices are
   // by appointment only (Bryn, Nov 2, 2026). contactHours feeds the schema's ContactPoint.
   offices: [
