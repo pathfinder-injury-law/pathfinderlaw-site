@@ -189,7 +189,7 @@ test('404 and thank-you stay noindex in every build; other pages follow the buil
 test('privacy policy has no date placeholder', opts, () => {
   const html = read('/privacy-policy/');
   assert.doesNotMatch(html, /TO BE SET/);
-  assert.match(html, /last updated on November 24, 2026/);
+  assert.match(html, /last updated on December 24, 2026/);
 });
 
 test('Every sitemap URL carries a last-updated date, and none is in the future', opts, () => {
@@ -206,6 +206,19 @@ test('Every sitemap URL carries a last-updated date, and none is in the future',
       assert.ok(mod![1] >= '2019-01-01', `${loc}: ${mod![1]} looks wrong`);
     }
   }
+});
+
+test('Text Us link: a real sms: link for touch screens, plain words with a mouse', opts, () => {
+  for (const p of ['/', '/contact/', '/knee-injury-compensation/']) {
+    const html = read(p);
+    const links = html.match(/<a[^>]*href="sms:[^>]*>/g) ?? [];
+    assert.ok(links.length >= 3, p);
+    for (const a of links) assert.match(a, /href="sms:\+18045050633\?&(amp;|#38;)?body=Hi%2C%20/);
+    // Every text link sits in a touch-only element, so a computer never shows a link that does nothing.
+    assert.equal((html.match(/class="[^"]*touch-only/g) ?? []).length, links.length, p);
+    assert.match(html, /class="mouse-only"[^>]*>(You can text this number, too\.|Call or text)/);
+  }
+  assert.match(read('/contact/'), /A text doesn’t make us your lawyers\./);
 });
 
 test('footer and privacy policy name the legal entity (A2P texting registration)', opts, () => {

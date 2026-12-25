@@ -1,5 +1,8 @@
 ---
 import { nav, site } from '../data/site';
+// The page being shown, so its menu link can say "current page" (aria-current) to screen readers and get an underline.
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => (href === here ? 'page' : undefined);
 ---
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header" id="top" tabindex="-1">
@@ -19,7 +22,7 @@ import { nav, site } from '../data/site';
       <ul>
         {nav.map((item, i) => (
           <li class={item.children ? 'has-sub' : undefined}>
-            <a href={item.href}>{item.label}</a>
+            <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
             {item.children && (
               <>
                 <button class="sub-toggle" type="button" aria-expanded="false" aria-controls={`sub-${i}`}>
@@ -28,7 +31,7 @@ import { nav, site } from '../data/site';
                 </button>
                 <ul class="sub" id={`sub-${i}`}>
                   {item.children.map((c) => (
-                    <li><a href={c.href}>{c.label}</a></li>
+                    <li><a href={c.href} aria-current={current(c.href)}>{c.label}</a></li>
                   ))}
                 </ul>
               </>
@@ -39,7 +42,8 @@ import { nav, site } from '../data/site';
       <a class="header-phone" href={site.phoneHref}>{site.phoneHeader}</a>
     </nav>
 
-    <!-- Phones and tablets: a Menu button that opens a stacked list; each group opens on its own. No script needed. -->
+    <!-- Phones and tablets: a Menu button that opens a stacked list; each group opens on its own. It works without
+         script; the script below adds Esc, a tap outside, and Tab past the last link to close it. -->
     <details class="nav-mobile">
       <summary class="nav-toggle" aria-label="Menu">
         <svg class="icon-open" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
@@ -47,7 +51,7 @@ import { nav, site } from '../data/site';
       </summary>
       <nav class="main-nav main-nav-panel" aria-label="Main (mobile)">
         <ul>
-          <li><a href="/">Home</a></li>
+          <li><a href="/" aria-current={current('/')}>Home</a></li>
           {nav.map((item) => (
             <li>
               {item.children ? (
@@ -55,16 +59,17 @@ import { nav, site } from '../data/site';
                   <summary>{item.label}</summary>
                   <ul class="sub">
                     {item.children.map((c) => (
-                      <li><a href={c.href}>{c.label}</a></li>
+                      <li><a href={c.href} aria-current={current(c.href)}>{c.label}</a></li>
                     ))}
                   </ul>
                 </details>
               ) : (
-                <a href={item.href}>{item.label}</a>
+                <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
               )}
             </li>
           ))}
           <li><a href={site.phoneHref}>{site.phoneHeader}</a></li>
+          <li class="touch-only"><a href={site.smsHref}>Text Us</a></li>
         </ul>
       </nav>
     </details>
@@ -72,13 +77,14 @@ import { nav, site } from '../data/site';
 </header>
 
 <script>
-  // Call-tap counter (src/worker/counts.ts). A tap on any phone link anywhere on the page sends only
-  // this page's path. sendBeacon hands it to the browser and returns at once, so the call is never held
+  // Call and text tap counter (src/worker/counts.ts). A tap on any phone or text link anywhere on the page
+  // sends only this page's path and which kind of link it was. sendBeacon hands it to the browser and returns at once, so the call is never held
   // up, and nothing is sent if the browser lacks it. No cookie, no ID, no outside service.
   document.addEventListener('click', (e) => {
-    const link = (e.target as Element | null)?.closest?.('a[href^="tel:"]');
+    const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="tel:"], a[href^="sms:"]');
     if (link && navigator.sendBeacon) {
-      try { navigator.sendBeacon('/api/tap', location.pathname); } catch { /* counting is optional */ }
+      const url = link.protocol === 'sms:' ? '/api/tap?kind=text' : '/api/tap';
+      try { navigator.sendBeacon(url, location.pathname); } catch { /* counting is optional */ }
     }
   });
 
@@ -109,4 +115,22 @@ import { nav, site } from '../data/site';
       if (e.key === 'Escape' && li.classList.contains('open')) { close(); quiet = true; btn.focus(); quiet = false; }
     });
   });
+
+  // Phone and tablet menu. The open list covers the top of the page, so it must not stay open while focus
+  // moves to links hidden behind it (WCAG 2.2, 2.4.11). Esc closes it and puts focus back on the Menu
+  // button; a tap outside it, or Tab past its last link, closes it too.
+  const mobile = document.querySelector<HTMLDetailsElement>('.nav-mobile');
+  if (mobile) {
+    const toggle = mobile.querySelector<HTMLElement>('summary')!;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobile.open) { mobile.open = false; toggle.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (mobile.open && !mobile.contains(e.target as Node)) mobile.open = false;
+    });
+    mobile.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (mobile.open && next && !mobile.contains(next)) mobile.open = false;
+    });
+  }
 </script>

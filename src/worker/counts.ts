@@ -1,11 +1,12 @@
-// Call-tap and form-send counters. Bryn asked for these on Nov 24, 2026 to see which pages lead
-// people to call or write. Each one adds 1 to a daily tally for (day, page, kind) in D1's
+// Call-tap, text-tap and form-send counters. Bryn asked for these on Nov 24, 2026 (texts: Dec 24) to see
+// which pages lead people to call, text or write. Each one adds 1 to a daily tally for (day, page, kind) in D1's
 // contact_counts table (migration 0003). Nothing about the visitor is kept: no IP address, browser,
 // cookie, name, phone, or message. Only the page's path and the day.
 //
 // Neither counter can slow a page or a call: the page sends the tap with navigator.sendBeacon (the
 // browser fires it and moves on, see Header.astro), and any database problem here is swallowed so it
 // never touches the form's own reply. Until migration 0003 is applied, every count quietly does nothing.
+// Until migration 0004 is applied, text taps alone do nothing; calls and forms still count.
 //
 // Read the counts with `npm run counts` (scripts/contact-counts.mjs). There is no public readout.
 import { logCode } from './alerts.ts';
@@ -13,7 +14,7 @@ import { allowedHostnames } from './contact.ts';
 import type { Deps, Env } from './types.ts';
 import { realDeps } from './types.ts';
 
-export type CountKind = 'call' | 'form';
+export type CountKind = 'call' | 'text' | 'form';
 
 // A row stops counting at this many a day. Real pages see a few taps a day; the cap only matters if a
 // bot hammers the counter, and it keeps that from eating the database writes the contact form needs.
@@ -50,13 +51,14 @@ export async function bump(env: Env, deps: Deps, page: string, kind: CountKind):
       .bind(etDay(deps.now()), page, kind, DAILY_CAP)
       .run();
   } catch {
-    logCode('count_failed', { kind }); // most likely: migration 0003 not applied yet
+    logCode('count_failed', { kind }); // most likely: migration 0003 (or 0004, for texts) not applied yet
   }
 }
 
 const done = () => new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
 
-// POST /api/tap, sent by the page when someone taps a phone number. The body is the page's path.
+// POST /api/tap, sent by the page when someone taps a phone number, or /api/tap?kind=text for a text link.
+// The body is the page's path.
 // Always answers 204 with no body, so the response says nothing about what was counted.
 export async function handleTap(request: Request, env: Env, deps: Deps = realDeps): Promise<Response> {
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } });
@@ -87,6 +89,7 @@ export async function handleTap(request: Request, env: Env, deps: Deps = realDep
       return done();
     }
   }
-  await bump(env, deps, page, 'call');
+  const kind: CountKind = new URL(request.url).searchParams.get('kind') === 'text' ? 'text' : 'call';
+  await bump(env, deps, page, kind);
   return done();
 }
