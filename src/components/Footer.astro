@@ -18,7 +18,11 @@ const year = new Date().getFullYear();
       </div>
       <div>
         <h2>Get In Touch</h2>
-        <p><a href={site.phoneHref}>{site.phoneDisplay}</a></p>
+        <p>
+          <a href={site.phoneHref}>{site.phoneDisplay}</a><br />
+          <a class="touch-only" href={site.smsHref}>Text Us</a>
+          <span class="mouse-only">Call or text</span>
+        </p>
         {site.offices.map((o) => (
           <address>
             <strong>{o.name}</strong><br />
@@ -61,6 +65,7 @@ const year = new Date().getFullYear();
 
 <!-- Phone-only bar, as on the current site. Hidden on wide screens. -->
 <div class="call-bar">
-  <a href={site.phoneHref}>Call Us</a>
-  <a href="/contact/">Message Us</a>
+  <a href={site.phoneHref}>Call<span class="visually-hidden"> us</span></a>
+  <a class="touch-only" href={site.smsHref}>Text<span class="visually-hidden"> us</span></a>
+  <a href="/contact/"><span class="visually-hidden">Contact </span>Form</a>
 </div>
