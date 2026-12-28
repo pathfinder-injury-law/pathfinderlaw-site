@@ -33,7 +33,7 @@ The insurance company will look for the old condition in your records and argue 
 
 > “In back cases, the fight is rarely over whether someone is hurt. It’s over the first medical record. If it says your back has been bothering you for a while, and not the box you lifted on Tuesday, the insurance company builds its whole defense on that one line.” (Bryn Swartz)
 
-Expect the same argument with an old knee, shoulder, or neck injury. What matters most:
+Expect the same argument with an old knee, [shoulder](/shoulder-injury-workers-comp/), or neck injury. What matters most:
 
 - **What you tell the first doctor.** Say what happened at work, when, and what changed afterward: pain you didn’t have before, a limp, a job you could do last week and can’t do now.
 - **Being honest about the old condition.** The insurance company will find your earlier records. A history that leaves them out gives it a reason to doubt everything else you said. The same goes for [a recorded statement to the adjuster](/insurance-recorded-statement/), where questions about old injuries are routine.
