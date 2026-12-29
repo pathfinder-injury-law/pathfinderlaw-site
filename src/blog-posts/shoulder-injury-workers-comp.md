@@ -139,7 +139,7 @@ It can be. The question is whether the work accident caused a new tear or made a
 
 ### Can I Get Workers’ Comp for a Shoulder Injury from Repetitive Overhead Work?
 
-Usually not, because Virginia requires a specific accident at a reasonably definite time. The Supreme Court of Virginia denied benefits for a rotator cuff torn by repetitive overhead lifting, finding it was neither an accident nor, on that record, an occupational disease (a decision involving Merillat Industries, Inc., 246 Va. 429 (1993)). In 2024, the Full Commission upheld the denial of benefits to an Amazon warehouse worker with two rotator cuff tears because the evidence showed repetitive lifting, not one identifiable incident (a decision involving Amazon.com Services LLC, JCN VA00002131966 (July 11, 2024), [reported by Insurance Journal](https://www.insurancejournal.com/news/east/2024/07/17/783988.htm)). If there was a moment, a lift or a pull, when the pain started, that moment may be the accident.
+Usually not, because Virginia requires a specific accident at a reasonably definite time. The Supreme Court of Virginia denied benefits for a rotator cuff torn by repetitive overhead lifting, finding it was neither an accident nor, on that record, an occupational disease (a decision involving Merillat Industries, Inc., 246 Va. 429 (1993)). If there was a moment, a lift or a pull, when the pain started, that moment may be the accident.
 
 ### Is a Labrum or SLAP Tear Covered?
 
