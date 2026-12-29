@@ -20,6 +20,10 @@ export interface Env {
   ASSETS?: { fetch(request: Request): Promise<Response> };
   // Secrets (set in the Cloudflare dashboard, never in files)
   GOOGLE_SA_KEY?: string;
+  // Gmail by OAuth (google.ts), preferred over GOOGLE_SA_KEY when all three are set. Bryn sets them.
+  GMAIL_CLIENT_ID?: string;
+  GMAIL_CLIENT_SECRET?: string;
+  GMAIL_REFRESH_TOKEN?: string;
   TURNSTILE_SECRET?: string;
   HEARTBEAT_URL?: string;
   ALERT_URL?: string;

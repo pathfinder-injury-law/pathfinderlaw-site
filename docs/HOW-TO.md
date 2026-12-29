@@ -41,7 +41,8 @@ Pick whichever is quicker:
 
 All four are Worker secrets on **pathfinderlaw-site** (Cloudflare, Workers & Pages, pathfinderlaw-site, Settings, Variables and Secrets). Their values can be replaced there but never read back, and they must never be written in the code or in this file.
 
-- `GOOGLE_SA_KEY`: the Google key that lets the form send email from admin@
+- `GOOGLE_SA_KEY`: the Google key that lets the form send email from admin@ (being replaced; see "Gmail by OAuth" in form-pipeline.md)
+- `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`: the narrower Gmail sign-in that can only send as admin@
 - `TURNSTILE_SECRET`: the bot check's secret key
 - `HEARTBEAT_URL`: the check-in service's "I am alive" address
 - `ALERT_URL`: the check-in service's "something failed" address
