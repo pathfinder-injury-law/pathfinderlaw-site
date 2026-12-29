@@ -116,7 +116,7 @@ const isList = (b: Block): b is { list: string[] } => typeof b !== 'string';
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
     gap: 0.5rem 1.5rem;
   }
   .areas a {

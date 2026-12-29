@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import worker from '../src/worker/index.ts';
 import { handleContact } from '../src/worker/contact.ts';
 import { DAILY_CAP, cleanPath, etDay, handleTap } from '../src/worker/counts.ts';
@@ -12,8 +13,8 @@ const REAL = new Set(['/', '/contact/', '/knee-injury-compensation/']);
 // Stand-in for the site's own files: 200 for a real page, 404 for anything else.
 const assets = { fetch: async (r: Request) => new Response(null, { status: REAL.has(new URL(r.url).pathname) ? 200 : 404 }) };
 
-const tap = (body: string, headers: Record<string, string> = { origin: SITE }) =>
-  new Request(`${SITE}/api/tap`, { method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8', ...headers }, body });
+const tap = (body: string, headers: Record<string, string> = { origin: SITE }, query = '') =>
+  new Request(`${SITE}/api/tap${query}`, { method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8', ...headers }, body });
 
 const counts = (env: ReturnType<typeof liveEnv>) =>
   (env.sqlite.prepare('SELECT day, page, kind, count FROM contact_counts ORDER BY page, kind').all() as { day: string; page: string; kind: string; count: number }[]).map((r) => ({ ...r }));
@@ -31,6 +32,21 @@ test('a phone tap adds 1 to that page for the day (Eastern time), and answers 20
     assert.equal(await res.text(), '');
   }
   assert.deepEqual(counts(env), [{ day: '2026-11-24', page: '/knee-injury-compensation/', kind: 'call', count: 3 }]);
+});
+
+test('a text tap is counted apart from call taps; an unknown kind counts as a call', async () => {
+  const env = liveEnv({ ASSETS: assets }); const { deps } = makeWorld({ now: '2026-12-24T15:00:00Z' });
+  for (const q of ['?kind=text', '?kind=text', '', '?kind=form']) await handleTap(tap('/contact/', { origin: SITE }, q), env, deps);
+  assert.deepEqual(counts(env).map((r) => [r.kind, r.count]), [['call', 2], ['text', 2]]);
+});
+
+test('migration 0004 keeps the counts already stored', () => {
+  const db = new DatabaseSync(':memory:');
+  const run = (f: string) => db.exec(readFileSync(new URL(`../migrations/${f}`, import.meta.url), 'utf8'));
+  run('0003_contact_counts.sql');
+  db.exec("INSERT INTO contact_counts VALUES ('2026-12-01', '/contact/', 'call', 7), ('2026-12-01', '/', 'form', 2)");
+  run('0004_text_taps.sql');
+  assert.deepEqual(db.prepare('SELECT kind, count FROM contact_counts ORDER BY kind').all().map((r) => ({ ...r })), [{ kind: 'call', count: 7 }, { kind: 'form', count: 2 }]);
 });
 
 test('taps from other sites, made-up pages, or odd paths are not counted', async () => {
@@ -88,6 +104,7 @@ test('cleanPath keeps plain page paths only', () => {
 
 test('the tap listener uses sendBeacon and sends only the page path', () => {
   const src = readFileSync(new URL('../src/components/Header.astro', import.meta.url), 'utf8');
-  assert.match(src, /navigator\.sendBeacon\('\/api\/tap', location\.pathname\)/);
+  assert.match(src, /navigator\.sendBeacon\(url, location\.pathname\)/);
+  assert.match(src, /'\/api\/tap\?kind=text' : '\/api\/tap'/);
   assert.doesNotMatch(src, /document\.cookie|localStorage|userAgent/);
 });

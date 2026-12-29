@@ -29,7 +29,7 @@ const needle = mood === 'lost' ? -118 : 62;
   .map-note { position: relative; isolation: isolate; background: var(--forest); color: #e9efdf; padding: clamp(3.5rem, 7vw, 6rem) 0; }
   .map-note::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #e9efdf; opacity: 0.1; -webkit-mask: url(/images/contours.svg) center / 90rem auto repeat; mask: url(/images/contours.svg) center / 90rem auto repeat; }
   .mn-grid { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 4rem; align-items: center; }
-  .mn-words :global(.lead) { color: #fff5d5; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.4; max-width: 34rem; }
+  .mn-words :global(.lead) { color: #fff5d5; font-size: clamp(1.25rem, 0.31rem + 1.61vw, 1.6rem); line-height: 1.4; max-width: 34rem; }
   .mn-words :global(p) { color: #e9efdf; }
   .mn-words :global(a:not(.btn)) { color: #fff; text-decoration-color: var(--sun); text-underline-offset: 5px; }
   .mn-words :global(ul) { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }

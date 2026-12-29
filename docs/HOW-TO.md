@@ -10,7 +10,7 @@ For the contact form in detail (how it screens spam, the daily emails, the alarm
 | --- | --- |
 | The code and words | GitHub: **pathfinder-injury-law/pathfinderlaw-site** (branch `main` is the live site) |
 | Hosting | Cloudflare, account **Pathfinder Injury Law**. The site is the Worker **pathfinderlaw-site** (Workers & Pages). |
-| Previews | Cloudflare, separate account **Pathfinder Previews**, Worker **site-preview** (settings in `wrangler.preview.jsonc`) |
+| Previews | Cloudflare, separate account **Pathfinder Previews**, Worker **site-preview** (settings in `wrangler.preview.jsonc`). Every pull request branch gets its own preview link, locked to @pathfinderlaw.com sign-in. |
 | Form log | Cloudflare D1 database **pathfinder-forms-us** (production account, US jurisdiction) |
 | Form screening rules | Cloudflare KV, bound to the Worker as `SETTINGS`, key `rules` |
 | Bot check on the form | Cloudflare Turnstile (production account) |

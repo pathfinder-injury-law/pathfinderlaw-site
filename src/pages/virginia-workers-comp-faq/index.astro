@@ -8,11 +8,44 @@ import { site } from '../../data/site';
 // Oct 31 SEO rewrite: answer-first FAQ with Code citations, checked by the Virginia comp authority
 // check (SEO Audit file 15a). "Should I get a Workers’ Comp attorney" keeps the live wording. Answers
 // are written fresh rather than copied from the hub FAQ, so the two pages don’t duplicate each other.
-const title = 'Virginia Workers’ Comp FAQ: Deadlines, Pay, Doctors, Claims';
+// Dec 14 refresh (schedule D2, file 67): this page now owns the "rules, laws, benefits" searches. A plain-English
+// guide with two tables opens the page; the FAQ follows. Legal check: SEO Audit file 68b.
+const title = 'Virginia Workers’ Comp Rules, Laws, and Benefits: FAQ';
 const description =
-  'Straight answers to common Virginia workers’ comp questions: deadlines, how much it pays, choosing a doctor, denials, settlements, and more.';
+  'Virginia workers’ compensation rules, laws, and benefits in plain English: who is covered, the deadlines, what it pays, and who decides, with Code sections.';
 const code = (sec: string, ch: string) =>
   `<a href="https://law.lis.virginia.gov/vacode/title65.2/chapter${ch}/section65.2-${sec}/" rel="noopener">Va. Code § 65.2-${sec}</a>`;
+
+const admin = (path: string, label: string) =>
+  `<a href="https://law.lis.virginia.gov/admincode/title16/agency30/${path}" rel="noopener">${label}</a>`;
+
+// The main rules, one row each: [rule, what it says (HTML), law (HTML)].
+const rules: [string, string, string][] = [
+  ['Who is covered', 'Virtually all employers with three or more employees regularly in service in Virginia are required to carry workers’ compensation insurance. If yours didn’t, here’s <a href="/employer-has-no-workers-comp-insurance-virginia/">what to do when your employer has no workers’ comp insurance</a>.', `${code('101', '1')} and ${code('800', '8')}`],
+  ['What counts as a work injury', 'An injury by accident that arises out of and in the course of the job: an identifiable incident at a reasonably definite time that causes a sudden mechanical or structural change in your body. Gradual wear generally doesn’t count.', code('101', '1')],
+  ['Fault', 'It doesn’t matter whether your employer caused the accident. Your own willful misconduct, or willfully breaking a known safety rule, can bar the claim, and the employer has to prove it.', code('306', '3')],
+  ['Telling your employer', 'Written notice within 30 days of the accident, although exceptions exist.', code('600', '6')],
+  ['Filing a claim', 'A claim must be on file with the Commission within two years of the accident, although exceptions apply. File it even if the insurance company is already paying. Here are <a href="/workers-comp-deadlines-virginia/">all the Virginia workers’ comp deadlines</a>.', code('601', '6')],
+  ['Your doctor', 'Your employer must offer a panel of at least three doctors, and you choose one. If it doesn’t offer a panel, you can generally choose your own.', code('603', '6')],
+  ['The waiting period', 'Wage checks don’t cover the first seven days out of work, unless you are out more than three weeks.', code('509', '5')],
+  ['How long wage checks last', 'As long as you remain disabled under an award, generally up to 500 weeks, with exceptions such as permanent total disability. Here’s <a href="/how-long-does-workers-comp-last-in-virginia/">how long workers’ comp lasts in Virginia</a>.', code('518', '5')],
+  ['Reopening for more wage checks', 'Generally within 24 months from the last day for which you were paid compensation under an award, although exceptions can apply.', code('708', '7')],
+  ['Suing your employer', 'For an accident covered by workers’ comp, workers’ comp is your remedy against your employer, and Virginia’s courts apply that rule to coworkers too.', code('307', '3')],
+  ['Settlements', 'Voluntary for both sides, and the Commission must approve every one.', code('701', '7')],
+  ['Lawyer’s fees', 'The Commission must approve the fee. Here’s <a href="/what-does-a-workers-comp-lawyer-cost-virginia/">what a workers’ comp lawyer costs in Virginia</a>.', code('714', '7')],
+];
+
+// The benefits, one row each: [benefit, what it pays (HTML), law (HTML)].
+const benefits: [string, string, string][] = [
+  ['Wage checks while you can’t work (temporary total disability)', 'Two-thirds of your average weekly wage. For injuries on or after July 1, 2026, the weekly maximum is $1,507.01, and the minimum is $376.75 or your full average weekly wage if it is less than that.', code('500', '5')],
+  ['Wage checks on light duty at lower pay (temporary partial disability)', 'Two-thirds of the difference between what you earned before the injury and what you earn now.', code('502', '5')],
+  ['Medical treatment', 'Treatment that is reasonable, necessary, and causally related to the accident. The insurance company is required to pay for it. That doesn’t mean it will. Here’s <a href="/can-workers-comp-deny-surgery-virginia/">what to do when workers’ comp denies surgery or treatment</a>.', code('603', '6')],
+  ['Travel to medical care', 'Mileage and other reasonable travel costs for treatment of the work injury. Here’s <a href="/workers-comp-mileage-reimbursement-virginia/">how mileage reimbursement works</a>.', code('603', '6')],
+  ['Permanent partial disability', 'A set number of weeks of pay for a permanent loss of use of a listed body part, in proportion to a doctor’s <a href="/impairment-rating-virginia-workers-comp/">impairment rating</a>.', code('503', '5')],
+  ['Permanent total disability', 'Wage checks beyond the 500-week limit for the most serious injuries the statute lists. Here’s more on <a href="/permanent-total-disability-workers-comp-virginia/">permanent total disability in Virginia</a>.', `${code('503', '5')} and ${code('500', '5')}`],
+  ['Vocational rehabilitation', 'Help getting back to work when you can’t return to your old job.', code('603', '6')],
+  ['Death benefits', 'Weekly payments to a worker’s dependents, plus burial expenses up to a limit. Here’s more on <a href="/workers-comp-death-benefits-virginia/">workers’ comp death benefits in Virginia</a>.', code('512', '5')],
+];
 
 const more = [
   ['What happens when you file a Workers’ Comp claim?', '/what-happens-when-you-file-a-workers-comp-claim/'],
@@ -46,13 +79,77 @@ const more = [
   crumbs={[{ name: 'Virginia Workers’ Comp FAQ', path: '/virginia-workers-comp-faq/' }]}
   overlay
 >
-  <PageHero title="Virginia Workers’ Comp FAQ" crumbs={[{ name: 'Virginia Workers’ Comp FAQ' }]} />
+  <PageHero title="Virginia Workers’ Comp FAQ: Rules, Laws, and Benefits" crumbs={[{ name: 'Virginia Workers’ Comp FAQ' }]} />
 
   <div class="wrap page-body">
     <article class="prose">
       <ReviewedByline path="/virginia-workers-comp-faq/" />
-      <h2 id="faq">Frequently Asked Questions</h2>
+      <h2 id="rules">Virginia Workers’ Comp Rules, Laws, and Benefits in Plain English</h2>
       <p class="lead">
+        Virginia workers’ compensation pays for medical care and part of your lost wages after an
+        accident at work, whether or not your employer was at fault. The law is the Virginia Workers’
+        Compensation Act, the Virginia Workers’ Compensation Commission decides disputes, and the two
+        tables below give each main rule and benefit with its Code section.
+      </p>
+
+      <h3 id="main-rules">What Are the Main Virginia Workers’ Comp Rules?</h3>
+      <table>
+        <thead>
+          <tr><th>Rule</th><th>What it says</th><th>Law</th></tr>
+        </thead>
+        <tbody>
+          {rules.map(([rule, says, law]) => (
+            <tr><td>{rule}</td><td set:html={says} /><td set:html={law} /></tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        Most rows have exceptions, and missing one of the deadlines can end a claim that was otherwise
+        sound. The questions below cover the ones people ask about most.
+      </p>
+
+      <h3 id="benefits">What Benefits Does Virginia Workers’ Comp Pay?</h3>
+      <table>
+        <thead>
+          <tr><th>Benefit</th><th>What it pays</th><th>Law</th></tr>
+        </thead>
+        <tbody>
+          {benefits.map(([benefit, pays, law]) => (
+            <tr><td>{benefit}</td><td set:html={pays} /><td set:html={law} /></tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        Workers’ comp does not pay for pain and suffering. The weekly maximum and minimum can change every
+        July 1, and the Commission posts the
+        <a href="https://www.workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage" rel="noopener">current rates</a>.
+      </p>
+
+      <h3 id="where-the-rules-come-from">Where Do Virginia’s Workers’ Comp Laws and Rules Come From?</h3>
+      <p>Three places, and a claim can turn on any of them:</p>
+      <ul>
+        <li>
+          <strong>The Virginia Workers’ Compensation Act.</strong> The General Assembly wrote it, and it is
+          <a href="https://law.lis.virginia.gov/vacode/title65.2/" rel="noopener">Title 65.2 of the Code of Virginia</a>.
+          It sets who is covered, what is paid, and the deadlines.
+        </li>
+        <li>
+          <strong>The Rules of the Virginia Workers’ Compensation Commission.</strong> The Commission’s own
+          procedural rules (<Fragment set:html={admin('chapter50/', '16VAC30-50')} />) cover how claims are
+          filed, how the insurance company stops payments under an award, how each side gets evidence
+          from the other, and how hearings and reviews run.
+        </li>
+        <li>
+          <strong>Decisions.</strong> A deputy commissioner hears the evidence and decides a disputed claim
+          first. Either side can ask the full Commission to review that decision, generally within 30
+          days (<Fragment set:html={code('705', '7')} />). The Court of Appeals of Virginia reviews the full
+          Commission, and the Supreme Court of Virginia is over all of them. Here’s
+          <a href="/how-to-appeal-a-workers-comp-denial-in-virginia/">how to appeal a workers’ comp denial in Virginia</a>.
+        </li>
+      </ul>
+
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <p>
         Short, direct answers to the questions injured workers ask most about Virginia workers’
         compensation. Each one links to a longer guide.
       </p>
@@ -174,7 +271,7 @@ const more = [
           <div class="answer">
             <p>
               No. For an accident covered by workers’ comp, workers’ comp is your remedy against your
-              employer and coworkers (<Fragment set:html={code('307', '3')} />). You may be able to sue an
+              employer (<Fragment set:html={code('307', '3')} />), and Virginia’s courts apply that rule to coworkers too. You may be able to sue an
               outside party who caused the injury, such as a negligent driver, as long as they are not a
               coworker or another business or worker on the same job whose work is part of the same owner’s or contractor’s business (<Fragment set:html={code('309', '3')} />).
               Here’s <a href="/can-you-sue-someone-else-after-work-injury-virginia/">who else you may be able to sue after a work injury</a>.
@@ -245,6 +342,7 @@ const more = [
       <nav class="side-card" aria-label="On this page">
         <h2>On This Page</h2>
         <ul class="toc">
+          <li><a href="#rules">Rules, Laws, and Benefits</a></li>
           <li><a href="#faq">Frequently Asked Questions</a></li>
           <li><a href="#more">Additional FAQs</a></li>
         </ul>

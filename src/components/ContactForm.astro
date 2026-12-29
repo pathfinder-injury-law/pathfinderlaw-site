@@ -33,8 +33,12 @@ const questions = [
 ];
 ---
 <div class="form-card">
-  <Heading class="form-title">Talk With Us</Heading>
-  <form class="contact-form intake" id={id} method="post" action="/contact/" novalidate data-sitekey={siteKey || TEST_SITE_KEY} data-phone={site.phoneHeader} data-phone-href={site.phoneHref}>
+  <Heading class="form-title" id={`${id}-title`}>Talk With Us</Heading>
+  <form class="contact-form intake" id={id} aria-labelledby={`${id}-title`} method="post" action="/contact/" novalidate data-sitekey={siteKey || TEST_SITE_KEY} data-phone={site.phoneHeader} data-phone-href={site.phoneHref}>
+    <!-- The steps need JavaScript. Without it, say so and give the phone number instead of a form that cannot send. -->
+    <noscript>
+      <p class="intake-note">This form needs JavaScript to work. Please call or text us at <a href={site.phoneHref}>{site.phoneHeader}</a>.</p>
+    </noscript>
     <div class="intake-top">
       <button class="intake-back" type="button" hidden>Back</button>
       <p class="intake-progress" aria-live="polite">Step 1 of 8</p>
@@ -44,7 +48,7 @@ const questions = [
       <legend><span class="step-q" tabindex="-1">Let’s start with your name</span></legend>
       <div class="field">
         <label class="visually-hidden" for={`${id}-name`}>Your name</label>
-        <input id={`${id}-name`} name="name" type="text" autocomplete="name" maxlength="200" placeholder={namePlaceholder} required aria-describedby={`${id}-name-err`} />
+        <input id={`${id}-name`} name="name" type="text" autocomplete="name" enterkeyhint="next" maxlength="200" placeholder={namePlaceholder} required aria-describedby={`${id}-name-err`} />
         <p class="field-error" id={`${id}-name-err`}></p>
       </div>
       <button class="btn btn-primary" type="button" data-next>Next</button>
@@ -82,7 +86,7 @@ const questions = [
         </div>
         <div class="field">
           <label for={`${id}-email`}>Email<span aria-hidden="true">*</span></label>
-          <input id={`${id}-email`} name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required aria-describedby={`${id}-email-err`} />
+          <input id={`${id}-email`} name="email" type="email" autocomplete="email" enterkeyhint="send" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="254" placeholder="name@example.com" required aria-describedby={`${id}-email-err`} />
           <p class="field-error" id={`${id}-email-err`}></p>
         </div>
       </div>

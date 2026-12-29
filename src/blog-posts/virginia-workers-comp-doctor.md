@@ -25,7 +25,7 @@ What to know about the panel:
 | Can I ask about my health insurance? | Yes. On request, the employer must say whether each panel doctor takes the health insurance your employer provides ([§ 65.2-603(E)](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-603/)) |
 | Can a chiropractor be on it? | Yes, where the injury is one a chiropractor treats ([§ 65.2-603(F)](https://law.lis.virginia.gov/vacode/title65.2/chapter6/section65.2-603/)) |
 
-**Choose carefully, because the choice usually sticks.** Once you pick, you have to accept that doctor “unless otherwise ordered by the Commission” (same law). Your treating doctor’s opinions on surgery, time out of work, restrictions, and your permanent rating will carry a lot of weight in your claim. Before you choose, look up each doctor’s specialty and make sure it fits your injury. A family practice doctor may not be the right choice for a torn rotator cuff or a herniated disc.
+**Choose carefully, because the choice usually sticks.** Once you pick, you have to accept that doctor “unless otherwise ordered by the Commission” (same law). Your treating doctor’s opinions on surgery, time out of work, restrictions, and your permanent rating will carry a lot of weight in your claim. Before you choose, look up each doctor’s specialty and make sure it fits your injury. A family practice doctor may not be the right choice for a [torn rotator cuff](/shoulder-injury-workers-comp/) or a herniated disc.
 
 ## What If Your Employer Never Gives You a Panel?
 

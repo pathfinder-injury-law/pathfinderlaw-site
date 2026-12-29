@@ -43,11 +43,15 @@ const { variant = 'band' } = Astro.props;
   <hr class="rule" />
   <p class="lede">Learn how we can help you with your Workers’ Comp case.</p>
   <a class="cta-phone" href={site.phoneHref}>{site.phoneDisplay}</a>
+  <p class="cta-text-line">
+    <a class="cta-text touch-only" href={site.smsHref}>Text Us</a>
+    <span class="mouse-only">You can text this number, too.</span>
+  </p>
 </MapContact>
 )}
 
 <style is:global>
   /* The form band's headline in the home page's heavy type, in cream. */
-  .mc-band h2 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; color: #fff5d5; margin: 0 0 0.3em; }
+  .mc-band h2 { font-size: clamp(2.25rem, 0.56rem + 3.9vw, 3.75rem); font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; color: #fff5d5; margin: 0 0 0.3em; }
   .mc-band .lede { color: #e9efdf; margin-bottom: 1.25rem; }
 </style>

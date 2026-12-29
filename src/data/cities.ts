@@ -51,36 +51,69 @@ const HEARING =
 
 export const cities: City[] = [
   // ---------------------------------------------------------------- Richmond
+  // Refreshed Dec 14, 2026 (schedule D1, file 67): Google was showing the home page for most Richmond searches.
+  // Title and h1 now use "workers' compensation" (the biggest Richmond searches), the opening names the searcher's
+  // words (work injury, injured on the job), and the page gains the local sections the other city pages have.
+  // Local facts: Virginia Works community profile, Richmond city, updated 4/1/2026 (50 largest employers and
+  // employment by industry, QCEW 3rd quarter 2025); Commission locations page; 16VAC30-50-30. Legal check: file 68a.
+  // Federal line: Option A from file 9 (approved by Bryn Nov 1, 2026), added because federal agencies are on the list.
   {
     path: '/richmond-workers-comp-lawyer/',
     name: 'Richmond',
-    h1: 'Richmond Workers’ Comp Lawyer',
-    title: "Richmond, VA Workers' Comp Lawyer | Pathfinder Injury Law",
+    h1: 'Richmond Workers’ Compensation Lawyer',
+    title: "Richmond, VA Workers' Compensation Lawyer | Pathfinder",
     description:
-      'Hurt at work in Richmond? Pathfinder Injury Law handles only Virginia workers’ comp. Meet at our Ridge Road office or by phone or video. Free consultation.',
+      'Injured at work in Richmond, VA? Our Ridge Road office handles only Virginia workers’ compensation, only for injured workers. Free consultation.',
     intro: [
-      'Hurt at work in Richmond? Virginia workers’ comp can pay for your medical treatment and [part of your lost wages](/virginia-workers-comp-lawyer/if-i-get-injured-at-work-in-virginia-do-i-get-paid/), but only if your accident meets the legal test and your claim is filed on time. Pathfinder Injury Law handles only Virginia workers’ compensation claims, only for injured workers, and our main office is here in Richmond.',
-      'Our office is at 8010 Ridge Road, Suite A, Richmond, VA 23229. We meet by appointment, and we can meet by phone or video if getting to the office is hard while you recover. Your first consultation is free. Call {phone} or use the form on this page.',
+      'Injured on the job in Richmond? Virginia workers’ compensation can pay for your medical treatment and [part of your lost wages](/virginia-workers-comp-lawyer/if-i-get-injured-at-work-in-virginia-do-i-get-paid/), but only if your work injury meets the legal test and your claim is filed on time. Pathfinder Injury Law is a Richmond law firm that handles only Virginia workers’ comp claims, only for injured workers.',
+      'Our main office is at 8010 Ridge Road, Suite A, Richmond, VA 23229. We meet by appointment, and we can meet by phone or video if getting to the office is hard while you recover. Your first consultation is free. Call {phone} or use the form on this page.',
     ],
     sections: [
       {
-        h: 'Workers’ Comp in Richmond: The Rules That Matter First',
+        h: 'What Are the First Rules for a Richmond Workers’ Comp Claim?',
         body: [
           'A Virginia workers’ comp claim from Richmond follows the same rules as a claim anywhere else in the state. The first few rules decide whether you get anything at all:',
           {
             list: [
               `Who is covered: ${EMPLOYER_THRESHOLD} Being called an independent contractor doesn’t always settle it. What matters most is whether the company has the right to control how the work is done.`,
               'What you have to show: that your injury arose out of and in the course of your employment, and that it was caused by an identifiable incident at a reasonably definite time that produced a sudden mechanical or structural change to your body.',
-              'Notice: give your employer written notice of the accident within 30 days, although exceptions exist.',
-              `Filing: ${DEADLINE} File it even if the insurance company is already paying you.`,
+              `Notice: give your employer written notice of the accident within 30 days, although exceptions exist ([Va. Code § 65.2-600](${CODE}title65.2/chapter6/section65.2-600/)).`,
+              `Filing: ${DEADLINE} File it even if the insurance company is already paying you ([Va. Code § 65.2-601](${CODE}title65.2/chapter6/section65.2-601/)).`,
               'Fault: it doesn’t matter whether your employer caused the accident. Your own conduct can matter, for example willful misconduct or willfully breaking a known safety rule.',
             ],
           },
-          `Here’s [how to file a workers’ comp claim](${HOW_TO_FILE}), step by step.`,
+          `Here’s [how to file a workers’ comp claim](${HOW_TO_FILE}), step by step, and [every Virginia workers’ comp deadline](/workers-comp-deadlines-virginia/) in one place.`,
         ],
       },
       {
-        h: 'What Workers’ Comp Pays',
+        h: 'What Jobs and Work Injuries Are Common in Richmond?',
+        body: [
+          'Health care is the city’s largest private industry, with about 26,500 jobs, according to the state’s Virginia Works community profile. State and local government add about 35,000 more. The profile’s list of the city’s 50 largest employers includes:',
+          {
+            list: [
+              'Hospitals and health care: MCV Hospital, HCA Virginia Health System, Bon Secours, and Westminster Canterbury',
+              'Schools and universities: Virginia Commonwealth University, the University of Richmond, and Richmond City Public Schools',
+              'City and state government: the City of Richmond, VDOT, and the Department of Corrections',
+              'Trucking and manufacturing: Estes Express Lines and Philip Morris USA',
+              'Utilities and stores: Dominion and Lowe’s',
+            ],
+          },
+          'Sudden injuries we see from work like this include:',
+          {
+            list: [
+              'Back and shoulder injuries from one specific lift: a patient in a bed, a heavy box, a piece of equipment',
+              'Falls from ladders, loading docks, scaffolds, and the back of trucks',
+              'Slips on wet floors in hospitals, kitchens, and school hallways',
+              'Crashes while driving a truck, a van, or a city or state vehicle for work',
+              'Hands and arms caught in machines on a production line',
+            ],
+          },
+          'Lifting injuries are among the hardest to prove. The insurance company may say the pain built up over weeks of work, or that your spine was already worn. Note what you were lifting, the time, and the person you told, and give the first doctor you see the same account.',
+          'More on [back injuries at work](/virginia-workers-comp-lawyer/virginia-back-injury-lawyer/), [car crashes while working](/car-accident-at-work-in-virginia/), and [construction accidents](/virginia-construction-accident-lawyer/).',
+        ],
+      },
+      {
+        h: 'What Does Workers’ Comp Pay?',
         body: [
           {
             list: [
@@ -102,14 +135,21 @@ export const cities: City[] = [
         ],
       },
       {
-        h: 'If the Insurance Company Denies Your Claim',
+        h: 'Where Are Richmond Workers’ Comp Cases Decided?',
         body: [
-          'Insurance companies deny claims for many reasons. A few common ones: the accident didn’t happen at work, the injury is degenerative, or the treatment isn’t related to the accident.',
-          `The Virginia Workers’ Compensation Commission decides those disputes. Its headquarters is at 333 E. Franklin Street in downtown Richmond. You can ask the Commission for a hearing no matter what the insurance company decides, and some hearings are held by video. The insurance company will have a lawyer at that hearing. Here’s [what to do if your claim is denied](${DENIALS}).`,
+          `The Virginia Workers’ Compensation Commission decides disputes over workers’ comp claims that the parties don’t [settle](/virginia-work-injury-lawyer/how-to-settle-a-virginia-workers-comp-dispute/) ([Va. Code § 65.2-700](${CODE}title65.2/chapter7/section65.2-700/)). Its headquarters is at 333 E. Franklin St. in downtown Richmond, and the Commission lists that address as both a hearing location and a mediation location ([Commission locations](https://www.workcomp.virginia.gov/hearing-locations)).`,
+          `The Commission’s locations page does not say which cases are heard where. Its rules also provide for hearings by video over Webex ([16VAC30-50-30(E)](https://law.lis.virginia.gov/admincode/title16/agency30/chapter50/section30/)).`,
         ],
       },
       {
-        h: 'What to Bring to Your Consultation',
+        h: 'What If the Insurance Company Denies Your Claim?',
+        body: [
+          'Insurance companies deny claims for many reasons. A few common ones: the accident didn’t happen at work, the injury is degenerative, or the treatment isn’t related to the accident.',
+          `You can ask the Commission for a hearing no matter what the insurance company decides. The insurance company will have a lawyer at that hearing. Here’s [what to do if your claim is denied](${DENIALS}).`,
+        ],
+      },
+      {
+        h: 'What Should I Bring to a Consultation?',
         body: [
           'Bring what you have. Nothing here is required to call us.',
           {
@@ -121,13 +161,14 @@ export const cities: City[] = [
               'Anything from the Virginia Workers’ Compensation Commission',
             ],
           },
+          'Not sure whether you need a lawyer at all? Here’s [how to tell whether you need a lawyer for a Virginia workers’ comp claim](/do-i-need-a-lawyer-for-workers-comp-virginia/) and [what a workers’ comp lawyer costs](/what-does-a-workers-comp-lawyer-cost-virginia/).',
         ],
       },
       {
-        h: 'Workers Near Richmond',
+        h: 'Do You Take Cases From Outside the City?',
         body: [
-          'We take cases from Henrico, [Chesterfield County](/chesterfield-county-workers-comp-lawyer/), [Hanover County](/hanover-county-workers-comp-lawyer/), [Powhatan County](/powhatan-county-workers-comp-lawyer/), and every other part of Virginia. If you can’t get to Ridge Road, we can meet by phone or video.',
-          'If your injury turns out to be a kind of claim we don’t handle, call us anyway. We may be able to point you to a lawyer who does.',
+          'Yes. We take cases from Henrico, [Chesterfield County](/chesterfield-county-workers-comp-lawyer/), [Hanover County](/hanover-county-workers-comp-lawyer/), [Powhatan County](/powhatan-county-workers-comp-lawyer/), and every other part of Virginia. If you can’t get to Ridge Road, we can meet by phone or video.',
+          'Pathfinder Injury Law focuses only on Virginia state workers’ compensation. If you’re a federal employee, a railroad worker, or a shipyard or port worker, or if you were hurt in another state, your claim may fall under a different system. Give us a call anyway. We’ll help you figure out where your claim belongs, and if it isn’t one we handle, we may be able to point you to a lawyer who does.',
         ],
       },
       {

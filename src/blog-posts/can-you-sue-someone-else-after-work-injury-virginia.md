@@ -39,7 +39,7 @@ Here’s [what construction injury claims involve](/virginia-construction-accide
 
 **Your comp claim and a third-party lawsuit are separate cases with separate rules.** The comp claim is filed with the Virginia Workers’ Compensation Commission, doesn’t depend on fault, and pays benefits the Act defines. A third-party lawsuit is filed in court and has to show that the other party was at fault. Winning one doesn’t replace the other, but the two are tied together by the insurer’s lien, covered below.
 
-| | Comp claim | Third-party lawsuit |
+| Compare | Comp claim | Third-party lawsuit |
 |---|---|---|
 | Against | Your employer’s insurance company | The outside party that caused the injury |
 | Where | Virginia Workers’ Compensation Commission | Court |

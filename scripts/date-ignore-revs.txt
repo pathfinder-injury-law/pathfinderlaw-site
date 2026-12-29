@@ -48,3 +48,5 @@ a0431c128c7fae893adf782f29d7cc81c771c810
 164eccf5e36239a3bf8ed014c04e443e1888aa8d
 # Links to the Nov 23 (A) posts, by the weekly SEO task. Link-only; no page date should move. Do not rebase this branch.
 368970ad926b6aa86304d2d38a6ec6da0c05905d
+# Hub links to the rules, laws, and benefits guide, Dec 14, by the weekly SEO task. Link-only; no page date should move. Do not rebase this branch.
+59eb9666f89d23b23d18d5e46e4cf535041e6426

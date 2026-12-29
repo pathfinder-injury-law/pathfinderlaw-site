@@ -65,7 +65,8 @@ export const articlesB = {
             <li><strong>Temporary Partial Disability Benefits</strong>: You may receive benefits to help offset loss of income when your doctor only allows you to return to work with restrictions and you are earning less than you were before you got hurt. The amount paid is two-thirds of the difference between what you were earning before you got hurt, and what you are earning now.</li>
             <li><strong>Temporary Total Disability Benefits</strong>: If a doctor says you <a href="https://workcomp.virginia.gov/documents/injured-workers-benefits-guide" rel="noopener">cannot return to work at all</a> for a temporary period because of your injuries, you may receive two-thirds of the pre-injury average weekly wage you received during the year immediately prior to your accident, up to a maximum weekly compensation rate.</li>
             <li><strong>Permanent Partial Disability Benefits</strong>: When a doctor determines you have recovered from your injury as much as possible and assigns a permanent impairment rating greater than zero percent to a body part that is eligible for permanent partial disability benefits, you may be entitled to workers’ comp benefits for the permanent damage you have suffered in that body part.</li>
-          </ul>`,
+          </ul>
+          <p>For each rule and benefit with its Code section, see our <a href="/virginia-workers-comp-faq/">Virginia workers’ comp rules, laws, and benefits guide</a>.</p>`,
       },
       {
         id: 'denied',

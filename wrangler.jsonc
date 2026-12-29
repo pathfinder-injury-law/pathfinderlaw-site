@@ -18,8 +18,7 @@
     "run_worker_first": ["/api/*"]
   },
   // Form log (production account "Pathfinder Injury Law"), US jurisdiction (created Nov 10, 2026;
-  // the data stays in the United States). IDs are not secrets. The old database "pathfinder-forms"
-  // (9f7c86d0-7826-43cb-9409-a73f648ebecd) is kept unbound for 30 days as the rollback copy.
+  // the data stays in the United States). IDs are not secrets.
   "d1_databases": [
     {
       "binding": "DB",

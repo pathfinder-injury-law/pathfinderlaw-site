@@ -55,6 +55,12 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* A word too long for its line (a long link, or any word when a reader sets very large text) breaks
+     instead of pushing the page sideways. Headings may break anywhere so their boxes can shrink too. */
+  overflow-wrap: break-word;
+}
+:is(h1, h2, h3, h4) {
+  overflow-wrap: anywhere;
 }
 
 img {
@@ -207,6 +213,7 @@ p {
   text-decoration: none;
   padding: 0 1.5rem;
   min-height: 3.4375rem; /* 55px, as on the old site (also keeps a 44px+ tap target) */
+  max-width: 100%; /* with very large reader text, a long label wraps inside the button instead of running off */
   border-radius: 999px;
   border: 2px solid transparent;
   line-height: 1.2;
@@ -481,7 +488,8 @@ body:not(.has-overlay) .site-header .nav-toggle svg {
     transition: transform 0.3s var(--ease);
   }
   .desktop-nav > ul > li > a:hover::after,
-  .desktop-nav > ul > li:focus-within > a::after {
+  .desktop-nav > ul > li:focus-within > a::after,
+  .desktop-nav > ul > li:has([aria-current="page"]) > a::after {
     transform: scaleX(1);
   }
   .desktop-nav .header-phone {
@@ -739,7 +747,8 @@ body:not(.has-overlay) main {
   overflow: hidden;
   min-height: clamp(45rem, 56vw, 62rem); /* 720px, growing with the screen so the whole photo shows */
   background: linear-gradient(to right, #c4d6e6, #b7d0e4 25%, #b2cce5 50%, #abc7e4 75%, #a1c0dd);
-  /* Spacing: the same visible gap above and below the rule (--g), built from the kicker and headline sizes. */
+  /* Spacing: the same visible gap above and below the rule (--g), built from the kicker and headline sizes.
+     These first values apply below 600px, where the rem minimums are what show; wider screens are set below. */
   --k: clamp(0.8125rem, 1.1vw, 1.125rem);
   --l1: clamp(2.75rem, 8.1vw, 8.1rem);
   --g: clamp(1.1rem, 1.7vw, 1.7rem);
@@ -782,12 +791,12 @@ body:not(.has-overlay) main {
     min-height: clamp(37rem, calc(100svh - 7rem), 42rem); /* ends above the floating bottom bar */
   }
 }
-/* 600 to 1279px: the words grow steadily with the width (about 60 to 70 percent of it) and meet the
-   desktop sizes exactly at 1280px. */
-@media (min-width: 37.5rem) and (max-width: 79.99rem) {
+/* From 600px: the words grow steadily with the width (about 60 to 70 percent of it) up to the largest
+   sizes. Each size has a rem part, so it also grows when a reader sets larger text in the browser or phone. */
+@media (min-width: 37.5rem) {
   .hero {
-    --k: max(0.875rem, 1.1vw);
-    --l1: calc(5.27vw + 2.28rem);
+    --k: clamp(0.875rem, 0.44rem + 0.55vw, 1.125rem);
+    --l1: min(8.1rem, calc(5.27vw + 2.28rem));
   }
 }
 /* Soft focus: the photo goes slightly out of focus behind the words (left), fading back to sharp toward
@@ -914,7 +923,7 @@ body:not(.has-overlay) main {
   margin: 0;
 }
 .hero-form .step[data-step="name"] .step-q {
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-size: clamp(1.05rem, 0.26rem + 1.07vw, 1.25rem);
   font-weight: 700; /* bold, so it reads over the hills */
   color: var(--forest);
 }
@@ -1155,7 +1164,7 @@ mark {
 .tile h3 {
   margin: 0;
   padding: 1.5rem;
-  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-size: clamp(2rem, 0.5rem + 3.68vw, 2.75rem);
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
 }
 .tile h3::after {
@@ -1178,7 +1187,7 @@ mark {
   margin: 3.5rem 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2.25rem 1rem;
 }
 @media (min-width: 46rem) {
@@ -1312,7 +1321,7 @@ mark {
 .result .amount {
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  font-size: clamp(1.7rem, 0.43rem + 2.07vw, 2.4rem);
   line-height: 1.05;
   margin: 0;
   font-variant-numeric: tabular-nums;
@@ -1432,6 +1441,32 @@ mark {
   font-size: 1.6rem;
   text-decoration: none;
   color: var(--act); /* 3.3:1 on dark green, large bold text */
+}
+/* "Text Us" beside the phone number, 44px tall for a thumb. */
+.cta-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  text-underline-offset: 0.3em;
+}
+.cta-text-line {
+  margin: 0.25rem 0 0;
+}
+
+/* Text (sms:) links work on phones and tablets but do little on many computers. Where the main pointer is a
+   finger, the link shows; with a mouse, plain words say the number takes texts. A browser too old to know the
+   "not" form simply shows the link as well. */
+@media not (pointer: coarse) {
+  .touch-only {
+    display: none !important;
+  }
+}
+@media (pointer: coarse) {
+  .mouse-only {
+    display: none !important;
+  }
 }
 
 .form-card {
@@ -1709,7 +1744,7 @@ mark {
   font-size: 0.92rem;
 }
 
-/* Phone-only Call / Message bar: a small floating pill, 44px tall, with a 12px margin all round
+/* Phone-only Call / Text / Form bar (Call / Form where there is no touch screen): a small floating pill, 44px tall, with a 12px margin all round
    (plus the iPhone home-bar inset). Without JavaScript it simply stays put. With JavaScript it slides
    away while scrolling down, comes back on scrolling up, and steps aside over the contact form and
    footer. Hidden from 1024px up. Colours are the site's yellow and green at 94 percent, so text
@@ -1720,7 +1755,8 @@ mark {
   right: 0.75rem;
   bottom: calc(0.75rem + env(safe-area-inset-bottom));
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   max-width: 23rem; /* Nov 3 2026: slimmer, so it covers less while it shows */
   margin-inline: auto;
   z-index: 40;
@@ -1730,6 +1766,11 @@ mark {
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+/* Invisible normally; in Windows High Contrast mode it shows as an outline, so the bar keeps its edge there. */
+.call-bar {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
 }
 .call-bar.is-hidden {
   transform: translateY(calc(100% + 1.5rem + env(safe-area-inset-bottom)));
@@ -1759,6 +1800,10 @@ mark {
   background: var(--act); /* solid: dark green on orange needs the full color to reach 3.3:1 */
   color: var(--forest);
 }
+.call-bar a:not(:first-child, :last-child) {
+  background: rgba(41, 70, 52, 0.96);
+  color: var(--white);
+}
 .call-bar a:last-child {
   background: rgba(64, 104, 60, 0.94);
   color: var(--white);
@@ -1769,7 +1814,7 @@ mark {
 .call-bar a:first-child:focus-visible {
   outline-color: var(--forest);
 }
-.call-bar a:last-child:focus-visible {
+.call-bar a:not(:first-child):focus-visible {
   outline-color: var(--white);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1843,6 +1888,13 @@ mark {
 @media (min-width: 64rem) {
   .call-bar {
     display: none;
+  }
+}
+/* Where the Call / Message bar shows, a link reached with Tab near the bottom of the screen scrolls up
+   clear of the bar instead of stopping half under it (bar: 12px margin + 48px tall, plus room). */
+@media (max-width: 63.99rem) {
+  html {
+    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
 }
 @media (min-width: 60rem) {
@@ -1960,7 +2012,7 @@ mark {
 }
 /* Page titles: the home page's heavy headline type, in cream. */
 .page-hero h1 {
-  font-size: clamp(2.125rem, 5vw, 3.75rem);
+  font-size: clamp(2.125rem, 0.53rem + 4.29vw, 3.75rem);
   font-weight: 900;
   line-height: 1.02;
   letter-spacing: -0.02em;
@@ -1982,6 +2034,7 @@ mark {
 }
 .crumbs li + li::before {
   content: "/";
+  content: "/" / ""; /* decorative: screen readers skip it instead of saying "slash" (older browsers use the line above) */
   margin-right: 0.6rem;
   opacity: 0.7;
 }
@@ -2193,7 +2246,7 @@ mark {
 }
 .prose .topic-grid {
   margin: 1.75rem 0 2.25rem;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .prose .topic-grid li {
   padding-left: 0;
@@ -2308,6 +2361,7 @@ mark {
 }
 .faq summary::after {
   content: "+";
+  content: "+" / ""; /* decorative: the open or closed state is already announced, so screen readers skip the sign */
   position: absolute;
   right: 1.25rem;
   top: 50%;
@@ -2325,6 +2379,7 @@ mark {
 }
 .faq details[open] summary::after {
   content: "\2212";
+  content: "\2212" / "";
 }
 .faq .answer {
   padding: 0 1.35rem 1.1rem;
@@ -2405,7 +2460,7 @@ mark {
   border: 0;
 }
 .lockup {
-  --lk1: clamp(3.75rem, 12vw, 9.75rem);
+  --lk1: clamp(3.75rem, 0.94rem + 10.83vw, 9.75rem);
 }
 .lockup .hero-l1 {
   font-size: var(--lk1);
@@ -2436,7 +2491,7 @@ mark {
   padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.5rem, 5vw, 3.5rem);
 }
 .cta-plain .form-card .form-title {
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-size: clamp(1.6rem, 0.4rem + 2.43vw, 2.1rem);
   margin-bottom: 1.5rem;
 }
 /* One question at a time reads best in a narrower column. */
@@ -2616,6 +2671,16 @@ mark {
   .peek-text span {
     font-size: 0.85rem;
   }
+}
+
+/* ---------- Current page in the menus ---------- */
+/* The menu link for the page being shown is underlined (and marked aria-current="page" for screen readers),
+   so the current page is not shown by color alone. On wide screens its top-level item keeps its blue bar. */
+.desktop-nav .sub a[aria-current="page"],
+.main-nav-panel a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
 }
 
 /* ---------- Page-to-page transitions ---------- */

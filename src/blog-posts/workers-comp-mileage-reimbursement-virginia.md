@@ -1,30 +1,31 @@
 ---
 title: "Virginia Workers’ Comp Mileage Reimbursement: Rate, Form, and What Counts"
 metaTitle: "Virginia Workers’ Comp Mileage Rate and Reimbursement"
-description: "Virginia workers’ comp pays mileage to authorized medical care: $0.76 a mile from July 1, 2026. Which trips count, the form, and what if it isn’t paid."
+description: "Virginia workers’ comp pays mileage to authorized medical care: $0.76 a mile for July to December 2026. Which trips count, the form and what if it isn’t paid."
 date: 2026-12-07T17:00:00Z
-updated: 2026-12-07T17:00:00Z
+updated: 2026-12-22T17:00:00Z
 tags: ["medical","benefits"]
 ---
 
 *Nothing in this article should be taken as legal advice. Every case is different.*
 
-Yes. In Virginia, the workers’ comp insurance company pays mileage for your trips to authorized medical treatment for the work injury. The Commission’s rate is **$0.76 per mile for travel on or after July 1, 2026** ([Commission rates page](https://workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage)). You ask for it by sending the Commission’s Transportation/Travel Expense Form, with your receipts and proof of the appointments, to the insurance company or claims administrator ([Commission form page](https://workcomp.virginia.gov/forms/transportationtravel-expense-form)).
+Yes. In Virginia, the workers’ comp insurance company pays mileage for your trips to authorized medical treatment for the work injury. The Commission’s rate is **$0.76 per mile for travel from July 1 through December 31, 2026**. On January 1, 2027, it changes to the IRS standard mileage rate in effect that day ([Commission rates page](https://workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage)). You ask for it by sending the Commission’s Transportation/Travel Expense Form, with your receipts and proof of the appointments, to the insurance company or claims administrator ([Commission form page](https://workcomp.virginia.gov/forms/transportationtravel-expense-form)).
 
 Mileage is part of your medical benefits, not your wage checks. It is paid whether or not you are missing work.
 
 ## What Is the Virginia Workers’ Comp Mileage Rate?
 
-**The Commission publishes the rate and changes it during the year. Each rate applies from its effective date, whatever the date of your accident.**
+**The rate depends on the date you traveled, not the date of your accident. It resets every January 1 to the IRS standard mileage rate, and it can also change midyear, as it did on July 1, 2026.**
 
-| Travel on or after | Rate per mile |
+| Date you traveled | Rate per mile |
 |---|---|
-| July 1, 2026 | $0.76 |
-| January 1, 2026 | $0.725 |
-| January 1, 2025 | $0.70 |
-| January 1, 2024 | $0.67 |
+| On or after January 1, 2027 | The [IRS standard mileage rate](https://www.irs.gov/tax-professionals/standard-mileage-rates) for business use in effect January 1, 2027 |
+| July 1 to December 31, 2026 | $0.76 |
+| January 1 to June 30, 2026 | $0.725 |
+| 2025 | $0.70 |
+| 2024 | $0.67 |
 
-Source: the Commission’s [rates page](https://workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage). Check that page before you send a new form, because the rate may have changed since this page was updated.
+Source: the Commission’s [rates page](https://workcomp.virginia.gov/documents/rates-min-max-benefits-cola-mileage). Check that page before you send a new form, because the rate may have changed since this page was updated. If one form covers trips in both 2026 and 2027, use the rate for each trip’s date.
 
 ## Which Trips Count?
 
