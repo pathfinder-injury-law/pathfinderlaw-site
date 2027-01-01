@@ -3,7 +3,7 @@ title: "When the Insurer Stops Your Workers’ Comp Checks in Virginia"
 metaTitle: "Workers’ Comp Checks Stopped in Virginia? What to Do"
 description: "Can a Virginia comp insurer stop your checks? Not under an award without asking the Commission. The application, your 15 days, and a hardship hearing."
 date: 2026-11-30T17:00:00Z
-updated: 2026-11-30T17:00:00Z
+updated: 2027-01-01T16:00:00Z
 tags: ["insurance","benefits"]
 ---
 
@@ -20,8 +20,8 @@ The catch is timing. Your checks can stop as of the day the application is filed
 | Your situation | Can the insurer stop paying? | What you can do |
 |---|---|---|
 | Insurer paying voluntarily, no award yet | Yes, at any time | File your claim with the Commission and ask for a hearing |
-| You have an award | Only by filing an application with the Commission | Send the Commission your evidence within 15 days of the filing date |
-| You have an award, and the checks stopped with no application | No | Ask the Commission to enforce the award; late payments get a 20 percent addition |
+| You have an award | Only by filing an application with the Commission, unless you agree to end the award | Send the Commission your evidence within 15 days of the filing date |
+| You have an award, and the checks stopped with no application and no agreement | No | Ask the Commission to enforce the award; late payments get a 20 percent addition |
 | You went back to work | Yes, through the date you returned (with an award, it still has to file an application) | If you earn less than before, ask about partial checks |
 
 An award usually comes from an Award Agreement you signed, or from a deputy commissioner’s decision after a hearing. If you aren’t sure whether you have one, the Commission’s file on your claim will show it. Here’s [how workers’ comp works in Virginia](/workers-comp-process-in-virginia/), step by step.
@@ -68,6 +68,8 @@ What you send depends on the ground. Against a full-duty release, it is usually 
 ## If the Checks Just Stopped
 
 **If you have an award and the checks stopped with no application on file, the insurer is out of compliance with a Commission order.** You can ask the Commission for a hearing to enforce the award. A payment more than two weeks late gets a 20 percent addition, unless the Commission finds the delay had good cause outside the employer’s control ([Va. Code § 65.2-524](https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-524/)). Here’s [what to do when the insurer delays your benefits](/what-if-a-workers-comp-insurer-delays-my-benefits/).
+
+**Check whether someone filed a form saying you agreed.** A wage award can also end by agreement, on a form called a Termination of Wage Loss Award. In a case against Turner Home Care (VWC No. VA00002100052, Dec. 23, 2026), the Full Commission reinstated a worker’s award because the worker hadn’t agreed to end it and the employer had never filed an application. Don’t sign that form unless you mean to end your wage award. If the Commission has already sent a notice ending your award and you didn’t agree to it, you have 30 days from the date of the notice to ask for review.
 
 ## Don’t Lose the Two-Year Clock
 
